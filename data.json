@@ -213,6 +213,20 @@
              "title": "خلاصه سریع فصل ۱ — ادبیات تعلیمی",
              "file": "audio/ch1-farsi-summary.ogg",
              "duration": 489
+            },
+            {
+             "id": "ch1-farsi-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ — ادبیات تعلیمی — قسمت 1",
+             "file": "audio/ch1-farsi-comp-p1.ogg",
+             "duration": 632
+            },
+            {
+             "id": "ch1-farsi-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ — ادبیات تعلیمی — قسمت 2",
+             "file": "audio/ch1-farsi-comp-p2.ogg",
+             "duration": 581
             }
            ]
           }
@@ -623,6 +637,20 @@
              "title": "خلاصه سریع فصل ۱ — ادبیات تعلیمی",
              "file": "audio/ch1-farsi-summary.ogg",
              "duration": 489
+            },
+            {
+             "id": "ch1-farsi-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ — ادبیات تعلیمی — قسمت 1",
+             "file": "audio/ch1-farsi-comp-p1.ogg",
+             "duration": 632
+            },
+            {
+             "id": "ch1-farsi-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ — ادبیات تعلیمی — قسمت 2",
+             "file": "audio/ch1-farsi-comp-p2.ogg",
+             "duration": 581
             }
            ]
           }

@@ -3,94 +3,194 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>درس‌های من</title>
+<title>درس‌های من — کتابخانه صوتی</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: var(--tg-theme-bg-color, #0f1115);
-    color: var(--tg-theme-text-color, #f2f4f8);
-    padding: 16px 14px 40px; max-width: 520px; margin: 0 auto;
-  }
-  header { text-align: center; padding: 10px 0 18px; }
-  header h1 { font-size: 26px; font-weight: 800; }
-  header p { color: var(--tg-theme-hint-color, #9aa3b2); font-size: 14px; margin-top: 6px; }
-  .card {
-    background: var(--tg-theme-secondary-bg-color, #1a1e27);
-    border-radius: 18px; padding: 16px; margin-bottom: 12px;
-    display: flex; align-items: center; gap: 14px; cursor: pointer;
-  }
-  .card:active { transform: scale(.985); }
-  .num {
-    width: 52px; height: 52px; flex: 0 0 52px; border-radius: 16px;
-    background: linear-gradient(135deg, #7c5cff, #2ea6ff);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px; font-weight: 800; color: #fff;
-  }
-  .card .t { font-size: 18px; font-weight: 700; }
-  .card .s { color: var(--tg-theme-hint-color, #9aa3b2); font-size: 13px; margin-top: 4px; }
-  .card .arrow { margin-inline-start: auto; color: var(--tg-theme-hint-color, #9aa3b2); font-size: 20px; }
-  .back {
-    background: none; border: none; color: var(--tg-theme-link-color, #2ea6ff);
-    font-size: 16px; font-weight: 700; cursor: pointer; padding: 4px 0 14px;
-    font-family: inherit;
-  }
-  .lesson-title { font-size: 23px; font-weight: 800; margin-bottom: 4px; }
-  .lesson-sub { color: var(--tg-theme-hint-color, #9aa3b2); font-size: 14px; margin-bottom: 16px; }
-  .voice {
-    background: var(--tg-theme-secondary-bg-color, #1a1e27);
-    border-radius: 18px; padding: 14px 16px; margin-bottom: 12px;
-  }
-  .voice .vt { font-size: 16px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; }
-  .voice .vd { color: var(--tg-theme-hint-color, #9aa3b2); font-size: 13px; font-weight: 400; }
-  audio { width: 100%; height: 40px; }
-  .empty { text-align: center; color: var(--tg-theme-hint-color, #9aa3b2); padding: 50px 20px; font-size: 15px; line-height: 1.9; }
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b0d12;--surface:#161a23;--surface2:#1e2431;--text:#f4f6fb;--muted:#98a2b8;--line:rgba(255,255,255,.07);--accent:#7c5cff}
+body{font-family:Vazirmatn,system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(124,92,255,.25),transparent 60%),radial-gradient(700px 400px at 0% 0%,rgba(46,166,255,.16),transparent 55%),var(--bg);color:var(--text);max-width:560px;margin:0 auto;padding:20px 16px 170px;min-height:100vh}
+header{padding:8px 2px 20px}
+.kicker{color:var(--muted);font-size:13px;font-weight:600}
+h1{font-size:30px;font-weight:900;letter-spacing:-.5px;margin-top:4px}
+.sub{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.8}
+.grade-pill{display:inline-flex;gap:8px;align-items:center;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;margin-top:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:22px;padding:18px 16px;cursor:pointer;transition:transform .15s}
+.card:active{transform:scale(.975)}
+.icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;color:#fff;margin-bottom:12px}
+.card .t{font-size:17px;font-weight:800}
+.card .s{color:var(--muted);font-size:12.5px;margin-top:5px;line-height:1.7}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;margin-top:10px;background:rgba(61,220,132,.14);color:#3ddc84}
+.badge.soon{background:rgba(152,162,184,.14);color:var(--muted)}
+.back{background:none;border:none;color:#8fb8ff;font:inherit;font-size:15px;font-weight:800;cursor:pointer;padding:2px 0 16px}
+.hero{border-radius:26px;padding:22px;margin-bottom:16px;border:1px solid var(--line)}
+.hero h2{font-size:25px;font-weight:900}
+.hero p{color:rgba(255,255,255,.82);font-size:14px;margin-top:6px;line-height:1.8}
+.meta{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.meta span{background:rgba(0,0,0,.28);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:11px;display:flex;align-items:center;gap:14px;cursor:pointer}
+.row:active{transform:scale(.985)}
+.num{width:46px;height:46px;flex:0 0 46px;border-radius:15px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px}
+.row .t{font-size:16px;font-weight:800;line-height:1.6}
+.row .s{color:var(--muted);font-size:12.5px;margin-top:3px}
+.arrow{margin-inline-start:auto;color:var(--muted);font-size:22px}
+.empty{text-align:center;color:var(--muted);padding:44px 22px;line-height:2;font-size:14.5px;background:var(--surface);border:1px dashed var(--line);border-radius:22px}
+.audio-card{border-radius:24px;padding:20px;margin-bottom:14px;border:1px solid var(--line)}
+.audio-card.summary{background:linear-gradient(150deg,rgba(0,194,168,.20),var(--surface) 65%)}
+.audio-card.comprehensive{background:linear-gradient(150deg,rgba(124,92,255,.26),var(--surface) 65%)}
+.audio-card .kind{font-size:12px;font-weight:900;letter-spacing:.3px}
+.summary .kind{color:#2ee6c8}.comprehensive .kind{color:#b7a6ff}
+.audio-card .t{font-size:18px;font-weight:900;margin-top:6px;line-height:1.7}
+.audio-card .d{color:var(--muted);font-size:13px;margin-top:4px}
+.play-btn{margin-top:16px;border:none;cursor:pointer;font:inherit;font-weight:900;font-size:15px;color:#fff;border-radius:999px;padding:12px 26px;background:linear-gradient(135deg,#7c5cff,#2ea6ff)}
+.summary .play-btn{background:linear-gradient(135deg,#00a88f,#00c2a8)}
+.progress-line{height:5px;background:rgba(255,255,255,.10);border-radius:99px;margin-top:14px;overflow:hidden}
+.progress-line i{display:block;height:100%;background:#fff;border-radius:99px;width:0}
+#player{position:fixed;inset-inline:0;bottom:0;z-index:50;background:rgba(18,21,29,.92);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:14px 18px calc(14px + env(safe-area-inset-bottom));display:none}
+#player.show{display:block}
+#player .pt{font-size:14.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#player .pk{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:2px}
+.seek{width:100%;margin:12px 0 4px;accent-color:#7c5cff;height:26px}
+.times{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;direction:ltr}
+.controls{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+.controls button{background:var(--surface2);color:var(--text);border:1px solid var(--line);font:inherit;font-weight:800;cursor:pointer;border-radius:999px;min-width:52px;height:46px;padding:0 14px;font-size:14px}
+.controls .main{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#7c5cff,#2ea6ff);border:none;font-size:24px;color:#fff}
+.skel{height:150px;border-radius:22px;background:linear-gradient(100deg,var(--surface) 40%,var(--surface2) 50%,var(--surface) 60%);background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
 </style>
 </head>
 <body>
-<div id="app"></div>
-<script>
-const fa = n => Number(n).toLocaleString("fa-IR");
-const dur = s => s >= 60 ? fa(Math.floor(s/60)) + " دقیقه و " + fa(s%60) + " ثانیه" : fa(s) + " ثانیه";
-let DATA = { lessons: [] };
+<div id="app"><div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
 
-function home() {
-  const app = document.getElementById("app");
-  let h = `<header><h1>📚 درس‌های من</h1><p>روی هر درس بزن تا ویس‌هاش به ترتیب بیان</p></header>`;
-  if (!DATA.lessons.length) {
-    h += `<div class="empty">هنوز درسی اینجا نیست.<br>موضوع درس اول رو بگو تا ساخته بشه 🎙️</div>`;
-  }
-  DATA.lessons.forEach((l, i) => {
-    const total = l.voices.reduce((a, v) => a + (v.duration || 0), 0);
-    h += `<div class="card" onclick="openLesson(${i})">
-      <div class="num">${fa(i + 1)}</div>
-      <div><div class="t">${l.title}</div>
-      <div class="s">${fa(l.voices.length)} ویس · مجموع ${dur(total)}</div></div>
+<div id="player">
+  <div class="pt" id="pTitle"></div><div class="pk" id="pKind"></div>
+  <input class="seek" id="seek" type="range" min="0" max="1000" value="0">
+  <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+  <div class="controls">
+    <button id="btnPrev" title="قبلی">⏮</button>
+    <button id="btnBack">۱۰−</button>
+    <button class="main" id="btnPlay">▶</button>
+    <button id="btnFwd">۱۰+</button>
+    <button id="btnNext" title="بعدی">⏭</button>
+    <button id="btnSpeed">۱×</button>
+  </div>
+</div>
+<audio id="audio" preload="metadata"></audio>
+
+<script>
+const fa=n=>Number(n).toLocaleString("fa-IR");
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const durFa=s=>s>=60?fa(Math.floor(s/60))+" دقیقه":fa(s)+" ثانیه";
+let DATA=null,GRADE=null,queue=[],qIndex=-1;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const progress=()=>store.get("dars-progress",{});
+function saveProgress(id,pos,done){const p=progress();p[id]={pos,done:!!done,at:Date.now()};store.set("dars-progress",p)}
+const allAudios=s=>s.chapters.flatMap(c=>c.sections.flatMap(x=>x.audios||[]));
+const subjectProgress=s=>{const a=allAudios(s);if(!a.length)return 0;const p=progress();return Math.round(a.filter(x=>p[x.id]?.done).length/a.length*100)};
+
+function home(){
+  const app=document.getElementById("app");
+  let h=`<header><div class="kicker">کتابخانه صوتی آموزشی</div><h1>درس‌های من 🎧</h1>
+  <div class="sub">درس رو پیدا کن، نوع ویس رو انتخاب کن، گوش بده و ادامه بده.</div>
+  <div class="grade-pill">🎓 پایه ${GRADE.name} · ${GRADE.stream}</div></header><div class="grid">`;
+  GRADE.subjects.forEach((s,i)=>{
+    const n=allAudios(s).length,pr=subjectProgress(s);
+    h+=`<div class="card" onclick="openSubject(${i})">
+      <div class="icon" style="background:linear-gradient(135deg,${s.color},${s.color}99)">${s.icon}</div>
+      <div class="t">${s.title}</div><div class="s">${fa(s.chapters.length)} فصل${pr?` · ${fa(pr)}٪ شنیده‌شده`:""}</div>
+      ${n?`<span class="badge">🎙️ ${fa(n)} ویس آماده</span>`:`<span class="badge soon">ویس‌ها به‌زودی</span>`}</div>`;
+  });
+  app.innerHTML=h+"</div>";window.scrollTo(0,0);
+}
+function openSubject(i){
+  const s=GRADE.subjects[i];let h=`<button class="back" onclick="home()">› همه درس‌ها</button>
+  <div class="hero" style="background:linear-gradient(150deg,${s.color}55,var(--surface) 70%)">
+    <h2>${s.icon} ${s.title}</h2><p>${s.description}</p>
+    <div class="meta"><span>${fa(s.chapters.length)} فصل</span><span>🎙️ ${fa(allAudios(s).length)} ویس</span><span>پیشرفت ${fa(subjectProgress(s))}٪</span></div></div>`;
+  s.chapters.forEach((c,j)=>{
+    const n=c.sections.flatMap(x=>x.audios||[]).length;
+    h+=`<div class="row" onclick="openChapter(${i},${j})"><div class="num">${fa(c.number)}</div>
+      <div><div class="t">فصل ${fa(c.number)}: ${c.title}</div>
+      <div class="s">${c.sections.length?fa(c.sections.length)+" بخش":"بخش‌ها به‌زودی"} · ${n?fa(n)+" ویس":"بدون ویس"}</div></div>
       <div class="arrow">‹</div></div>`;
   });
-  app.innerHTML = h;
-  window.scrollTo(0, 0);
+  document.getElementById("app").innerHTML=h;window.scrollTo(0,0);
 }
-
-function openLesson(i) {
-  const l = DATA.lessons[i];
-  let h = `<button class="back" onclick="home()">› همه‌ی درس‌ها</button>
-    <div class="lesson-title">${l.title}</div>
-    <div class="lesson-sub">${l.subtitle || ""}</div>`;
-  l.voices.forEach(v => {
-    h += `<div class="voice">
-      <div class="vt"><span>🎙️ ویس ${fa(v.n)}${v.title ? " · " + v.title : ""}</span>
-      <span class="vd">${dur(v.duration || 0)}</span></div>
-      <audio controls preload="none" src="${v.file}"></audio></div>`;
+function openChapter(i,j){
+  const s=GRADE.subjects[i],c=s.chapters[j];
+  let h=`<button class="back" onclick="openSubject(${i})">› ${s.title}</button>
+  <div class="hero" style="background:linear-gradient(150deg,${s.color}55,var(--surface) 70%)">
+    <h2>فصل ${fa(c.number)}: ${c.title}</h2><p>${s.title} · پایه ${GRADE.name}</p></div>`;
+  if(!c.sections.length)h+=`<div class="empty">بخش‌های این فصل هنوز ساخته نشدن.<br>به محض آماده شدن ویس‌ها، همین‌جا میان 🎙️</div>`;
+  c.sections.forEach((x,k)=>{
+    const sum=(x.audios||[]).some(a=>a.type==="summary"),comp=(x.audios||[]).some(a=>a.type==="comprehensive");
+    h+=`<div class="row" onclick="openSection(${i},${j},${k})"><div class="num">${fa(x.number)}</div>
+      <div><div class="t">${x.title}</div><div class="s">${sum?"⚡ خلاصه سریع":""}${sum&&comp?" · ":""}${comp?"🎓 درس جامع":""}${!sum&&!comp?"بدون ویس":""}</div></div>
+      <div class="arrow">‹</div></div>`;
   });
-  document.getElementById("app").innerHTML = h;
-  window.scrollTo(0, 0);
+  document.getElementById("app").innerHTML=h;window.scrollTo(0,0);
+}
+function openSection(i,j,k){
+  const s=GRADE.subjects[i],c=s.chapters[j],x=c.sections[k],p=progress();
+  let h=`<button class="back" onclick="openChapter(${i},${j})">› فصل ${fa(c.number)}</button>
+  <header><div class="kicker">${s.title} · فصل ${fa(c.number)}</div><h1 style="font-size:24px">${x.title}</h1>
+  ${x.description?`<div class="sub">${x.description}</div>`:""}</header>`;
+  const order={summary:0,comprehensive:1};
+  const audios=[...(x.audios||[])].sort((a,b)=>order[a.type]-order[b.type]);
+  if(!audios.length)h+=`<div class="empty">برای این بخش هنوز ویسی ساخته نشده.</div>`;
+  audios.forEach((a,idx)=>{
+    const pr=p[a.id],pct=pr&&a.duration?Math.min(100,Math.round(pr.pos/a.duration*100)):0;
+    h+=`<div class="audio-card ${a.type}">
+      <div class="kind">${a.type==="summary"?"⚡ خلاصه سریع":"🎓 درس جامع"}</div>
+      <div class="t">${a.title}</div>
+      <div class="d">⏱ ${durFa(a.duration)}${pr?.done?" · ✅ شنیده‌شده":pr?.pos>3?" · ادامه از "+fmt(pr.pos):""}</div>
+      <div class="progress-line"><i style="width:${pr?.done?100:pct}%"></i></div>
+      <button class="play-btn" onclick='playQueue(${JSON.stringify(audios.map(z=>z.id))},${idx})'>▶ پخش</button></div>`;
+  });
+  window._audios=Object.fromEntries(GRADE.subjects.flatMap(z=>allAudios(z)).map(a=>[a.id,a]));
+  document.getElementById("app").innerHTML=h;window.scrollTo(0,0);
 }
 
-if (window.Telegram && Telegram.WebApp) { Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
-fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => { DATA = d; home(); })
-  .catch(() => { document.getElementById("app").innerHTML = `<div class="empty">داده‌ها لود نشد، یه بار دیگه باز کن.</div>`; });
+/* Player */
+const audio=document.getElementById("audio"),player=document.getElementById("player");
+const speeds=[0.75,1,1.25,1.5,1.75,2];let speedIdx=1;
+function playQueue(ids,idx){queue=ids.map(id=>window._audios[id]).filter(Boolean);qIndex=idx;loadCurrent(true)}
+function loadCurrent(autoplay){
+  const a=queue[qIndex];if(!a)return;
+  player.classList.add("show");
+  document.getElementById("pTitle").textContent=a.title;
+  document.getElementById("pKind").textContent=a.type==="summary"?"⚡ خلاصه سریع":"🎓 درس جامع";
+  audio.src=a.file;audio.playbackRate=speeds[speedIdx];
+  const saved=progress()[a.id];
+  audio.onloadedmetadata=()=>{document.getElementById("tDur").textContent=fmt(audio.duration);
+    if(saved&&!saved.done&&saved.pos>3&&saved.pos<audio.duration-2)audio.currentTime=saved.pos;};
+  if(autoplay)audio.play().catch(()=>{});
+  updatePlayBtn();
+}
+function updatePlayBtn(){document.getElementById("btnPlay").textContent=audio.paused?"▶":"⏸"}
+document.getElementById("btnPlay").onclick=()=>{audio.paused?audio.play():audio.pause();updatePlayBtn()};
+document.getElementById("btnBack").onclick=()=>audio.currentTime=Math.max(0,audio.currentTime-10);
+document.getElementById("btnFwd").onclick=()=>audio.currentTime=Math.min(audio.duration||0,audio.currentTime+10);
+document.getElementById("btnPrev").onclick=()=>{if(qIndex>0){qIndex--;loadCurrent(true)}};
+document.getElementById("btnNext").onclick=()=>{if(qIndex<queue.length-1){qIndex++;loadCurrent(true)}};
+document.getElementById("btnSpeed").onclick=e=>{speedIdx=(speedIdx+1)%speeds.length;audio.playbackRate=speeds[speedIdx];e.target.textContent=fa(speeds[speedIdx])+"×"};
+const seek=document.getElementById("seek");let seeking=false;
+seek.addEventListener("input",()=>{seeking=true;if(audio.duration)document.getElementById("tCur").textContent=fmt(seek.value/1000*audio.duration)});
+seek.addEventListener("change",()=>{if(audio.duration)audio.currentTime=seek.value/1000*audio.duration;seeking=false});
+audio.addEventListener("timeupdate",()=>{
+  if(!seeking&&audio.duration)seek.value=audio.currentTime/audio.duration*1000;
+  document.getElementById("tCur").textContent=fmt(audio.currentTime);
+  const a=queue[qIndex];if(a&&Math.floor(audio.currentTime)%3===0)saveProgress(a.id,audio.currentTime,false);
+});
+audio.addEventListener("play",updatePlayBtn);audio.addEventListener("pause",()=>{updatePlayBtn();const a=queue[qIndex];if(a)saveProgress(a.id,audio.currentTime,false)});
+audio.addEventListener("ended",()=>{const a=queue[qIndex];if(a)saveProgress(a.id,a.duration||audio.currentTime,true);
+  if(qIndex<queue.length-1){qIndex++;loadCurrent(true)}else updatePlayBtn()});
+audio.addEventListener("error",()=>{document.getElementById("pKind").textContent="⚠️ فایل صوتی در دسترس نیست"});
+
+if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}
+fetch("data.json?t="+Date.now()).then(r=>r.json()).then(d=>{DATA=d;GRADE=d.levels[0].grades[0];home()})
+.catch(()=>{document.getElementById("app").innerHTML=`<div class="empty">داده‌ها لود نشد؛ اینترنت رو چک کن و دوباره باز کن.</div>`});
 </script>
 </body>
 </html>

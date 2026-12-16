@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>درس‌های من</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--tg-theme-bg-color, #0f1115);
+    color: var(--tg-theme-text-color, #f2f4f8);
+    padding: 16px 14px 40px; max-width: 520px; margin: 0 auto;
+  }
+  header { text-align: center; padding: 10px 0 18px; }
+  header h1 { font-size: 26px; font-weight: 800; }
+  header p { color: var(--tg-theme-hint-color, #9aa3b2); font-size: 14px; margin-top: 6px; }
+  .card {
+    background: var(--tg-theme-secondary-bg-color, #1a1e27);
+    border-radius: 18px; padding: 16px; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 14px; cursor: pointer;
+  }
+  .card:active { transform: scale(.985); }
+  .num {
+    width: 52px; height: 52px; flex: 0 0 52px; border-radius: 16px;
+    background: linear-gradient(135deg, #7c5cff, #2ea6ff);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 800; color: #fff;
+  }
+  .card .t { font-size: 18px; font-weight: 700; }
+  .card .s { color: var(--tg-theme-hint-color, #9aa3b2); font-size: 13px; margin-top: 4px; }
+  .card .arrow { margin-inline-start: auto; color: var(--tg-theme-hint-color, #9aa3b2); font-size: 20px; }
+  .back {
+    background: none; border: none; color: var(--tg-theme-link-color, #2ea6ff);
+    font-size: 16px; font-weight: 700; cursor: pointer; padding: 4px 0 14px;
+    font-family: inherit;
+  }
+  .lesson-title { font-size: 23px; font-weight: 800; margin-bottom: 4px; }
+  .lesson-sub { color: var(--tg-theme-hint-color, #9aa3b2); font-size: 14px; margin-bottom: 16px; }
+  .voice {
+    background: var(--tg-theme-secondary-bg-color, #1a1e27);
+    border-radius: 18px; padding: 14px 16px; margin-bottom: 12px;
+  }
+  .voice .vt { font-size: 16px; font-weight: 700; margin-bottom: 10px; display: flex; justify-content: space-between; }
+  .voice .vd { color: var(--tg-theme-hint-color, #9aa3b2); font-size: 13px; font-weight: 400; }
+  audio { width: 100%; height: 40px; }
+  .empty { text-align: center; color: var(--tg-theme-hint-color, #9aa3b2); padding: 50px 20px; font-size: 15px; line-height: 1.9; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const fa = n => Number(n).toLocaleString("fa-IR");
+const dur = s => s >= 60 ? fa(Math.floor(s/60)) + " دقیقه و " + fa(s%60) + " ثانیه" : fa(s) + " ثانیه";
+let DATA = { lessons: [] };
+
+function home() {
+  const app = document.getElementById("app");
+  let h = `<header><h1>📚 درس‌های من</h1><p>روی هر درس بزن تا ویس‌هاش به ترتیب بیان</p></header>`;
+  if (!DATA.lessons.length) {
+    h += `<div class="empty">هنوز درسی اینجا نیست.<br>موضوع درس اول رو بگو تا ساخته بشه 🎙️</div>`;
+  }
+  DATA.lessons.forEach((l, i) => {
+    const total = l.voices.reduce((a, v) => a + (v.duration || 0), 0);
+    h += `<div class="card" onclick="openLesson(${i})">
+      <div class="num">${fa(i + 1)}</div>
+      <div><div class="t">${l.title}</div>
+      <div class="s">${fa(l.voices.length)} ویس · مجموع ${dur(total)}</div></div>
+      <div class="arrow">‹</div></div>`;
+  });
+  app.innerHTML = h;
+  window.scrollTo(0, 0);
+}
+
+function openLesson(i) {
+  const l = DATA.lessons[i];
+  let h = `<button class="back" onclick="home()">› همه‌ی درس‌ها</button>
+    <div class="lesson-title">${l.title}</div>
+    <div class="lesson-sub">${l.subtitle || ""}</div>`;
+  l.voices.forEach(v => {
+    h += `<div class="voice">
+      <div class="vt"><span>🎙️ ویس ${fa(v.n)}${v.title ? " · " + v.title : ""}</span>
+      <span class="vd">${dur(v.duration || 0)}</span></div>
+      <audio controls preload="none" src="${v.file}"></audio></div>`;
+  });
+  document.getElementById("app").innerHTML = h;
+  window.scrollTo(0, 0);
+}
+
+if (window.Telegram && Telegram.WebApp) { Telegram.WebApp.ready(); Telegram.WebApp.expand(); }
+fetch("data.json?t=" + Date.now()).then(r => r.json()).then(d => { DATA = d; home(); })
+  .catch(() => { document.getElementById("app").innerHTML = `<div class="empty">داده‌ها لود نشد، یه بار دیگه باز کن.</div>`; });
+</script>
+</body>
+</html>

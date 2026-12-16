@@ -26,7 +26,22 @@
            "number": 1,
            "title": "خلاصه و جامع ترم اول",
            "description": "تابع، مثلثات، حدهای نامتناهی و حد در بی‌نهایت",
-           "audios": []
+           "audios": [
+            {
+             "id": "ch1-hesaban-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۱ حسابان — تابع",
+             "file": "audio/ch1-hesaban-summary.ogg",
+             "duration": 397
+            },
+            {
+             "id": "ch1-hesaban-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ حسابان — قسمت ۱: تبدیل نمودار توابع",
+             "file": "audio/ch1-hesaban-comp-p1.ogg",
+             "duration": 355
+            }
+           ]
           }
          ]
         },
@@ -183,7 +198,30 @@
          "id": "hesaban-ch1",
          "number": 1,
          "title": "تابع",
-         "sections": []
+         "sections": [
+          {
+           "id": "hesaban-ch1-s1",
+           "number": 1,
+           "title": "فصل ۱ — خلاصه و جامع",
+           "description": "تبدیل نمودار توابع، تابع درجه سوم، یکنوایی و تقسیم چندجمله‌ای‌ها",
+           "audios": [
+            {
+             "id": "ch1-hesaban-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۱ حسابان — تابع",
+             "file": "audio/ch1-hesaban-summary.ogg",
+             "duration": 397
+            },
+            {
+             "id": "ch1-hesaban-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ حسابان — قسمت ۱: تبدیل نمودار توابع",
+             "file": "audio/ch1-hesaban-comp-p1.ogg",
+             "duration": 355
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "hesaban-ch2",

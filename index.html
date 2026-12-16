@@ -277,7 +277,7 @@ function saveProgress(id,pos,done){const p=progress();p[id]={pos,done:!!done,at:
 const allAudios=s=>s.chapters.flatMap(c=>c.sections.flatMap(x=>x.audios||[]));
 const subjectProgress=s=>{const a=allAudios(s);if(!a.length)return 0;const p=progress();return Math.round(a.filter(x=>p[x.id]?.done).length/a.length*100)};
 const decor=id=>`<div class="decor" aria-hidden="true">${(DECOR[id]||["✦","درس","ویس","🎧"]).map((x,i)=>`<span class="d${i+1}">${x}</span>`).join("")}</div>`;
-const ring=(s,pr)=>{const r=19,c=2*Math.PI*r;return `<div class="ring" title="پیشرفت شنیدن"><svg viewBox="0 0 46 46"><circle class="track" cx="23" cy="23" r="${r}"></circle><circle class="bar" cx="23" cy="23" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-pr/100)}"></circle></svg><b>${fa(pr)}٪</b></div>`};
+const ring=(s,pr)=>{if(!pr)return "";const r=19,c=2*Math.PI*r;return `<div class="ring" title="پیشرفت شنیدن"><svg viewBox="0 0 46 46"><circle class="track" cx="23" cy="23" r="${r}"></circle><circle class="bar" cx="23" cy="23" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-pr/100)}"></circle></svg><b>${fa(pr)}٪</b></div>`};
 const hero=(s,title,desc,meta)=>`<div class="hero" style="--c:${s.color}">${decor(s.id)}
   <div class="hero-icon">${s.icon}</div><h2>${title}</h2>${desc?`<p>${desc}</p>`:""}
   ${meta?`<div class="meta">${meta.map(x=>`<span>${x}</span>`).join("")}</div>`:""}</div>`;

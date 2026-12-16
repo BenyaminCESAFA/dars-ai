@@ -83,6 +83,20 @@
              "title": "خلاصه سریع فصل ۱ — نظریه اعداد",
              "file": "audio/ch1-gosaste-summary.ogg",
              "duration": 476
+            },
+            {
+             "id": "ch1-gosaste-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ — نظریه اعداد — قسمت 1",
+             "file": "audio/ch1-gosaste-comp-p1.ogg",
+             "duration": 549
+            },
+            {
+             "id": "ch1-gosaste-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ — نظریه اعداد — قسمت 2",
+             "file": "audio/ch1-gosaste-comp-p2.ogg",
+             "duration": 525
             }
            ]
           }
@@ -322,6 +336,20 @@
              "title": "خلاصه سریع فصل ۱ — نظریه اعداد",
              "file": "audio/ch1-gosaste-summary.ogg",
              "duration": 476
+            },
+            {
+             "id": "ch1-gosaste-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ — نظریه اعداد — قسمت 1",
+             "file": "audio/ch1-gosaste-comp-p1.ogg",
+             "duration": 549
+            },
+            {
+             "id": "ch1-gosaste-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ — نظریه اعداد — قسمت 2",
+             "file": "audio/ch1-gosaste-comp-p2.ogg",
+             "duration": 525
             }
            ]
           }

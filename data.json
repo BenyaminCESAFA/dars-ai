@@ -39,14 +39,14 @@
              "type": "comprehensive",
              "title": "درس جامع فصل ۱ حسابان — قسمت ۱: تبدیل نمودار توابع",
              "file": "audio/ch1-hesaban-comp-p1.ogg",
-             "duration": 355
+             "duration": 511
             },
             {
              "id": "ch1-hesaban-comp-p2",
              "type": "comprehensive",
              "title": "درس جامع فصل ۱ حسابان — قسمت ۲: درجه سوم، یکنوایی و تقسیم",
              "file": "audio/ch1-hesaban-comp-p2.ogg",
-             "duration": 305
+             "duration": 517
             }
            ]
           }
@@ -76,7 +76,15 @@
            "number": 1,
            "title": "خلاصه و جامع ترم اول",
            "description": "نظریه اعداد و آشنایی با گراف",
-           "audios": []
+           "audios": [
+            {
+             "id": "ch1-gosaste-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۱ — نظریه اعداد",
+             "file": "audio/ch1-gosaste-summary.ogg",
+             "duration": 476
+            }
+           ]
           }
          ]
         },
@@ -224,14 +232,14 @@
              "type": "comprehensive",
              "title": "درس جامع فصل ۱ حسابان — قسمت ۱: تبدیل نمودار توابع",
              "file": "audio/ch1-hesaban-comp-p1.ogg",
-             "duration": 355
+             "duration": 511
             },
             {
              "id": "ch1-hesaban-comp-p2",
              "type": "comprehensive",
              "title": "درس جامع فصل ۱ حسابان — قسمت ۲: درجه سوم، یکنوایی و تقسیم",
              "file": "audio/ch1-hesaban-comp-p2.ogg",
-             "duration": 305
+             "duration": 517
             }
            ]
           }
@@ -301,7 +309,23 @@
          "id": "gosaste-ch1",
          "number": 1,
          "title": "آشنایی با نظریه اعداد",
-         "sections": []
+         "sections": [
+          {
+           "id": "gosaste-ch1-s1",
+           "number": 1,
+           "title": "فصل ۱ — خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "ch1-gosaste-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۱ — نظریه اعداد",
+             "file": "audio/ch1-gosaste-summary.ogg",
+             "duration": 476
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "gosaste-ch2",

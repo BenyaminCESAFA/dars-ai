@@ -143,6 +143,7 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
 .empty .big{font-size:38px;display:block;margin-bottom:8px;filter:drop-shadow(0 10px 20px rgba(124,92,255,.4))}
 .audio-card{position:relative;overflow:hidden;border-radius:28px;padding:21px;margin-bottom:14px;backdrop-filter:blur(17px);
   box-shadow:0 20px 46px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.11)}
+.audio-card.prerequisite{background:linear-gradient(150deg,rgba(255,207,63,.28),rgba(255,255,255,.045) 62%);border:1px solid rgba(255,207,63,.34)}
 .audio-card.summary{background:linear-gradient(150deg,rgba(0,194,168,.25),rgba(255,255,255,.045) 62%);border:1px solid rgba(46,230,200,.28)}
 .audio-card.comprehensive{background:linear-gradient(150deg,rgba(124,92,255,.32),rgba(255,255,255,.045) 62%);border:1px solid rgba(167,139,250,.34)}
 .audio-card::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;left:-70px;bottom:-105px;filter:blur(7px);opacity:.35}
@@ -151,6 +152,7 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
 .audio-card>*{position:relative;z-index:1}
 .audio-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .kind{display:inline-flex;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:900}
+.prerequisite .kind{color:#ffe08a;background:rgba(255,207,63,.15);border:1px solid rgba(255,207,63,.3)}
 .summary .kind{color:#52f0d2;background:rgba(0,194,168,.14);border:1px solid rgba(46,230,200,.24)}
 .comprehensive .kind{color:#cdbcff;background:rgba(124,92,255,.17);border:1px solid rgba(167,139,250,.28)}
 .audio-card .t{font-size:19px;font-weight:900;margin-top:13px;line-height:1.75}
@@ -164,6 +166,7 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
   display:inline-flex;align-items:center;gap:9px;transition:transform .15s}
 .play-btn:active{transform:scale(.95)}
 .play-btn svg{width:17px;height:17px;fill:#fff}
+.prerequisite .play-btn{background:linear-gradient(135deg,#e0a800,#ffcf3f);color:#231a00;box-shadow:0 13px 30px rgba(255,207,63,.35)}
 .summary .play-btn{background:linear-gradient(135deg,#00b79b,#00c2a8);box-shadow:0 13px 30px rgba(0,194,168,.34)}
 .comprehensive .play-btn{background:linear-gradient(135deg,#7c5cff,#2ea6ff);box-shadow:0 13px 30px rgba(124,92,255,.42)}
 .pct{color:var(--muted);font-size:12px;font-weight:900}
@@ -354,13 +357,13 @@ function openSection(i,j,k){
   const chapterLabel=s.id==="term1"?c.title:`فصل ${fa(c.number)}: ${c.title}`;
   let h=`<button class="back" onclick="openChapter(${i},${j})">› ${chapterLabel}</button>`+
     hero(s,x.title,x.description||`${s.title} · ${chapterLabel}`,[s.title,chapterLabel]);
-  const order={summary:0,comprehensive:1};
+  const order={prerequisite:0,summary:1,comprehensive:2};
   const audios=[...(x.audios||[])].sort((a,b)=>order[a.type]-order[b.type]);
   if(!audios.length)h+=`<div class="empty"><span class="big">🎧</span>برای این بخش هنوز ویسی ساخته نشده.<br>خلاصه و جامعش به‌زودی همین‌جا قرار می‌گیره.</div>`;
   audios.forEach((a,idx)=>{
     const pr=p[a.id],pct=pr?.done?100:(pr&&a.duration?Math.min(100,Math.round(pr.pos/a.duration*100)):0);
     h+=`<div class="audio-card ${a.type}">
-      <div class="audio-head"><span class="kind">${a.type==="summary"?"⚡ خلاصه سریع":"🎓 درس جامع"}</span>
+      <div class="audio-head"><span class="kind">${a.type==="prerequisite"?"🧩 پیش‌نیاز":a.type==="summary"?"⚡ خلاصه سریع":"🎓 درس جامع"}</span>
       <span class="pct">${pr?.done?"✅ کامل شنیده‌شده":pct?fa(pct)+"٪ شنیده‌شده":"شروع نشده"}</span></div>
       <div class="t">${a.title}</div>
       <div class="d">⏱ ${durFa(a.duration)}${pr&&!pr.done&&pr.pos>3?" · ادامه از "+fmt(pr.pos):""}</div>
@@ -368,7 +371,7 @@ function openSection(i,j,k){
       <div class="play-row"><button class="play-btn" onclick='playQueue(${JSON.stringify(audios.map(z=>z.id))},${idx})'>
         <svg viewBox="0 0 24 24"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10-6.8a1.1 1.1 0 0 0 0-1.8l-10-6.8c-.7-.4-1.6.1-1.6.9z"/></svg>
         ${pr&&!pr.done&&pr.pos>3?"ادامه پخش":"پخش ویس"}</button>
-        <span class="pct">${a.type==="summary"?"مرور سریع":"آموزش کامل"}</span></div></div>`;
+        <span class="pct">${a.type==="prerequisite"?"واژه‌ها و مفاهیم پایه":a.type==="summary"?"مرور سریع":"آموزش کامل"}</span></div></div>`;
   });
   refreshApp(h);
 }
@@ -401,7 +404,7 @@ function loadCurrent(autoplay){
   player.classList.add("show");
   document.getElementById("pCover").textContent=s.icon;
   document.getElementById("pTitle").textContent=a.title;
-  document.getElementById("pKind").textContent=(a.type==="summary"?"⚡ خلاصه سریع":"🎓 درس جامع")+" · "+s.title;
+  document.getElementById("pKind").textContent=(a.type==="prerequisite"?"🧩 پیش‌نیاز":a.type==="summary"?"⚡ خلاصه سریع":"🎓 درس جامع")+" · "+s.title;
   document.getElementById("tCur").textContent="0:00";
   document.getElementById("tDur").textContent=fmt(a.duration||0);
   paintWave(0);lastSaveSecond=-1;

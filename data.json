@@ -40,6 +40,13 @@
              "title": "درس جامع فصل ۱ حسابان — قسمت ۱: تبدیل نمودار توابع",
              "file": "audio/ch1-hesaban-comp-p1.ogg",
              "duration": 355
+            },
+            {
+             "id": "ch1-hesaban-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ حسابان — قسمت ۲: درجه سوم، یکنوایی و تقسیم",
+             "file": "audio/ch1-hesaban-comp-p2.ogg",
+             "duration": 305
             }
            ]
           }
@@ -218,6 +225,13 @@
              "title": "درس جامع فصل ۱ حسابان — قسمت ۱: تبدیل نمودار توابع",
              "file": "audio/ch1-hesaban-comp-p1.ogg",
              "duration": 355
+            },
+            {
+             "id": "ch1-hesaban-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ حسابان — قسمت ۲: درجه سوم، یکنوایی و تقسیم",
+             "file": "audio/ch1-hesaban-comp-p2.ogg",
+             "duration": 305
             }
            ]
           }

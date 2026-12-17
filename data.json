@@ -563,6 +563,13 @@
              "title": "درس جامع فصل 2 — ادبیات پایداری — قسمت 2",
              "file": "audio/ch2-farsi-comp-p2.ogg",
              "duration": 580
+            },
+            {
+             "id": "ch3-farsi-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 3 — ادبیات غنایی — قسمت 1",
+             "file": "audio/ch3-farsi-comp-p1.ogg",
+             "duration": 523
             }
            ]
           }
@@ -1793,7 +1800,23 @@
          "id": "farsi-ch3",
          "number": 3,
          "title": "ادبیات غنایی",
-         "sections": []
+         "sections": [
+          {
+           "id": "farsi-ch3-s1",
+           "number": 1,
+           "title": "فصل 3 — پیش‌نیاز، خلاصه و جامع",
+           "description": "ادبیات غنایی",
+           "audios": [
+            {
+             "id": "ch3-farsi-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 3 — ادبیات غنایی — قسمت 1",
+             "file": "audio/ch3-farsi-comp-p1.ogg",
+             "duration": 523
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "farsi-ch4",

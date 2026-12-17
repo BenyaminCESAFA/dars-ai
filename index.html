@@ -1362,6 +1362,8 @@ h1{font-size:25px}.kicker{font-size:11px}
 .lyr-line .w{background:linear-gradient(to left,#fff calc(var(--p,0%)),rgba(255,255,255,.38) calc(var(--p,0%)));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lyr-line[data-dist="0"] .w{background-image:linear-gradient(to left,#fff calc(var(--p,0%)),rgba(255,255,255,.45) calc(var(--p,0%)))}
 .math{direction:ltr;unicode-bidi:isolate}
+/* dars-lyrics-fix-v1: active class + autoscroll guard */
+.lyr-line.active{opacity:1;filter:blur(0);transform:scale(1.02)}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -1983,12 +1985,15 @@ function lightWords(el,frac,line,now){
       state.activeIdx = idx;
 
       const nodes = lyrLines.querySelectorAll(".lyr-line");
-      nodes.forEach((n, i) => (n.dataset.dist = String(Math.min(3, Math.abs(i - idx)))));
+      nodes.forEach((n, i) => { n.dataset.dist = String(Math.min(3, Math.abs(i - idx))); n.classList.toggle("active", i === idx); });
       if(nodes[idx]) lightWords(nodes[idx],0,lines[idx],state.currentTime);
 
       if ((changed || forceScroll) && !state.userScrolling && nodes[idx]) {
         const top = nodes[idx].offsetTop - lyrLines.clientHeight * 0.28;
+        state.autoScrolling = true;
         lyrLines.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+        clearTimeout(state.autoScrollTimer);
+        state.autoScrollTimer = setTimeout(() => { state.autoScrolling = false; }, 650);
       }
     }
 
@@ -2164,6 +2169,7 @@ function lightWords(el,frac,line,now){
     });
 
     lyrLines.addEventListener("scroll", () => {
+      if (state.autoScrolling) return;
       state.userScrolling = true;
       lyrLines.classList.add("user-scrolling");
       clearTimeout(state.scrollTimer);

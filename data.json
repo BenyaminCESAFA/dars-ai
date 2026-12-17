@@ -260,6 +260,13 @@
              "title": "درس جامع فصل ۲ — دینامیک و حرکت دایره‌ای — قسمت 1",
              "file": "audio/ch2-fizik-comp-p1.ogg",
              "duration": 523
+            },
+            {
+             "id": "ch2-fizik-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۲ — دینامیک و حرکت دایره‌ای — قسمت 2",
+             "file": "audio/ch2-fizik-comp-p2.ogg",
+             "duration": 517
             }
            ]
           }
@@ -918,6 +925,13 @@
              "title": "درس جامع فصل ۲ — دینامیک و حرکت دایره‌ای — قسمت 1",
              "file": "audio/ch2-fizik-comp-p1.ogg",
              "duration": 523
+            },
+            {
+             "id": "ch2-fizik-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۲ — دینامیک و حرکت دایره‌ای — قسمت 2",
+             "file": "audio/ch2-fizik-comp-p2.ogg",
+             "duration": 517
             }
            ]
           }

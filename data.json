@@ -164,6 +164,20 @@
            "description": "حرکت، دینامیک و نوسان و موج تا صفحه ۷۷",
            "audios": [
             {
+             "id": "ch1-fizik-prereq-p1",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۱ فیزیک — زبان حرکت بر خط راست — قسمت 1",
+             "file": "audio/ch1-fizik-prereq-p1.ogg",
+             "duration": 530
+            },
+            {
+             "id": "ch1-fizik-prereq-p2",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۱ فیزیک — زبان حرکت بر خط راست — قسمت 2",
+             "file": "audio/ch1-fizik-prereq-p2.ogg",
+             "duration": 517
+            },
+            {
              "id": "ch1-fizik-summary",
              "type": "summary",
              "title": "خلاصه سریع فصل ۱ — حرکت بر خط راست",
@@ -671,6 +685,20 @@
            "title": "فصل ۱ — خلاصه و جامع",
            "description": "",
            "audios": [
+            {
+             "id": "ch1-fizik-prereq-p1",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۱ فیزیک — زبان حرکت بر خط راست — قسمت 1",
+             "file": "audio/ch1-fizik-prereq-p1.ogg",
+             "duration": 530
+            },
+            {
+             "id": "ch1-fizik-prereq-p2",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۱ فیزیک — زبان حرکت بر خط راست — قسمت 2",
+             "file": "audio/ch1-fizik-prereq-p2.ogg",
+             "duration": 517
+            },
             {
              "id": "ch1-fizik-summary",
              "type": "summary",

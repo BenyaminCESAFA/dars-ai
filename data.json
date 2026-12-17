@@ -49,6 +49,13 @@
              "duration": 563
             },
             {
+             "id": "ch2-hesaban-prereq-p2",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۲ — مثلثات — قسمت 2",
+             "file": "audio/ch2-hesaban-prereq-p2.ogg",
+             "duration": 547
+            },
+            {
              "id": "ch1-hesaban-summary",
              "type": "summary",
              "title": "خلاصه سریع فصل ۱ حسابان — تابع",
@@ -691,6 +698,13 @@
              "title": "پیش‌نیاز فصل ۲ — مثلثات — قسمت 1",
              "file": "audio/ch2-hesaban-prereq-p1.ogg",
              "duration": 563
+            },
+            {
+             "id": "ch2-hesaban-prereq-p2",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۲ — مثلثات — قسمت 2",
+             "file": "audio/ch2-hesaban-prereq-p2.ogg",
+             "duration": 547
             },
             {
              "id": "ch2-hesaban-summary",

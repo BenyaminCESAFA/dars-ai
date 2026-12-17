@@ -794,6 +794,13 @@
              "duration": 473
             },
             {
+             "id": "ch2-hoviyat-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس دوم — پدیده‌های اجتماعی",
+             "file": "audio/ch2-hoviyat-summary.ogg",
+             "duration": 595
+            },
+            {
              "id": "ch1-hoviyat-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع درس ۱ — کنش‌های ما — قسمت 1",
@@ -2084,7 +2091,23 @@
          "id": "hoviyat-ch2",
          "number": 2,
          "title": "پدیده‌های اجتماعی",
-         "sections": []
+         "sections": [
+          {
+           "id": "hoviyat-ch2-s1",
+           "number": 1,
+           "title": "فصل 2 — پیش‌نیاز، خلاصه و جامع",
+           "description": "پدیده‌های اجتماعی",
+           "audios": [
+            {
+             "id": "ch2-hoviyat-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس دوم — پدیده‌های اجتماعی",
+             "file": "audio/ch2-hoviyat-summary.ogg",
+             "duration": 595
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "hoviyat-ch3",

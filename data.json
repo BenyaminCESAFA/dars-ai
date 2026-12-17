@@ -570,6 +570,13 @@
              "title": "درس جامع فصل 2 — ادبیات پایداری — قسمت 1",
              "file": "audio/ch2-farsi-comp-p1.ogg",
              "duration": 526
+            },
+            {
+             "id": "ch2-farsi-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 2 — ادبیات پایداری — قسمت 2",
+             "file": "audio/ch2-farsi-comp-p2.ogg",
+             "duration": 580
             }
            ]
           }
@@ -1658,6 +1665,13 @@
              "title": "درس جامع فصل 2 — ادبیات پایداری — قسمت 1",
              "file": "audio/ch2-farsi-comp-p1.ogg",
              "duration": 526
+            },
+            {
+             "id": "ch2-farsi-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 2 — ادبیات پایداری — قسمت 2",
+             "file": "audio/ch2-farsi-comp-p2.ogg",
+             "duration": 580
             }
            ]
           }

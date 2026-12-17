@@ -226,47 +226,38 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
   background-size:200% 100%;animation:sh 1.2s infinite;border:1px solid var(--line)}
 @keyframes sh{to{background-position:-200% 0}}
 
-/* dars-lyrics-v4-sweep-exam-loop */
+/* dars-lyrics-v5-apple-exact */
 .lyrics-btn{flex:none;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;
   border-radius:999px;padding:8px 13px;font-size:12px;font-weight:900;cursor:pointer;backdrop-filter:blur(10px)}
 .lyrics-btn:active{transform:scale(.94)}
 .lyrics-btn.off{opacity:.35}
-#lyricsView{position:fixed;inset:0;z-index:70;max-width:560px;margin:0 auto;overflow:hidden;
-  opacity:0;pointer-events:none;transform:translateY(26px) scale(.985);
-  transition:opacity .38s ease,transform .44s cubic-bezier(.2,.9,.28,1.05);
-  background:
-    radial-gradient(520px 420px at 85% -6%,color-mix(in srgb,var(--pc,#7c5cff) 62%,transparent),transparent 66%),
-    radial-gradient(460px 420px at -14% 30%,color-mix(in srgb,var(--pc,#7c5cff) 34%,transparent),transparent 64%),
-    radial-gradient(560px 460px at 55% 112%,rgba(46,166,255,.26),transparent 66%),
-    linear-gradient(168deg,color-mix(in srgb,var(--pc,#7c5cff) 30%,#0a0b13),#07080d 62%)}
+#lyricsView{position:fixed;inset:0;z-index:70;max-width:560px;margin:0 auto;overflow:hidden;opacity:0;pointer-events:none;transform:translateY(26px) scale(.985);transition:opacity .38s ease,transform .44s cubic-bezier(.2,.9,.28,1.05);background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--pc,#7c5cff) 34%,#05060a),#05060a 62%),linear-gradient(180deg,color-mix(in srgb,var(--pc,#7c5cff) 16%,#05060a),#030408 78%)}
 #lyricsView.open{opacity:1;pointer-events:auto;transform:none}
-#lyricsView::before{content:"";position:absolute;inset:-18%;pointer-events:none;filter:blur(52px);opacity:.55;
-  background:radial-gradient(340px 260px at 78% 12%,var(--pc,#7c5cff),transparent 70%),radial-gradient(300px 240px at 12% 78%,#2ea6ff,transparent 70%);
-  animation:lyrDrift 14s ease-in-out infinite alternate}
-@keyframes lyrDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(-4%,3%) scale(1.12)}}
+#lyricsView::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 70% at 50% 42%,transparent 55%,rgba(0,0,0,.55))}to{transform:translate(-4%,3%) scale(1.12)}}
 .lyr-head{position:absolute;top:0;inset-inline:0;z-index:3;display:flex;align-items:center;gap:12px;
   padding:calc(14px + env(safe-area-inset-top)) 18px 26px;
   background:linear-gradient(180deg,rgba(5,6,11,.72),transparent)}
-.lyr-cover{width:52px;height:52px;flex:none;border-radius:15px;display:grid;place-items:center;font-size:24px;font-weight:900;color:#fff;
+.lyr-cover{width:46px;height:46px;flex:none;border-radius:15px;display:grid;place-items:center;font-size:24px;font-weight:900;color:#fff;
   background:linear-gradient(140deg,var(--pc,#7c5cff),color-mix(in srgb,var(--pc,#7c5cff) 45%,#000));
   box-shadow:0 14px 32px color-mix(in srgb,var(--pc,#7c5cff) 52%,transparent),inset 0 1px 0 rgba(255,255,255,.48)}
 .lyr-meta{min-width:0;flex:1}
-.lyr-title{font-size:15.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.7}
+.lyr-title{font-size:14.5px;font-weight:800;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.55}
 .lyr-kind{font-size:11.5px;color:rgba(255,255,255,.72);font-weight:800}
-.lyr-close{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
+.lyr-close{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
   background:rgba(255,255,255,.10);color:#fff;font-size:17px;font-weight:900;cursor:pointer;backdrop-filter:blur(12px)}
 .lyr-close:active{transform:scale(.92)}
-#lyrLines{position:absolute;inset:0;z-index:2;overflow-y:auto;overflow-x:hidden;padding:21vh 30px 30vh;box-sizing:border-box;max-width:100%;scrollbar-width:none;
-  -webkit-mask-image:linear-gradient(180deg,transparent,#000 13%,#000 80%,transparent);
-  mask-image:linear-gradient(180deg,transparent,#000 13%,#000 80%,transparent)}
+#lyrLines{position:absolute;top:0;left:0;right:0;bottom:198px;z-index:2;overflow-y:auto;overflow-x:hidden;padding:17vh 30px 16vh;box-sizing:border-box;max-width:100%;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 11%,#000 84%,transparent);
+  mask-image:linear-gradient(180deg,transparent,#000 11%,#000 84%,transparent)}
 #lyrLines::-webkit-scrollbar{display:none}
-.lyr-line{font-size:27px;font-weight:800;line-height:1.95;color:#fff;padding:11px 4px;cursor:pointer;
-  opacity:.26;filter:blur(1.6px);transform:scale(.975);transform-origin:right center;
+.lyr-line{font-size:28px;font-weight:800;line-height:2.05;color:#fff;padding:11px 4px;cursor:pointer;
+  opacity:.20;filter:blur(2.4px);transform:scale(.975);transform-origin:right center;
   transition:opacity .45s ease,filter .45s ease,transform .45s cubic-bezier(.2,.9,.3,1.15);
   overflow-wrap:break-word;word-break:normal;text-align:right;max-width:100%;box-sizing:border-box}
-.lyr-line.near{opacity:.52;filter:blur(.5px)}
-.lyr-line.past{opacity:.40;filter:blur(.8px)}
-.lyr-line.active{opacity:1;filter:none;transform:scale(1);
+.lyr-line.near{opacity:.48;filter:blur(1px)}
+.lyr-line.far{opacity:.11;filter:blur(3.2px)}
+.lyr-line.past{opacity:.34;filter:blur(1.4px)}
+.lyr-line.active{opacity:1;filter:none;transform:scale(1);font-size:33px;font-weight:900;line-height:1.95;
   text-shadow:0 6px 34px color-mix(in srgb,var(--pc,#7c5cff) 72%,transparent)}
 
 /* formula rendering: RichMessage-grade centered math */
@@ -298,14 +289,15 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
   -webkit-background-clip:text;background-clip:text;color:transparent;opacity:1}
 .lyr-line.exam{border-inline-start:4px solid #ffd60a;padding-inline-start:14px;border-radius:6px}
 .lyr-line.exam::before{content:"⚡ نکته امتحانی";display:block;font-size:12px;font-weight:900;color:#ffd60a;margin-bottom:2px}
-.lyr-tools{display:flex;gap:8px;justify-content:center;margin-top:8px}
-.lyr-tools button{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);color:#fff;
-  border-radius:999px;padding:7px 14px;font-size:12px;font-weight:900;cursor:pointer;font-family:inherit}
-.lyr-tools button.on{background:#ffd60a;color:#111;border-color:#ffd60a}
+.lyr-tools{display:flex;gap:6px;justify-content:center;margin-top:2px}
+.lyr-tools button{border:none;background:transparent;color:rgba(255,255,255,.62);width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:50%;padding:0}
+.lyr-tools button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lyr-tools button.on{color:#ffd60a}
+.lyr-tools button:active{transform:scale(.9)}
 .lyr-empty{text-align:center;color:rgba(255,255,255,.75);font-size:16px;font-weight:800;line-height:2.1;padding-top:16vh}
-.lyr-foot{position:absolute;bottom:0;inset-inline:0;z-index:3;padding:30px 20px calc(14px + env(safe-area-inset-bottom));
+.lyr-foot{position:absolute;bottom:0;inset-inline:0;z-index:3;padding:16px 24px calc(10px + env(safe-area-inset-bottom));
   background:linear-gradient(0deg,rgba(5,6,11,.82),transparent)}
-.lyr-progress{height:5px;border-radius:99px;background:rgba(255,255,255,.20);overflow:hidden;cursor:pointer;direction:ltr}
+.lyr-progress{height:4px;border-radius:99px;background:rgba(255,255,255,.20);overflow:hidden;cursor:pointer;direction:ltr}
 .lyr-progress i{display:block;height:100%;width:0;border-radius:99px;
   background:linear-gradient(90deg,#fff,color-mix(in srgb,var(--pc,#7c5cff) 55%,#fff));transition:width .25s linear}
 .lyr-times{display:flex;justify-content:space-between;color:rgba(255,255,255,.68);font-size:11.5px;font-weight:800;
@@ -315,13 +307,13 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
   display:grid;place-items:center;border-radius:50%;transition:transform .16s;flex:none}
 .lyr-controls button:active{transform:scale(.88)}
 .lyr-controls button svg{display:block;fill:currentColor}
-.lyr-controls .nav svg{width:26px;height:26px}
+.lyr-controls .nav svg{width:34px;height:34px}
 .lyr-controls .skip10 svg{width:30px;height:30px}
-.lyr-controls .main{width:70px;height:70px;border-radius:50%;background:#fff;color:#0a0b13;
-  box-shadow:0 18px 42px rgba(0,0,0,.5),0 0 34px color-mix(in srgb,var(--pc,#7c5cff) 55%,transparent)}
-.lyr-controls .main svg{width:32px;height:32px}
+.lyr-controls .main{width:76px;height:76px;background:transparent;color:#fff}
+.lyr-controls .main svg{width:44px;height:44px}
 .lyr-controls button.dim{opacity:.32}
-@media(max-width:380px){.lyr-line{font-size:24px;line-height:1.9}#lyrLines{padding-inline:26px}}
+@media(max-width:380px){.lyr-line{font-size:25px;line-height:2}.lyr-line.active{font-size:29px}#lyrLines{padding-inline:26px;bottom:192px}}
+@media(prefers-reduced-motion:reduce){#lyricsView,.lyr-line{transition:none}}
 @media(max-width:380px){
   body{padding-inline:13px}.card{min-height:168px;padding:16px 14px 13px}.card .t{font-size:16.5px}
   .controls button{width:50px;height:50px}.controls .main{width:66px;height:66px}
@@ -364,9 +356,10 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
     <div class="lyr-progress" id="lyrProgress"><i id="lyrBar"></i></div>
     <div class="lyr-times"><span id="lyrCur">0:00</span><span id="lyrDur">0:00</span></div>
     <div class="lyr-tools">
-      <button id="lyrLoop">🔁 تکرار جمله</button>
-      <button id="lyrBookmark">🔖 نشان</button>
-      <button id="lyrSaveNote">⚡ ذخیره نکته</button>
+      <button id="lyrLoop" aria-label="تکرار جمله" title="تکرار جمله"><svg viewBox="0 0 24 24"><path d="M17 2.5 21 6.5l-4 4"/><path d="M3 12.5v-1a5 5 0 0 1 5-5h13"/><path d="m7 21.5-4-4 4-4"/><path d="M21 11.5v1a5 5 0 0 1-5 5H3"/></svg></button>
+      <button id="lyrBookmark" aria-label="نشان کردن جمله" title="نشان"><svg viewBox="0 0 24 24"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg></button>
+      <button id="lyrSaveNote" aria-label="ذخیره نکته امتحانی" title="ذخیره نکته"><svg viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11L9.5 21.5 18.5 10H12z"/></svg></button>
+      <button id="lyrReturn" aria-label="برگرد به جمله جاری" title="جمله جاری" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3"/></svg></button>
     </div>
     <div class="lyr-controls">
       <button class="nav" id="lyrPrev" aria-label="ویس قبلی"><svg viewBox="0 0 24 24"><rect x="4.6" y="5" width="2.7" height="14" rx="1.35"/><path d="M19.6 5.9v12.2c0 1-1.1 1.6-1.95 1.05L9.4 13.05a1.25 1.25 0 0 1 0-2.1l8.25-6.1c.85-.55 1.95.05 1.95 1.05z"/></svg></button>
@@ -696,8 +689,14 @@ function wrapWords(el){
   el._weights=units.map(u=>Math.max(2,(u.textContent||"").length));
   el._wtotal=el._weights.reduce((a,b)=>a+b,0)||1;
 }
-function lightWords(el,frac){
+function lightWords(el,frac,line,now){
   if(!el||!el._units)return;
+  if(line&&line.words&&line.words.length===el._units.length){
+    el._units.forEach((u,i)=>{const w=line.words[i];
+      const wp=Math.max(0,Math.min(1,(now-w[0])/Math.max(.05,w[1]-w[0])));
+      u.style.setProperty("--p",(wp*100)+"%");u.classList.toggle("lit",wp>0)});
+    return;
+  }
   let acc=0;const target=frac*el._wtotal;
   el._units.forEach((u,i)=>{const st=acc;acc+=el._weights[i];
     const wp=Math.max(0,Math.min(1,(target-st)/el._weights[i]));
@@ -731,28 +730,32 @@ function syncLyrics(force){
   let lo=0,hi=curLines.length-1,idx=0;
   while(lo<=hi){const mid=(lo+hi)>>1;if(curLines[mid].t<=t){idx=mid;lo=mid+1}else hi=mid-1}
   const start=curLines[idx].t,end=(curLines[idx+1]?curLines[idx+1].t:(audio.duration||start+5));
-  lightWords(lyrLines.children[idx],Math.max(0,Math.min(1,(t-start)/Math.max(.1,end-start))));
+  lightWords(lyrLines.children[idx],Math.max(0,Math.min(1,(t-start)/Math.max(.1,end-start))),curLines[idx],t);
   if(idx===activeLine&&!force)return;
   activeLine=idx;
   [...lyrLines.children].forEach((el,i)=>{
     el.classList.toggle("active",i===idx);
     el.classList.toggle("near",Math.abs(i-idx)===1);
     el.classList.toggle("past",i<idx-1);
+    el.classList.toggle("far",Math.abs(i-idx)>=3);
   });
   if(Date.now()>lyrManualUntil){
     const el=lyrLines.children[idx];
     if(el)el.scrollIntoView({block:"center",behavior:force?"auto":"smooth"});
   }
 }
+let lyrRaf=0;
+function lyrTick(){if(!lyricsView.classList.contains("open")){lyrRaf=0;return}syncLyrics(false);lyrRaf=requestAnimationFrame(lyrTick)}
 function onTrackLyrics(a){loadLyrics().then(()=>{if(queue[qIndex]===a)renderLyrics(a)})}
 document.getElementById("btnLyrics").onclick=async()=>{
   const a=queue[qIndex];if(!a)return;
   await loadLyrics();renderLyrics(a);
-  lyricsView.classList.add("open");syncLyrics(true);
+  lyricsView.classList.add("open");syncLyrics(true);if(!lyrRaf)lyrRaf=requestAnimationFrame(lyrTick);
 };
 document.getElementById("btnLyrClose").onclick=()=>lyricsView.classList.remove("open");
 document.addEventListener("keydown",e=>{if(e.key==="Escape")lyricsView.classList.remove("open")});
-["touchmove","wheel"].forEach(ev=>lyrLines.addEventListener(ev,()=>{lyrManualUntil=Date.now()+4000},{passive:true}));
+["touchmove","wheel"].forEach(ev=>lyrLines.addEventListener(ev,()=>{lyrManualUntil=Date.now()+6000;document.getElementById("lyrReturn").hidden=false},{passive:true}));
+document.getElementById("lyrReturn").onclick=e=>{lyrManualUntil=0;e.currentTarget.hidden=true;syncLyrics(true)};
 document.getElementById("lyrPlay").onclick=()=>document.getElementById("btnPlay").click();
 document.getElementById("lyrBack").onclick=()=>document.getElementById("btnBack").click();
 document.getElementById("lyrFwd").onclick=()=>document.getElementById("btnFwd").click();
@@ -768,19 +771,17 @@ const lyrStore=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 const readStore=k=>{try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}};
 function curTrackFile(){const a=queue[qIndex];return a?trackFile(a):""}
 document.getElementById("lyrLoop").onclick=e=>{loopSentence=!loopSentence;e.currentTarget.classList.toggle("on",loopSentence);
-  e.currentTarget.textContent=loopSentence?"🔁 تکرار روشن":"🔁 تکرار جمله";if(navigator.vibrate)navigator.vibrate(10)};
+  if(navigator.vibrate)navigator.vibrate(10)};
 document.getElementById("lyrBookmark").onclick=e=>{
   if(activeLine<0||!curLines[activeLine])return;
   const list=readStore("dars-bookmarks");
   list.push({file:curTrackFile(),line:activeLine,t:curLines[activeLine].t,text:curLines[activeLine].text,at:Date.now()});
-  lyrStore("dars-bookmarks",list);e.currentTarget.textContent="🔖 نشان شد ✓";
-  setTimeout(()=>e.currentTarget.textContent="🔖 نشان",1600);if(navigator.vibrate)navigator.vibrate(10)};
+  lyrStore("dars-bookmarks",list);e.currentTarget.classList.add("on");setTimeout(()=>e.currentTarget.classList.remove("on"),1600);if(navigator.vibrate)navigator.vibrate(10)};
 document.getElementById("lyrSaveNote").onclick=e=>{
   if(activeLine<0||!curLines[activeLine])return;
   const list=readStore("dars-notes");
   list.push({file:curTrackFile(),line:activeLine,t:curLines[activeLine].t,text:curLines[activeLine].text,at:Date.now()});
-  lyrStore("dars-notes",list);e.currentTarget.textContent="⚡ ذخیره شد ✓";
-  setTimeout(()=>e.currentTarget.textContent="⚡ ذخیره نکته",1600);if(navigator.vibrate)navigator.vibrate(10)};
+  lyrStore("dars-notes",list);e.currentTarget.classList.add("on");setTimeout(()=>e.currentTarget.classList.remove("on"),1600);if(navigator.vibrate)navigator.vibrate(10)};
 audio.addEventListener("timeupdate",()=>{
   if(!loopSentence||activeLine<0||!curLines[activeLine])return;
   const end=curLines[activeLine+1]?curLines[activeLine+1].t:audio.duration;

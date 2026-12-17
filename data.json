@@ -285,6 +285,20 @@
              "title": "خلاصه سریع درس ۱ — هستی‌بخش",
              "file": "audio/ch1-dini-summary.ogg",
              "duration": 444
+            },
+            {
+             "id": "ch1-dini-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس ۱ — هستی‌بخش — قسمت 1",
+             "file": "audio/ch1-dini-comp-p1.ogg",
+             "duration": 578
+            },
+            {
+             "id": "ch1-dini-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس ۱ — هستی‌بخش — قسمت 2",
+             "file": "audio/ch1-dini-comp-p2.ogg",
+             "duration": 569
             }
            ]
           }
@@ -841,6 +855,20 @@
              "title": "خلاصه سریع درس ۱ — هستی‌بخش",
              "file": "audio/ch1-dini-summary.ogg",
              "duration": 444
+            },
+            {
+             "id": "ch1-dini-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس ۱ — هستی‌بخش — قسمت 1",
+             "file": "audio/ch1-dini-comp-p1.ogg",
+             "duration": 578
+            },
+            {
+             "id": "ch1-dini-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس ۱ — هستی‌بخش — قسمت 2",
+             "file": "audio/ch1-dini-comp-p2.ogg",
+             "duration": 569
             }
            ]
           }

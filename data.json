@@ -591,6 +591,13 @@
              "title": "درس جامع فصل 3 — ادبیات غنایی — قسمت 2",
              "file": "audio/ch3-farsi-comp-p2.ogg",
              "duration": 534
+            },
+            {
+             "id": "ch4-farsi-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 4 — ادبیات سفر و زندگی — قسمت 1",
+             "file": "audio/ch4-farsi-comp-p1.ogg",
+             "duration": 527
             }
            ]
           }
@@ -1904,6 +1911,13 @@
              "type": "summary",
              "title": "خلاصه سریع فصل 4 — ادبیات سفر و زندگی",
              "file": "audio/ch4-farsi-summary.ogg",
+             "duration": 527
+            },
+            {
+             "id": "ch4-farsi-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 4 — ادبیات سفر و زندگی — قسمت 1",
+             "file": "audio/ch4-farsi-comp-p1.ogg",
              "duration": 527
             }
            ]

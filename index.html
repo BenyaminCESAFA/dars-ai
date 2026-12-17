@@ -237,7 +237,7 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
 .lyrics-btn.off{opacity:.35}
 #lyricsView{position:fixed;inset:0;z-index:70;max-width:560px;margin:0 auto;overflow:hidden;opacity:0;pointer-events:none;transform:translateY(26px) scale(.985);transition:opacity .38s ease,transform .44s cubic-bezier(.2,.9,.28,1.05);background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--pc,#7c5cff) 34%,#05060a),#05060a 62%),linear-gradient(180deg,color-mix(in srgb,var(--pc,#7c5cff) 16%,#05060a),#030408 78%)}
 #lyricsView.open{opacity:1;pointer-events:auto;transform:none}
-#lyricsView::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 70% at 50% 42%,transparent 55%,rgba(0,0,0,.55))}to{transform:translate(-4%,3%) scale(1.12)}}
+#lyricsView::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 70% at 50% 42%,transparent 55%,rgba(0,0,0,.55))}
 .lyr-head{position:absolute;top:0;inset-inline:0;z-index:3;display:flex;align-items:center;gap:12px;
   padding:calc(14px + env(safe-area-inset-top)) 18px 26px;
   background:linear-gradient(180deg,rgba(5,6,11,.72),transparent)}
@@ -323,6 +323,45 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
   .controls button{width:50px;height:50px}.controls .main{width:66px;height:66px}
   #player{padding-inline:14px}.cover{width:56px;height:56px}
 }
+
+/* dars-lyrics-v6-reference: spring sheet, cover ambient, drag scrub, notes drawer, toast */
+:root{--ease-spring:cubic-bezier(.22,1,.36,1)}
+#lyricsView{transform:translateY(100%);transition:transform .45s var(--ease-spring),opacity .3s ease}
+#lyricsView.open{transform:none}
+#lyricsView.dragging{transition:none}
+.lyr-ambient{position:absolute;inset:-12%;z-index:0;pointer-events:none;background-size:cover;background-position:center;filter:blur(70px) saturate(1.7) brightness(.5);opacity:.55;transform:scale(1.15)}
+.lyr-head,.lyr-foot,#lyrLines{z-index:2}
+.lyr-grabber{position:absolute;top:calc(6px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:38px;height:4px;border-radius:99px;background:rgba(255,255,255,.32);z-index:4}
+.lyr-head{touch-action:none;cursor:grab}
+.lyr-line{transition:opacity .45s var(--ease-spring),filter .45s var(--ease-spring),transform .45s var(--ease-spring)}
+.lyr-line.mid{opacity:.24;filter:blur(2.1px)}
+#lyrLines.user-scrolling .lyr-line{filter:none!important;opacity:.62}
+#lyrLines.user-scrolling .lyr-line.active{opacity:1}
+.lyr-line.marked::after{content:" ✦";color:#ffcf3f;font-size:17px;vertical-align:middle}
+.lyr-progress{height:6px;transition:height .18s ease;touch-action:none}
+.lyr-progress.seeking{height:10px}
+.lyr-progress i{transition:none}
+.lyr-speed{border:none;background:rgba(255,255,255,.11);color:rgba(255,255,255,.88);border-radius:99px;padding:4px 11px;font-family:inherit;font-size:11px;font-weight:800;cursor:pointer;min-height:28px}
+.lyr-speed:active{transform:scale(.94)}
+.lyr-tools button{width:auto;min-width:56px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-family:inherit;font-size:10px;font-weight:700;border-radius:12px}
+.lyr-tools{gap:2px}
+#lyrLines{bottom:214px}
+@media(max-width:380px){#lyrLines{bottom:208px}}
+.notes-drawer{position:absolute;inset:auto 0 0 0;z-index:5;max-height:62dvh;background:rgba(16,17,26,.97);border-top:1px solid rgba(255,255,255,.14);border-radius:24px 24px 0 0;padding:16px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .38s var(--ease-spring);display:flex;flex-direction:column}
+.notes-drawer.open{transform:none}
+.notes-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:15px;font-weight:800}
+.notes-head button{width:44px;height:44px;border:none;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+.notes-list{overflow-y:auto;display:flex;flex-direction:column;gap:9px}
+.note-item{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:11px 12px;display:flex;gap:10px;align-items:flex-start;cursor:pointer;text-align:right;font-family:inherit;color:#fff;width:100%}
+.note-item small{display:block;color:#ffcf3f;font-size:10.5px;font-weight:800;margin-bottom:3px}
+.note-item p{font-size:13px;line-height:1.7}
+.note-del{background:none;border:none;color:rgba(255,255,255,.5);cursor:pointer;padding:6px;font-size:14px}
+.notes-empty{text-align:center;color:rgba(255,255,255,.55);font-size:13px;padding:26px 0;line-height:2}
+.toast{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%) translateY(-80px);z-index:90;background:rgba(24,26,38,.94);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:12.5px;font-weight:700;padding:10px 17px;border-radius:99px;transition:transform .32s var(--ease-spring);pointer-events:none;white-space:nowrap}
+.toast.show{transform:translateX(-50%)}
+.mini-close{flex:none;width:44px;height:44px;border:none;border-radius:50%;background:rgba(255,255,255,.07);color:rgba(255,255,255,.72);cursor:pointer;font-size:14px}
+.mini-close:active{transform:scale(.9)}
+@media(prefers-reduced-motion:reduce){#lyricsView,.notes-drawer,.toast{transition:none}}
 </style>
 </head>
 <body>
@@ -337,6 +376,7 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
     </div>
     <button class="lyrics-btn" id="btnLyrics" title="متن همگام ویس">🎤 متن</button>
     <button class="speed-pill" id="btnSpeed" title="سرعت پخش">۱×</button>
+    <button class="mini-close" id="btnMiniClose" aria-label="بستن پلیر">✕</button>
   </div>
   <div class="wave" id="wave" role="slider" aria-label="جلو و عقب بردن ویس"></div>
   <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
@@ -349,7 +389,7 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
   </div>
 </div>
 
-<div id="lyricsView" aria-label="متن همگام ویس">
+<div id="lyricsView" aria-label="متن همگام ویس"><div class="lyr-ambient" id="lyrAmbient"></div><div class="lyr-grabber"></div>
   <div class="lyr-head">
     <div class="lyr-cover" id="lyrCover">🎧</div>
     <div class="lyr-meta"><div class="lyr-title" id="lyrTitle"></div><div class="lyr-kind" id="lyrKind"></div></div>
@@ -358,12 +398,13 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
   <div id="lyrLines"></div>
   <div class="lyr-foot">
     <div class="lyr-progress" id="lyrProgress"><i id="lyrBar"></i></div>
-    <div class="lyr-times"><span id="lyrCur">0:00</span><span id="lyrDur">0:00</span></div>
+    <div class="lyr-times"><span id="lyrCur">0:00</span><button class="lyr-speed" id="lyrSpeed" aria-label="سرعت پخش">۱×</button><span id="lyrDur">-0:00</span></div>
     <div class="lyr-tools">
-      <button id="lyrLoop" aria-label="تکرار جمله" title="تکرار جمله"><svg viewBox="0 0 24 24"><path d="M17 2.5 21 6.5l-4 4"/><path d="M3 12.5v-1a5 5 0 0 1 5-5h13"/><path d="m7 21.5-4-4 4-4"/><path d="M21 11.5v1a5 5 0 0 1-5 5H3"/></svg></button>
-      <button id="lyrBookmark" aria-label="نشان کردن جمله" title="نشان"><svg viewBox="0 0 24 24"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg></button>
-      <button id="lyrSaveNote" aria-label="ذخیره نکته امتحانی" title="ذخیره نکته"><svg viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11L9.5 21.5 18.5 10H12z"/></svg></button>
-      <button id="lyrReturn" aria-label="برگرد به جمله جاری" title="جمله جاری" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3"/></svg></button>
+      <button id="lyrLoop" aria-label="تکرار جمله" title="تکرار جمله"><svg viewBox="0 0 24 24"><path d="M17 2.5 21 6.5l-4 4"/><path d="M3 12.5v-1a5 5 0 0 1 5-5h13"/><path d="m7 21.5-4-4 4-4"/><path d="M21 11.5v1a5 5 0 0 1-5 5H3"/></svg><span>تکرار جمله</span></button>
+      <button id="lyrBookmark" aria-label="نشان کردن جمله" title="نشان"><svg viewBox="0 0 24 24"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg><span>نشان</span></button>
+      <button id="lyrSaveNote" aria-label="ذخیره نکته امتحانی" title="ذخیره نکته"><svg viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11L9.5 21.5 18.5 10H12z"/></svg><span>ذخیره نکته</span></button>
+      <button id="lyrNotes" aria-label="نکته‌ها و نشان‌های من" title="نکات من"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>نکات من</span></button>
+      <button id="lyrReturn" aria-label="برگرد به جمله جاری" title="جمله جاری" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3"/></svg><span>جمله جاری</span></button>
     </div>
     <div class="lyr-controls">
       <button class="nav" id="lyrPrev" aria-label="ویس قبلی"><svg viewBox="0 0 24 24"><rect x="4.6" y="5" width="2.7" height="14" rx="1.35"/><path d="M19.6 5.9v12.2c0 1-1.1 1.6-1.95 1.05L9.4 13.05a1.25 1.25 0 0 1 0-2.1l8.25-6.1c.85-.55 1.95.05 1.95 1.05z"/></svg></button>
@@ -373,7 +414,12 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
       <button class="nav" id="lyrNext" aria-label="ویس بعدی"><svg viewBox="0 0 24 24"><rect x="16.7" y="5" width="2.7" height="14" rx="1.35"/><path d="M4.4 5.9v12.2c0 1 1.1 1.6 1.95 1.05l8.25-6.1a1.25 1.25 0 0 0 0-2.1L6.35 4.85C5.5 4.3 4.4 4.9 4.4 5.9z"/></svg></button>
     </div>
   </div>
+<div class="notes-drawer" id="notesDrawer" aria-label="نکته‌ها و نشان‌ها">
+    <div class="notes-head"><span>نکته‌ها و نشان‌های من</span><button id="closeNotes" aria-label="بستن">✕</button></div>
+    <div class="notes-list" id="notesList"></div>
+  </div>
 </div>
+<div class="toast" id="toast"></div>
 <audio id="audio" preload="metadata"></audio>
 
 <script>
@@ -712,6 +758,7 @@ function renderLyrics(a){
   const s=a._subject||{color:"#7c5cff",icon:"🎧",title:"درس"};
   lyricsView.style.setProperty("--pc",a.type==="summary"?"#00c2a8":s.color);
   document.getElementById("lyrCover").innerHTML=coverImg(s);
+  document.getElementById("lyrAmbient").style.backgroundImage=COVERS[s.id]?`url(${COVERS[s.id]})`:"";
   document.getElementById("lyrTitle").textContent=a.title;
   document.getElementById("lyrKind").textContent=(a.type==="prerequisite"?"🧩 پیش‌نیاز":a.type==="summary"?"⚡ خلاصه سریع":"🎓 درس جامع")+" · "+s.title;
   document.getElementById("lyrDur").textContent=fmt(a.duration||audio.duration||0);
@@ -722,6 +769,7 @@ function renderLyrics(a){
   curLines.forEach((ln,i)=>{
     const d=document.createElement("div");d.className="lyr-line"+(/نکته|امتحان|دام|مراقب|اشتباه رایج/.test(ln.text)?" exam":"");d.innerHTML=renderLineHtml(ln.text);
     d.onclick=()=>{lyrManualUntil=0;audio.currentTime=Math.min(ln.t+0.01,(audio.duration||ln.t+1)-0.2);audio.play().catch(()=>{});syncLyrics(true)};
+    if(readStore("dars-bookmarks").some(b=>b.file===trackFile(a)&&b.line===i))d.classList.add("marked");
     wrapWords(d);lyrLines.appendChild(d);
   });
   syncLyrics(true);
@@ -731,7 +779,7 @@ function syncLyrics(force){
   const t=(audio.currentTime||0)+0.25; /* anti-delay lead */
   document.getElementById("lyrCur").textContent=fmt(t);
   if(audio.duration){document.getElementById("lyrBar").style.width=(t/audio.duration*100)+"%";
-    document.getElementById("lyrDur").textContent=fmt(audio.duration)}
+    document.getElementById("lyrDur").textContent="-"+fmt(audio.duration-t)}
   if(!curLines.length)return;
   let lo=0,hi=curLines.length-1,idx=0;
   while(lo<=hi){const mid=(lo+hi)>>1;if(curLines[mid].t<=t){idx=mid;lo=mid+1}else hi=mid-1}
@@ -744,6 +792,7 @@ function syncLyrics(force){
     el.classList.toggle("near",Math.abs(i-idx)===1);
     el.classList.toggle("past",i<idx-1);
     el.classList.toggle("far",Math.abs(i-idx)>=3);
+    el.classList.toggle("mid",Math.abs(i-idx)===2);
   });
   if(Date.now()>lyrManualUntil){
     const el=lyrLines.children[idx];
@@ -760,6 +809,8 @@ document.getElementById("btnLyrics").onclick=async()=>{
 };
 document.getElementById("btnLyrClose").onclick=()=>lyricsView.classList.remove("open");
 document.addEventListener("keydown",e=>{if(e.key==="Escape")lyricsView.classList.remove("open")});
+let lyrScrollTimer=0;
+lyrLines.addEventListener("scroll",()=>{lyrLines.classList.add("user-scrolling");clearTimeout(lyrScrollTimer);lyrScrollTimer=setTimeout(()=>lyrLines.classList.remove("user-scrolling"),2200)},{passive:true});
 ["touchmove","wheel"].forEach(ev=>lyrLines.addEventListener(ev,()=>{lyrManualUntil=Date.now()+6000;document.getElementById("lyrReturn").hidden=false},{passive:true}));
 document.getElementById("lyrReturn").onclick=e=>{lyrManualUntil=0;e.currentTarget.hidden=true;syncLyrics(true)};
 document.getElementById("lyrPlay").onclick=()=>document.getElementById("btnPlay").click();
@@ -776,18 +827,18 @@ let loopSentence=false;
 const lyrStore=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const readStore=k=>{try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}};
 function curTrackFile(){const a=queue[qIndex];return a?trackFile(a):""}
-document.getElementById("lyrLoop").onclick=e=>{loopSentence=!loopSentence;e.currentTarget.classList.toggle("on",loopSentence);
+document.getElementById("lyrLoop").onclick=e=>{loopSentence=!loopSentence;e.currentTarget.classList.toggle("on",loopSentence);showToast(loopSentence?"تکرار جمله فعال شد":"تکرار جمله خاموش شد");
   if(navigator.vibrate)navigator.vibrate(10)};
 document.getElementById("lyrBookmark").onclick=e=>{
   if(activeLine<0||!curLines[activeLine])return;
   const list=readStore("dars-bookmarks");
   list.push({file:curTrackFile(),line:activeLine,t:curLines[activeLine].t,text:curLines[activeLine].text,at:Date.now()});
-  lyrStore("dars-bookmarks",list);e.currentTarget.classList.add("on");setTimeout(()=>e.currentTarget.classList.remove("on"),1600);if(navigator.vibrate)navigator.vibrate(10)};
+  lyrStore("dars-bookmarks",list);e.currentTarget.classList.add("on");setTimeout(()=>e.currentTarget.classList.remove("on"),1600);showToast("ذخیره شد");if(navigator.vibrate)navigator.vibrate(10)};
 document.getElementById("lyrSaveNote").onclick=e=>{
   if(activeLine<0||!curLines[activeLine])return;
   const list=readStore("dars-notes");
   list.push({file:curTrackFile(),line:activeLine,t:curLines[activeLine].t,text:curLines[activeLine].text,at:Date.now()});
-  lyrStore("dars-notes",list);e.currentTarget.classList.add("on");setTimeout(()=>e.currentTarget.classList.remove("on"),1600);if(navigator.vibrate)navigator.vibrate(10)};
+  lyrStore("dars-notes",list);e.currentTarget.classList.add("on");setTimeout(()=>e.currentTarget.classList.remove("on"),1600);showToast("ذخیره شد");if(navigator.vibrate)navigator.vibrate(10)};
 audio.addEventListener("timeupdate",()=>{
   if(!loopSentence||activeLine<0||!curLines[activeLine])return;
   const end=curLines[activeLine+1]?curLines[activeLine+1].t:audio.duration;
@@ -797,6 +848,53 @@ function syncLyrPlayBtn(){
   document.getElementById("lyrPlay").innerHTML=audio.paused?'<svg viewBox="0 0 24 24"><path d="M9 5.4v13.2c0 1 1.1 1.65 1.95 1.1l9.7-6.6a1.25 1.25 0 0 0 0-2.2l-9.7-6.6C9.1 3.75 8 4.4 8 5.4z" transform="translate(1 0)"/></svg>':'<svg viewBox="0 0 24 24"><rect x="6.4" y="5" width="4" height="14" rx="1.6"/><rect x="13.6" y="5" width="4" height="14" rx="1.6"/></svg>';
   document.getElementById("lyrPrev").classList.toggle("dim",qIndex<=0);
   document.getElementById("lyrNext").classList.toggle("dim",qIndex>=queue.length-1);
+}
+
+
+/* v6 reference interactions */
+const toastEl=document.getElementById("toast");let toastTimer=0;
+function showToast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove("show"),1900)}
+const lyrProg=document.getElementById("lyrProgress");let lyrSeeking=false;
+function lyrSeek(e){if(!audio.duration)return;const r=lyrProg.getBoundingClientRect();
+  audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration;syncLyrics(true)}
+lyrProg.addEventListener("pointerdown",e=>{lyrSeeking=true;lyrProg.classList.add("seeking");lyrProg.setPointerCapture(e.pointerId);lyrSeek(e)});
+lyrProg.addEventListener("pointermove",e=>{if(lyrSeeking)lyrSeek(e)});
+["pointerup","pointercancel"].forEach(ev=>lyrProg.addEventListener(ev,()=>{lyrSeeking=false;lyrProg.classList.remove("seeking")}));
+document.getElementById("lyrSpeed").onclick=()=>{document.getElementById("btnSpeed").click();
+  document.getElementById("lyrSpeed").textContent=fa(speeds[speedIdx])+"×";showToast("سرعت پخش: "+fa(speeds[speedIdx])+"×")};
+document.getElementById("btnMiniClose").onclick=()=>{audio.pause();player.classList.remove("show");lyricsView.classList.remove("open");showToast("پلیر بسته شد")};
+function renderNotes(){
+  const items=[...readStore("dars-notes").map(n=>({...n,kind:"نکته امتحانی"})),...readStore("dars-bookmarks").map(n=>({...n,kind:"نشان"}))].sort((a,b)=>b.at-a.at);
+  const list=document.getElementById("notesList");
+  if(!items.length){list.innerHTML='<div class="notes-empty">هنوز نکته یا نشانی ذخیره نکردی.<br>روی جمله جاری دکمه نشان یا ذخیره نکته رو بزن.</div>';return}
+  list.innerHTML="";
+  items.forEach(n=>{
+    const b=document.createElement("button");b.className="note-item";
+    b.innerHTML=`<span style="flex:1"><small>${n.kind} · ${fmt(n.t)}</small><p>${escHtml(cleanLine(n.text))}</p></span>`;
+    const del=document.createElement("span");del.className="note-del";del.textContent="✕";del.setAttribute("aria-label","حذف");
+    del.onclick=e=>{e.stopPropagation();
+      lyrStore("dars-notes",readStore("dars-notes").filter(x=>x.at!==n.at));
+      lyrStore("dars-bookmarks",readStore("dars-bookmarks").filter(x=>x.at!==n.at));renderNotes()};
+    b.appendChild(del);
+    b.onclick=()=>{
+      const a=Object.values(window._audios||{}).find(x=>trackFile(x)===n.file);
+      document.getElementById("notesDrawer").classList.remove("open");
+      if(a&&queue[qIndex]!==a){queue=[a];qIndex=0;loadCurrent(false)}
+      audio.currentTime=n.t+0.01;audio.play().catch(()=>{});syncLyrics(true)};
+    list.appendChild(b);
+  });
+}
+document.getElementById("lyrNotes").onclick=()=>{renderNotes();document.getElementById("notesDrawer").classList.add("open")};
+document.getElementById("closeNotes").onclick=()=>document.getElementById("notesDrawer").classList.remove("open");
+/* swipe down from header to close */
+let dragY=null;const lyrHead=document.querySelector(".lyr-head");
+lyrHead.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;dragY=e.clientY;lyricsView.classList.add("dragging");lyrHead.setPointerCapture(e.pointerId)});
+lyrHead.addEventListener("pointermove",e=>{if(dragY===null)return;lyricsView.style.transform=`translateY(${Math.max(0,e.clientY-dragY)}px)`});
+lyrHead.addEventListener("pointerup",e=>{if(dragY===null)return;const dy=e.clientY-dragY;dragY=null;
+  lyricsView.classList.remove("dragging");lyricsView.style.transform="";
+  if(dy>90)lyricsView.classList.remove("open")});
+if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.BackButton){
+  Telegram.WebApp.BackButton.onClick(()=>{lyricsView.classList.remove("open");document.getElementById("notesDrawer").classList.remove("open")});
 }
 
 if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}

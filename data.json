@@ -530,6 +530,13 @@
              "duration": 489
             },
             {
+             "id": "ch2-farsi-summary-p1",
+             "type": "summary",
+             "title": "خلاصه سریع فصل 2 — ادبیات پایداری — قسمت 1",
+             "file": "audio/ch2-farsi-summary-p1.ogg",
+             "duration": 323
+            },
+            {
              "id": "ch1-farsi-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع فصل ۱ — ادبیات تعلیمی — قسمت 1",
@@ -1596,7 +1603,23 @@
          "id": "farsi-ch2",
          "number": 2,
          "title": "ادبیات پایداری",
-         "sections": []
+         "sections": [
+          {
+           "id": "farsi-ch2-s1",
+           "number": 1,
+           "title": "فصل 2 — پیش‌نیاز، خلاصه و جامع",
+           "description": "ادبیات پایداری",
+           "audios": [
+            {
+             "id": "ch2-farsi-summary-p1",
+             "type": "summary",
+             "title": "خلاصه سریع فصل 2 — ادبیات پایداری — قسمت 1",
+             "file": "audio/ch2-farsi-summary-p1.ogg",
+             "duration": 323
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "farsi-ch3",

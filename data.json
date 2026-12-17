@@ -649,6 +649,13 @@
              "title": "درس جامع درس دوم — یگانه بی‌همتا — قسمت 1",
              "file": "audio/ch2-dini-comp-p1.ogg",
              "duration": 522
+            },
+            {
+             "id": "ch2-dini-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس دوم — یگانه بی‌همتا — قسمت 2",
+             "file": "audio/ch2-dini-comp-p2.ogg",
+             "duration": 514
             }
            ]
           }
@@ -1764,6 +1771,13 @@
              "title": "درس جامع درس دوم — یگانه بی‌همتا — قسمت 1",
              "file": "audio/ch2-dini-comp-p1.ogg",
              "duration": 522
+            },
+            {
+             "id": "ch2-dini-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس دوم — یگانه بی‌همتا — قسمت 2",
+             "file": "audio/ch2-dini-comp-p2.ogg",
+             "duration": 514
             }
            ]
           }

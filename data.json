@@ -693,6 +693,13 @@
              "duration": 541
             },
             {
+             "id": "ch6-dini-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس ششم — سنت‌های خداوند در زندگی",
+             "file": "audio/ch6-dini-summary.ogg",
+             "duration": 550
+            },
+            {
              "id": "ch1-dini-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع درس ۱ — هستی‌بخش — قسمت 1",
@@ -2207,7 +2214,23 @@
          "id": "dini-ch6",
          "number": 6,
          "title": "سنت‌های خداوند در زندگی",
-         "sections": []
+         "sections": [
+          {
+           "id": "dini-ch6-s1",
+           "number": 1,
+           "title": "فصل 6 — پیش‌نیاز، خلاصه و جامع",
+           "description": "سنت‌های خداوند در زندگی",
+           "audios": [
+            {
+             "id": "ch6-dini-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس ششم — سنت‌های خداوند در زندگی",
+             "file": "audio/ch6-dini-summary.ogg",
+             "duration": 550
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "dini-ch7",

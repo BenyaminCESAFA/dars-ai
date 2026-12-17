@@ -544,6 +544,13 @@
              "duration": 561
             },
             {
+             "id": "ch4-farsi-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل 4 — ادبیات سفر و زندگی",
+             "file": "audio/ch4-farsi-summary.ogg",
+             "duration": 527
+            },
+            {
              "id": "ch1-farsi-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع فصل ۱ — ادبیات تعلیمی — قسمت 1",
@@ -1885,7 +1892,23 @@
          "id": "farsi-ch4",
          "number": 4,
          "title": "ادبیات سفر و زندگی",
-         "sections": []
+         "sections": [
+          {
+           "id": "farsi-ch4-s1",
+           "number": 1,
+           "title": "فصل 4 — پیش‌نیاز، خلاصه و جامع",
+           "description": "ادبیات سفر و زندگی",
+           "audios": [
+            {
+             "id": "ch4-farsi-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل 4 — ادبیات سفر و زندگی",
+             "file": "audio/ch4-farsi-summary.ogg",
+             "duration": 527
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "farsi-ch5",

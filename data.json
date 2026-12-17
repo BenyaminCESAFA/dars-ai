@@ -114,6 +114,20 @@
            "description": "نظریه اعداد و آشنایی با گراف",
            "audios": [
             {
+             "id": "ch1-gosaste-prereq-p1",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۱ گسسته — زبان نظریه اعداد — قسمت 1",
+             "file": "audio/ch1-gosaste-prereq-p1.ogg",
+             "duration": 572
+            },
+            {
+             "id": "ch1-gosaste-prereq-p2",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۱ گسسته — زبان نظریه اعداد — قسمت 2",
+             "file": "audio/ch1-gosaste-prereq-p2.ogg",
+             "duration": 600
+            },
+            {
              "id": "ch1-gosaste-summary",
              "type": "summary",
              "title": "خلاصه سریع فصل ۱ — نظریه اعداد",
@@ -586,6 +600,20 @@
            "title": "فصل ۱ — خلاصه و جامع",
            "description": "",
            "audios": [
+            {
+             "id": "ch1-gosaste-prereq-p1",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۱ گسسته — زبان نظریه اعداد — قسمت 1",
+             "file": "audio/ch1-gosaste-prereq-p1.ogg",
+             "duration": 572
+            },
+            {
+             "id": "ch1-gosaste-prereq-p2",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۱ گسسته — زبان نظریه اعداد — قسمت 2",
+             "file": "audio/ch1-gosaste-prereq-p2.ogg",
+             "duration": 600
+            },
             {
              "id": "ch1-gosaste-summary",
              "type": "summary",

@@ -679,6 +679,13 @@
              "duration": 540
             },
             {
+             "id": "ch5-dini-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس پنجم — قدرت پرواز",
+             "file": "audio/ch5-dini-summary.ogg",
+             "duration": 541
+            },
+            {
              "id": "ch1-dini-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع درس ۱ — هستی‌بخش — قسمت 1",
@@ -2150,6 +2157,13 @@
            "title": "فصل 5 — پیش‌نیاز، خلاصه و جامع",
            "description": "قدرت پرواز",
            "audios": [
+            {
+             "id": "ch5-dini-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس پنجم — قدرت پرواز",
+             "file": "audio/ch5-dini-summary.ogg",
+             "duration": 541
+            },
             {
              "id": "ch5-dini-comp-p1",
              "type": "comprehensive",

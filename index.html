@@ -223,6 +223,68 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
 .skel{height:178px;border-radius:27px;background:linear-gradient(100deg,rgba(255,255,255,.045) 40%,rgba(255,255,255,.10) 50%,rgba(255,255,255,.045) 60%);
   background-size:200% 100%;animation:sh 1.2s infinite;border:1px solid var(--line)}
 @keyframes sh{to{background-position:-200% 0}}
+
+/* dars-lyrics-v1-apple-spotify */
+.lyrics-btn{flex:none;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;
+  border-radius:999px;padding:8px 13px;font-size:12px;font-weight:900;cursor:pointer;backdrop-filter:blur(10px)}
+.lyrics-btn:active{transform:scale(.94)}
+.lyrics-btn.off{opacity:.35}
+#lyricsView{position:fixed;inset:0;z-index:70;max-width:560px;margin:0 auto;overflow:hidden;
+  opacity:0;pointer-events:none;transform:translateY(26px) scale(.985);
+  transition:opacity .38s ease,transform .44s cubic-bezier(.2,.9,.28,1.05);
+  background:
+    radial-gradient(520px 420px at 85% -6%,color-mix(in srgb,var(--pc,#7c5cff) 62%,transparent),transparent 66%),
+    radial-gradient(460px 420px at -14% 30%,color-mix(in srgb,var(--pc,#7c5cff) 34%,transparent),transparent 64%),
+    radial-gradient(560px 460px at 55% 112%,rgba(46,166,255,.26),transparent 66%),
+    linear-gradient(168deg,color-mix(in srgb,var(--pc,#7c5cff) 30%,#0a0b13),#07080d 62%)}
+#lyricsView.open{opacity:1;pointer-events:auto;transform:none}
+#lyricsView::before{content:"";position:absolute;inset:-18%;pointer-events:none;filter:blur(52px);opacity:.55;
+  background:radial-gradient(340px 260px at 78% 12%,var(--pc,#7c5cff),transparent 70%),radial-gradient(300px 240px at 12% 78%,#2ea6ff,transparent 70%);
+  animation:lyrDrift 14s ease-in-out infinite alternate}
+@keyframes lyrDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(-4%,3%) scale(1.12)}}
+.lyr-head{position:absolute;top:0;inset-inline:0;z-index:3;display:flex;align-items:center;gap:12px;
+  padding:calc(14px + env(safe-area-inset-top)) 18px 26px;
+  background:linear-gradient(180deg,rgba(5,6,11,.72),transparent)}
+.lyr-cover{width:52px;height:52px;flex:none;border-radius:15px;display:grid;place-items:center;font-size:24px;font-weight:900;color:#fff;
+  background:linear-gradient(140deg,var(--pc,#7c5cff),color-mix(in srgb,var(--pc,#7c5cff) 45%,#000));
+  box-shadow:0 14px 32px color-mix(in srgb,var(--pc,#7c5cff) 52%,transparent),inset 0 1px 0 rgba(255,255,255,.48)}
+.lyr-meta{min-width:0;flex:1}
+.lyr-title{font-size:15.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.7}
+.lyr-kind{font-size:11.5px;color:rgba(255,255,255,.72);font-weight:800}
+.lyr-close{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.10);color:#fff;font-size:17px;font-weight:900;cursor:pointer;backdrop-filter:blur(12px)}
+.lyr-close:active{transform:scale(.92)}
+#lyrLines{position:absolute;inset:0;z-index:2;overflow-y:auto;padding:21vh 24px 30vh;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 13%,#000 80%,transparent);
+  mask-image:linear-gradient(180deg,transparent,#000 13%,#000 80%,transparent)}
+#lyrLines::-webkit-scrollbar{display:none}
+.lyr-line{font-size:27px;font-weight:800;line-height:1.95;color:#fff;padding:11px 4px;cursor:pointer;
+  opacity:.26;filter:blur(1.6px);transform:scale(.975);transform-origin:right center;
+  transition:opacity .45s ease,filter .45s ease,transform .45s cubic-bezier(.2,.9,.3,1.15);overflow-wrap:break-word}
+.lyr-line.near{opacity:.52;filter:blur(.5px)}
+.lyr-line.past{opacity:.40;filter:blur(.8px)}
+.lyr-line.active{opacity:1;filter:none;transform:scale(1);
+  text-shadow:0 6px 34px color-mix(in srgb,var(--pc,#7c5cff) 72%,transparent)}
+.lyr-empty{text-align:center;color:rgba(255,255,255,.75);font-size:16px;font-weight:800;line-height:2.1;padding-top:16vh}
+.lyr-foot{position:absolute;bottom:0;inset-inline:0;z-index:3;padding:30px 20px calc(14px + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg,rgba(5,6,11,.82),transparent)}
+.lyr-progress{height:5px;border-radius:99px;background:rgba(255,255,255,.20);overflow:hidden;cursor:pointer;direction:ltr}
+.lyr-progress i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,#fff,color-mix(in srgb,var(--pc,#7c5cff) 55%,#fff));transition:width .25s linear}
+.lyr-times{display:flex;justify-content:space-between;color:rgba(255,255,255,.68);font-size:11.5px;font-weight:800;
+  direction:ltr;font-variant-numeric:tabular-nums;margin-top:7px}
+.lyr-controls{display:flex;align-items:center;justify-content:space-between;max-width:380px;margin:6px auto 0;direction:ltr}
+.lyr-controls button{border:none;background:transparent;color:#fff;cursor:pointer;width:54px;height:54px;padding:0;
+  display:grid;place-items:center;border-radius:50%;transition:transform .16s;flex:none}
+.lyr-controls button:active{transform:scale(.88)}
+.lyr-controls button svg{display:block;fill:currentColor}
+.lyr-controls .nav svg{width:26px;height:26px}
+.lyr-controls .skip10 svg{width:30px;height:30px}
+.lyr-controls .main{width:70px;height:70px;border-radius:50%;background:#fff;color:#0a0b13;
+  box-shadow:0 18px 42px rgba(0,0,0,.5),0 0 34px color-mix(in srgb,var(--pc,#7c5cff) 55%,transparent)}
+.lyr-controls .main svg{width:32px;height:32px}
+.lyr-controls button.dim{opacity:.32}
+@media(max-width:380px){.lyr-line{font-size:24px;line-height:1.9}#lyrLines{padding-inline:19px}}
 @media(max-width:380px){
   body{padding-inline:13px}.card{min-height:168px;padding:16px 14px 13px}.card .t{font-size:16.5px}
   .controls button{width:50px;height:50px}.controls .main{width:66px;height:66px}
@@ -240,6 +302,7 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
       <div class="pt" id="pTitle"></div>
       <div class="pk"><span id="pKind"></span><span class="eq"><i></i><i></i><i></i><i></i></span></div>
     </div>
+    <button class="lyrics-btn" id="btnLyrics" title="متن همگام ویس">🎤 متن</button>
     <button class="speed-pill" id="btnSpeed" title="سرعت پخش">۱×</button>
   </div>
   <div class="wave" id="wave" role="slider" aria-label="جلو و عقب بردن ویس"></div>
@@ -250,6 +313,26 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
     <button class="main" id="btnPlay" aria-label="پخش یا توقف"><svg viewBox="0 0 24 24"><path d="M9 5.4v13.2c0 1 1.1 1.65 1.95 1.1l9.7-6.6a1.25 1.25 0 0 0 0-2.2l-9.7-6.6C9.1 3.75 8 4.4 8 5.4z" transform="translate(1 0)"/></svg></button>
     <button class="skip10" id="btnFwd" title="۱۰ ثانیه جلو" aria-label="۱۰ ثانیه جلو"><svg viewBox="0 0 24 24"><path d="M12 4.2a7.8 7.8 0 1 0 7.8 7.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M20.6 3.2v5.4h-5.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><text x="11.6" y="15.6" text-anchor="middle" font-size="7.6" font-weight="800" fill="currentColor" font-family="inherit">10</text></svg></button>
     <button class="nav" id="btnNext" title="بعدی" aria-label="ویس بعدی"><svg viewBox="0 0 24 24"><rect x="16.7" y="5" width="2.7" height="14" rx="1.35"/><path d="M4.4 5.9v12.2c0 1 1.1 1.6 1.95 1.05l8.25-6.1a1.25 1.25 0 0 0 0-2.1L6.35 4.85C5.5 4.3 4.4 4.9 4.4 5.9z"/></svg></button>
+  </div>
+</div>
+
+<div id="lyricsView" aria-label="متن همگام ویس">
+  <div class="lyr-head">
+    <div class="lyr-cover" id="lyrCover">🎧</div>
+    <div class="lyr-meta"><div class="lyr-title" id="lyrTitle"></div><div class="lyr-kind" id="lyrKind"></div></div>
+    <button class="lyr-close" id="btnLyrClose" aria-label="بستن متن">✕</button>
+  </div>
+  <div id="lyrLines"></div>
+  <div class="lyr-foot">
+    <div class="lyr-progress" id="lyrProgress"><i id="lyrBar"></i></div>
+    <div class="lyr-times"><span id="lyrCur">0:00</span><span id="lyrDur">0:00</span></div>
+    <div class="lyr-controls">
+      <button class="nav" id="lyrPrev" aria-label="ویس قبلی"><svg viewBox="0 0 24 24"><rect x="4.6" y="5" width="2.7" height="14" rx="1.35"/><path d="M19.6 5.9v12.2c0 1-1.1 1.6-1.95 1.05L9.4 13.05a1.25 1.25 0 0 1 0-2.1l8.25-6.1c.85-.55 1.95.05 1.95 1.05z"/></svg></button>
+      <button class="skip10" id="lyrBack" aria-label="۱۰ ثانیه عقب"><svg viewBox="0 0 24 24"><path d="M12 4.2a7.8 7.8 0 1 1-7.8 7.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M3.4 3.2v5.4h5.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><text x="12.4" y="15.6" text-anchor="middle" font-size="7.6" font-weight="800" fill="currentColor">10</text></svg></button>
+      <button class="main" id="lyrPlay" aria-label="پخش یا توقف"><svg viewBox="0 0 24 24"><path d="M9 5.4v13.2c0 1 1.1 1.65 1.95 1.1l9.7-6.6a1.25 1.25 0 0 0 0-2.2l-9.7-6.6C9.1 3.75 8 4.4 8 5.4z" transform="translate(1 0)"/></svg></button>
+      <button class="skip10" id="lyrFwd" aria-label="۱۰ ثانیه جلو"><svg viewBox="0 0 24 24"><path d="M12 4.2a7.8 7.8 0 1 0 7.8 7.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M20.6 3.2v5.4h-5.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><text x="11.6" y="15.6" text-anchor="middle" font-size="7.6" font-weight="800" fill="currentColor">10</text></svg></button>
+      <button class="nav" id="lyrNext" aria-label="ویس بعدی"><svg viewBox="0 0 24 24"><rect x="16.7" y="5" width="2.7" height="14" rx="1.35"/><path d="M4.4 5.9v12.2c0 1 1.1 1.6 1.95 1.05l8.25-6.1a1.25 1.25 0 0 0 0-2.1L6.35 4.85C5.5 4.3 4.4 4.9 4.4 5.9z"/></svg></button>
+    </div>
   </div>
 </div>
 <audio id="audio" preload="metadata"></audio>
@@ -418,13 +501,14 @@ function loadCurrent(autoplay){
     }
   };
   if(autoplay)audio.play().catch(()=>{});
-  updatePlayBtn();
+  updatePlayBtn();onTrackLyrics(a);
 }
 function updatePlayBtn(){
   document.getElementById("btnPlay").innerHTML=audio.paused?'<svg viewBox="0 0 24 24"><path d="M9 5.4v13.2c0 1 1.1 1.65 1.95 1.1l9.7-6.6a1.25 1.25 0 0 0 0-2.2l-9.7-6.6C9.1 3.75 8 4.4 8 5.4z" transform="translate(1 0)"/></svg>':'<svg viewBox="0 0 24 24"><rect x="6.4" y="5" width="4" height="14" rx="1.6"/><rect x="13.6" y="5" width="4" height="14" rx="1.6"/></svg>';
   player.classList.toggle("playing",!audio.paused);
   document.getElementById("btnPrev").classList.toggle("dim",qIndex<=0);
   document.getElementById("btnNext").classList.toggle("dim",qIndex>=queue.length-1);
+  if(window.syncLyrPlayBtn)syncLyrPlayBtn();
 }
 document.getElementById("btnPlay").onclick=()=>{audio.paused?audio.play().catch(()=>{}):audio.pause();updatePlayBtn()};
 document.getElementById("btnBack").onclick=()=>{audio.currentTime=Math.max(0,audio.currentTime-10)};
@@ -451,6 +535,7 @@ wave.addEventListener("pointercancel",()=>waveSeeking=false);
 audio.addEventListener("timeupdate",()=>{
   if(audio.duration&&!waveSeeking)paintWave(audio.currentTime/audio.duration);
   document.getElementById("tCur").textContent=fmt(audio.currentTime);
+  syncLyrics(false);
   const sec=Math.floor(audio.currentTime),a=queue[qIndex];
   if(a&&sec%3===0&&sec!==lastSaveSecond){lastSaveSecond=sec;saveProgress(a.id,audio.currentTime,false)}
 });
@@ -462,6 +547,79 @@ audio.addEventListener("ended",()=>{
   if(qIndex<queue.length-1){qIndex++;loadCurrent(true)}else updatePlayBtn();
 });
 audio.addEventListener("error",()=>{document.getElementById("pKind").textContent="⚠️ فایل صوتی در دسترس نیست";player.classList.remove("playing")});
+
+
+/* Synced lyrics (Apple Music / Spotify style) */
+const lyricsView=document.getElementById("lyricsView"),lyrLines=document.getElementById("lyrLines");
+let LYRICS=null,lyricsPromise=null,curLines=[],activeLine=-1,lyrManualUntil=0;
+const trackFile=a=>(a&&a.file?a.file.split("/").pop():"");
+function loadLyrics(){
+  if(LYRICS)return Promise.resolve(LYRICS);
+  if(!lyricsPromise)lyricsPromise=fetch("lyrics.json?t="+Date.now()).then(r=>r.json()).then(d=>LYRICS=d).catch(()=>LYRICS={});
+  return lyricsPromise;
+}
+function renderLyrics(a){
+  const s=a._subject||{color:"#7c5cff",icon:"🎧",title:"درس"};
+  lyricsView.style.setProperty("--pc",a.type==="summary"?"#00c2a8":s.color);
+  document.getElementById("lyrCover").textContent=s.icon;
+  document.getElementById("lyrTitle").textContent=a.title;
+  document.getElementById("lyrKind").textContent=(a.type==="prerequisite"?"🧩 پیش‌نیاز":a.type==="summary"?"⚡ خلاصه سریع":"🎓 درس جامع")+" · "+s.title;
+  document.getElementById("lyrDur").textContent=fmt(a.duration||audio.duration||0);
+  curLines=(LYRICS&&LYRICS[trackFile(a)])||[];activeLine=-1;
+  document.getElementById("btnLyrics").classList.toggle("off",!curLines.length);
+  if(!curLines.length){lyrLines.innerHTML='<div class="lyr-empty">🎤<br>متن این ویس هنوز آماده نیست.</div>';return}
+  lyrLines.innerHTML="";
+  curLines.forEach((ln,i)=>{
+    const d=document.createElement("div");d.className="lyr-line";d.textContent=ln.text;
+    d.onclick=()=>{lyrManualUntil=0;audio.currentTime=Math.min(ln.t+0.01,(audio.duration||ln.t+1)-0.2);audio.play().catch(()=>{});syncLyrics(true)};
+    lyrLines.appendChild(d);
+  });
+  syncLyrics(true);
+}
+function syncLyrics(force){
+  if(!lyricsView.classList.contains("open"))return;
+  const t=audio.currentTime||0;
+  document.getElementById("lyrCur").textContent=fmt(t);
+  if(audio.duration){document.getElementById("lyrBar").style.width=(t/audio.duration*100)+"%";
+    document.getElementById("lyrDur").textContent=fmt(audio.duration)}
+  if(!curLines.length)return;
+  let lo=0,hi=curLines.length-1,idx=0;
+  while(lo<=hi){const mid=(lo+hi)>>1;if(curLines[mid].t<=t){idx=mid;lo=mid+1}else hi=mid-1}
+  if(idx===activeLine&&!force)return;
+  activeLine=idx;
+  [...lyrLines.children].forEach((el,i)=>{
+    el.classList.toggle("active",i===idx);
+    el.classList.toggle("near",Math.abs(i-idx)===1);
+    el.classList.toggle("past",i<idx-1);
+  });
+  if(Date.now()>lyrManualUntil){
+    const el=lyrLines.children[idx];
+    if(el)el.scrollIntoView({block:"center",behavior:force?"auto":"smooth"});
+  }
+}
+function onTrackLyrics(a){loadLyrics().then(()=>{if(queue[qIndex]===a)renderLyrics(a)})}
+document.getElementById("btnLyrics").onclick=async()=>{
+  const a=queue[qIndex];if(!a)return;
+  await loadLyrics();renderLyrics(a);
+  lyricsView.classList.add("open");syncLyrics(true);
+};
+document.getElementById("btnLyrClose").onclick=()=>lyricsView.classList.remove("open");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")lyricsView.classList.remove("open")});
+["touchmove","wheel"].forEach(ev=>lyrLines.addEventListener(ev,()=>{lyrManualUntil=Date.now()+4000},{passive:true}));
+document.getElementById("lyrPlay").onclick=()=>document.getElementById("btnPlay").click();
+document.getElementById("lyrBack").onclick=()=>document.getElementById("btnBack").click();
+document.getElementById("lyrFwd").onclick=()=>document.getElementById("btnFwd").click();
+document.getElementById("lyrPrev").onclick=()=>document.getElementById("btnPrev").click();
+document.getElementById("lyrNext").onclick=()=>document.getElementById("btnNext").click();
+document.getElementById("lyrProgress").onclick=e=>{
+  if(!audio.duration)return;const r=e.currentTarget.getBoundingClientRect();
+  audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration;syncLyrics(true);
+};
+function syncLyrPlayBtn(){
+  document.getElementById("lyrPlay").innerHTML=audio.paused?'<svg viewBox="0 0 24 24"><path d="M9 5.4v13.2c0 1 1.1 1.65 1.95 1.1l9.7-6.6a1.25 1.25 0 0 0 0-2.2l-9.7-6.6C9.1 3.75 8 4.4 8 5.4z" transform="translate(1 0)"/></svg>':'<svg viewBox="0 0 24 24"><rect x="6.4" y="5" width="4" height="14" rx="1.6"/><rect x="13.6" y="5" width="4" height="14" rx="1.6"/></svg>';
+  document.getElementById("lyrPrev").classList.toggle("dim",qIndex<=0);
+  document.getElementById("lyrNext").classList.toggle("dim",qIndex>=queue.length-1);
+}
 
 if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}
 fetch("data.json?t="+Date.now()).then(r=>r.json()).then(d=>{DATA=d;GRADE=d.levels[0].grades[0];buildAudioIndex();home()})

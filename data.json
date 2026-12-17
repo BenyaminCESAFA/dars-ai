@@ -598,6 +598,13 @@
              "title": "درس جامع فصل 4 — ادبیات سفر و زندگی — قسمت 1",
              "file": "audio/ch4-farsi-comp-p1.ogg",
              "duration": 527
+            },
+            {
+             "id": "ch4-farsi-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 4 — ادبیات سفر و زندگی — قسمت 2",
+             "file": "audio/ch4-farsi-comp-p2.ogg",
+             "duration": 521
             }
            ]
           }
@@ -1919,6 +1926,13 @@
              "title": "درس جامع فصل 4 — ادبیات سفر و زندگی — قسمت 1",
              "file": "audio/ch4-farsi-comp-p1.ogg",
              "duration": 527
+            },
+            {
+             "id": "ch4-farsi-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 4 — ادبیات سفر و زندگی — قسمت 2",
+             "file": "audio/ch4-farsi-comp-p2.ogg",
+             "duration": 521
             }
            ]
           }

@@ -537,6 +537,13 @@
              "duration": 535
             },
             {
+             "id": "ch3-farsi-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل 3 — ادبیات غنایی",
+             "file": "audio/ch3-farsi-summary.ogg",
+             "duration": 561
+            },
+            {
              "id": "ch1-farsi-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع فصل ۱ — ادبیات تعلیمی — قسمت 1",
@@ -1821,6 +1828,13 @@
            "title": "فصل 3 — پیش‌نیاز، خلاصه و جامع",
            "description": "ادبیات غنایی",
            "audios": [
+            {
+             "id": "ch3-farsi-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل 3 — ادبیات غنایی",
+             "file": "audio/ch3-farsi-summary.ogg",
+             "duration": 561
+            },
             {
              "id": "ch3-farsi-comp-p1",
              "type": "comprehensive",

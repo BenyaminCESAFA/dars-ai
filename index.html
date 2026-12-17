@@ -226,7 +226,7 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
   background-size:200% 100%;animation:sh 1.2s infinite;border:1px solid var(--line)}
 @keyframes sh{to{background-position:-200% 0}}
 
-/* dars-lyrics-v3-karaoke-formula */
+/* dars-lyrics-v4-sweep-exam-loop */
 .lyrics-btn{flex:none;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;
   border-radius:999px;padding:8px 13px;font-size:12px;font-weight:900;cursor:pointer;backdrop-filter:blur(10px)}
 .lyrics-btn:active{transform:scale(.94)}
@@ -293,6 +293,15 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
 .lyr-line.active .w.lit{opacity:1;color:#fff;text-shadow:0 0 22px color-mix(in srgb,var(--pc,#7c5cff) 80%,transparent)}
 .lyr-line.active .math{opacity:.55;transition:opacity .18s}
 .lyr-line.active .math.lit{opacity:1}
+
+.lyr-line.active .w{background:linear-gradient(to left,#fff var(--p,0%),rgba(255,255,255,.38) var(--p,0%));
+  -webkit-background-clip:text;background-clip:text;color:transparent;opacity:1}
+.lyr-line.exam{border-inline-start:4px solid #ffd60a;padding-inline-start:14px;border-radius:6px}
+.lyr-line.exam::before{content:"⚡ نکته امتحانی";display:block;font-size:12px;font-weight:900;color:#ffd60a;margin-bottom:2px}
+.lyr-tools{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.lyr-tools button{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);color:#fff;
+  border-radius:999px;padding:7px 14px;font-size:12px;font-weight:900;cursor:pointer;font-family:inherit}
+.lyr-tools button.on{background:#ffd60a;color:#111;border-color:#ffd60a}
 .lyr-empty{text-align:center;color:rgba(255,255,255,.75);font-size:16px;font-weight:800;line-height:2.1;padding-top:16vh}
 .lyr-foot{position:absolute;bottom:0;inset-inline:0;z-index:3;padding:30px 20px calc(14px + env(safe-area-inset-bottom));
   background:linear-gradient(0deg,rgba(5,6,11,.82),transparent)}
@@ -354,6 +363,11 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
   <div class="lyr-foot">
     <div class="lyr-progress" id="lyrProgress"><i id="lyrBar"></i></div>
     <div class="lyr-times"><span id="lyrCur">0:00</span><span id="lyrDur">0:00</span></div>
+    <div class="lyr-tools">
+      <button id="lyrLoop">🔁 تکرار جمله</button>
+      <button id="lyrBookmark">🔖 نشان</button>
+      <button id="lyrSaveNote">⚡ ذخیره نکته</button>
+    </div>
     <div class="lyr-controls">
       <button class="nav" id="lyrPrev" aria-label="ویس قبلی"><svg viewBox="0 0 24 24"><rect x="4.6" y="5" width="2.7" height="14" rx="1.35"/><path d="M19.6 5.9v12.2c0 1-1.1 1.6-1.95 1.05L9.4 13.05a1.25 1.25 0 0 1 0-2.1l8.25-6.1c.85-.55 1.95.05 1.95 1.05z"/></svg></button>
       <button class="skip10" id="lyrBack" aria-label="۱۰ ثانیه عقب"><svg viewBox="0 0 24 24"><path d="M12 4.2a7.8 7.8 0 1 1-7.8 7.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M3.4 3.2v5.4h5.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><text x="12.4" y="15.6" text-anchor="middle" font-size="7.6" font-weight="800" fill="currentColor">10</text></svg></button>
@@ -685,7 +699,9 @@ function wrapWords(el){
 function lightWords(el,frac){
   if(!el||!el._units)return;
   let acc=0;const target=frac*el._wtotal;
-  el._units.forEach((u,i)=>{acc+=el._weights[i];u.classList.toggle("lit",acc-el._weights[i]<=target)});
+  el._units.forEach((u,i)=>{const st=acc;acc+=el._weights[i];
+    const wp=Math.max(0,Math.min(1,(target-st)/el._weights[i]));
+    u.style.setProperty("--p",(wp*100)+"%");u.classList.toggle("lit",wp>0)});
 }
 function renderLyrics(a){
   const s=a._subject||{color:"#7c5cff",icon:"🎧",title:"درس"};
@@ -699,7 +715,7 @@ function renderLyrics(a){
   if(!curLines.length){lyrLines.innerHTML='<div class="lyr-empty">🎤<br>متن این ویس هنوز آماده نیست.</div>';return}
   lyrLines.innerHTML="";
   curLines.forEach((ln,i)=>{
-    const d=document.createElement("div");d.className="lyr-line";d.innerHTML=renderLineHtml(ln.text);
+    const d=document.createElement("div");d.className="lyr-line"+(/نکته|امتحان|دام|مراقب|اشتباه رایج/.test(ln.text)?" exam":"");d.innerHTML=renderLineHtml(ln.text);
     d.onclick=()=>{lyrManualUntil=0;audio.currentTime=Math.min(ln.t+0.01,(audio.duration||ln.t+1)-0.2);audio.play().catch(()=>{});syncLyrics(true)};
     wrapWords(d);lyrLines.appendChild(d);
   });
@@ -707,7 +723,7 @@ function renderLyrics(a){
 }
 function syncLyrics(force){
   if(!lyricsView.classList.contains("open"))return;
-  const t=audio.currentTime||0;
+  const t=(audio.currentTime||0)+0.25; /* anti-delay lead */
   document.getElementById("lyrCur").textContent=fmt(t);
   if(audio.duration){document.getElementById("lyrBar").style.width=(t/audio.duration*100)+"%";
     document.getElementById("lyrDur").textContent=fmt(audio.duration)}
@@ -746,6 +762,30 @@ document.getElementById("lyrProgress").onclick=e=>{
   if(!audio.duration)return;const r=e.currentTarget.getBoundingClientRect();
   audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration;syncLyrics(true);
 };
+
+let loopSentence=false;
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const readStore=k=>{try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}};
+function curTrackFile(){const a=queue[qIndex];return a?trackFile(a):""}
+document.getElementById("lyrLoop").onclick=e=>{loopSentence=!loopSentence;e.currentTarget.classList.toggle("on",loopSentence);
+  e.currentTarget.textContent=loopSentence?"🔁 تکرار روشن":"🔁 تکرار جمله";if(navigator.vibrate)navigator.vibrate(10)};
+document.getElementById("lyrBookmark").onclick=e=>{
+  if(activeLine<0||!curLines[activeLine])return;
+  const list=readStore("dars-bookmarks");
+  list.push({file:curTrackFile(),line:activeLine,t:curLines[activeLine].t,text:curLines[activeLine].text,at:Date.now()});
+  store("dars-bookmarks",list);e.currentTarget.textContent="🔖 نشان شد ✓";
+  setTimeout(()=>e.currentTarget.textContent="🔖 نشان",1600);if(navigator.vibrate)navigator.vibrate(10)};
+document.getElementById("lyrSaveNote").onclick=e=>{
+  if(activeLine<0||!curLines[activeLine])return;
+  const list=readStore("dars-notes");
+  list.push({file:curTrackFile(),line:activeLine,t:curLines[activeLine].t,text:curLines[activeLine].text,at:Date.now()});
+  store("dars-notes",list);e.currentTarget.textContent="⚡ ذخیره شد ✓";
+  setTimeout(()=>e.currentTarget.textContent="⚡ ذخیره نکته",1600);if(navigator.vibrate)navigator.vibrate(10)};
+audio.addEventListener("timeupdate",()=>{
+  if(!loopSentence||activeLine<0||!curLines[activeLine])return;
+  const end=curLines[activeLine+1]?curLines[activeLine+1].t:audio.duration;
+  if(end&&audio.currentTime>=end-0.05)audio.currentTime=curLines[activeLine].t+0.01;
+});
 function syncLyrPlayBtn(){
   document.getElementById("lyrPlay").innerHTML=audio.paused?'<svg viewBox="0 0 24 24"><path d="M9 5.4v13.2c0 1 1.1 1.65 1.95 1.1l9.7-6.6a1.25 1.25 0 0 0 0-2.2l-9.7-6.6C9.1 3.75 8 4.4 8 5.4z" transform="translate(1 0)"/></svg>':'<svg viewBox="0 0 24 24"><rect x="6.4" y="5" width="4" height="14" rx="1.6"/><rect x="13.6" y="5" width="4" height="14" rx="1.6"/></svg>';
   document.getElementById("lyrPrev").classList.toggle("dim",qIndex<=0);

@@ -346,6 +346,13 @@
              "duration": 535
             },
             {
+             "id": "ch3-fizik-prereq-p1",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل 3 — نوسان و موج تا صفحه ۷۷ — قسمت 1",
+             "file": "audio/ch3-fizik-prereq-p1.ogg",
+             "duration": 573
+            },
+            {
              "id": "ch1-fizik-summary",
              "type": "summary",
              "title": "خلاصه سریع فصل ۱ — حرکت بر خط راست",
@@ -1234,6 +1241,13 @@
            "title": "فصل 3 — پیش‌نیاز، خلاصه و جامع",
            "description": "نوسان و موج تا صفحه ۷۷",
            "audios": [
+            {
+             "id": "ch3-fizik-prereq-p1",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل 3 — نوسان و موج تا صفحه ۷۷ — قسمت 1",
+             "file": "audio/ch3-fizik-prereq-p1.ogg",
+             "duration": 573
+            },
             {
              "id": "ch3-fizik-summary",
              "type": "summary",

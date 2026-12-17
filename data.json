@@ -712,6 +712,13 @@
              "title": "درس جامع درس سوم — توحید و سبک زندگی — قسمت 2",
              "file": "audio/ch3-dini-comp-p2.ogg",
              "duration": 392
+            },
+            {
+             "id": "ch3-dini-comp-p3",
+             "type": "comprehensive",
+             "title": "درس جامع درس سوم — توحید و سبک زندگی — قسمت 3",
+             "file": "audio/ch3-dini-comp-p3.ogg",
+             "duration": 343
             }
            ]
           }
@@ -1977,6 +1984,13 @@
              "title": "درس جامع درس سوم — توحید و سبک زندگی — قسمت 2",
              "file": "audio/ch3-dini-comp-p2.ogg",
              "duration": 392
+            },
+            {
+             "id": "ch3-dini-comp-p3",
+             "type": "comprehensive",
+             "title": "درس جامع درس سوم — توحید و سبک زندگی — قسمت 3",
+             "file": "audio/ch3-dini-comp-p3.ogg",
+             "duration": 343
             }
            ]
           }

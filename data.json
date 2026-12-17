@@ -911,6 +911,13 @@
              "title": "درس جامع درس دوم — پدیده‌های اجتماعی — قسمت 2",
              "file": "audio/ch2-hoviyat-comp-p2.ogg",
              "duration": 572
+            },
+            {
+             "id": "ch3-hoviyat-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس سوم — جامعه و فرهنگ — قسمت 1",
+             "file": "audio/ch3-hoviyat-comp-p1.ogg",
+             "duration": 515
             }
            ]
           }
@@ -2336,7 +2343,23 @@
          "id": "hoviyat-ch3",
          "number": 3,
          "title": "جامعه و فرهنگ",
-         "sections": []
+         "sections": [
+          {
+           "id": "hoviyat-ch3-s1",
+           "number": 1,
+           "title": "فصل 3 — پیش‌نیاز، خلاصه و جامع",
+           "description": "جامعه و فرهنگ",
+           "audios": [
+            {
+             "id": "ch3-hoviyat-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس سوم — جامعه و فرهنگ — قسمت 1",
+             "file": "audio/ch3-hoviyat-comp-p1.ogg",
+             "duration": 515
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "hoviyat-ch4",

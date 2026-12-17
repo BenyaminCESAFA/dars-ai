@@ -659,6 +659,13 @@
              "duration": 517
             },
             {
+             "id": "ch2-zaban-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس دوم — Look it Up",
+             "file": "audio/ch2-zaban-summary.ogg",
+             "duration": 548
+            },
+            {
              "id": "ch1-zaban-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع درس ۱ — حس قدردانی — قسمت 1",
@@ -1840,6 +1847,13 @@
            "title": "فصل 2 — پیش‌نیاز، خلاصه و جامع",
            "description": "Look it Up",
            "audios": [
+            {
+             "id": "ch2-zaban-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس دوم — Look it Up",
+             "file": "audio/ch2-zaban-summary.ogg",
+             "duration": 548
+            },
             {
              "id": "ch2-zaban-comp-p1",
              "type": "comprehensive",

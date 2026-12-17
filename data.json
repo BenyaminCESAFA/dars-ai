@@ -125,6 +125,13 @@
              "title": "درس جامع فصل ۲ هندسه — مقاطع مخروطی و دایره — قسمت 1",
              "file": "audio/ch2-hendese-comp-p1.ogg",
              "duration": 520
+            },
+            {
+             "id": "ch2-hendese-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۲ هندسه — مقاطع مخروطی و دایره — قسمت 2",
+             "file": "audio/ch2-hendese-comp-p2.ogg",
+             "duration": 610
             }
            ]
           }
@@ -662,6 +669,13 @@
              "title": "درس جامع فصل ۲ هندسه — مقاطع مخروطی و دایره — قسمت 1",
              "file": "audio/ch2-hendese-comp-p1.ogg",
              "duration": 520
+            },
+            {
+             "id": "ch2-hendese-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۲ هندسه — مقاطع مخروطی و دایره — قسمت 2",
+             "file": "audio/ch2-hendese-comp-p2.ogg",
+             "duration": 610
             }
            ]
           }

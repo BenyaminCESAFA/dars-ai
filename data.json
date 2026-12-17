@@ -744,6 +744,13 @@
              "duration": 606
             },
             {
+             "id": "ch3-salamat-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل 3 — پیشگیری از بیماری‌ها",
+             "file": "audio/ch3-salamat-summary.ogg",
+             "duration": 602
+            },
+            {
              "id": "ch1-salamat-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع فصل ۱ — سلامت چیست و سبک زندگی سالم — قسمت 1",
@@ -2042,7 +2049,23 @@
          "id": "salamat-ch3",
          "number": 3,
          "title": "برنامه غذایی سالم",
-         "sections": []
+         "sections": [
+          {
+           "id": "salamat-ch3-s1",
+           "number": 1,
+           "title": "فصل 3 — پیش‌نیاز، خلاصه و جامع",
+           "description": "پیشگیری از بیماری‌ها",
+           "audios": [
+            {
+             "id": "ch3-salamat-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل 3 — پیشگیری از بیماری‌ها",
+             "file": "audio/ch3-salamat-summary.ogg",
+             "duration": 602
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "salamat-ch4",

@@ -784,6 +784,13 @@
              "title": "درس جامع فصل 3 — پیشگیری از بیماری‌ها — قسمت 1",
              "file": "audio/ch3-salamat-comp-p1.ogg",
              "duration": 599
+            },
+            {
+             "id": "ch3-salamat-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 3 — پیشگیری از بیماری‌ها — قسمت 2",
+             "file": "audio/ch3-salamat-comp-p2.ogg",
+             "duration": 710
             }
            ]
           }
@@ -2076,6 +2083,13 @@
              "title": "درس جامع فصل 3 — پیشگیری از بیماری‌ها — قسمت 1",
              "file": "audio/ch3-salamat-comp-p1.ogg",
              "duration": 599
+            },
+            {
+             "id": "ch3-salamat-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 3 — پیشگیری از بیماری‌ها — قسمت 2",
+             "file": "audio/ch3-salamat-comp-p2.ogg",
+             "duration": 710
             }
            ]
           }

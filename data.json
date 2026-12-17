@@ -719,6 +719,13 @@
              "title": "درس جامع درس چهارم — فقط برای تو — قسمت 1",
              "file": "audio/ch4-dini-comp-p1.ogg",
              "duration": 502
+            },
+            {
+             "id": "ch4-dini-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس چهارم — فقط برای تو — قسمت 2",
+             "file": "audio/ch4-dini-comp-p2.ogg",
+             "duration": 498
             }
            ]
           }
@@ -2013,6 +2020,13 @@
              "title": "درس جامع درس چهارم — فقط برای تو — قسمت 1",
              "file": "audio/ch4-dini-comp-p1.ogg",
              "duration": 502
+            },
+            {
+             "id": "ch4-dini-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس چهارم — فقط برای تو — قسمت 2",
+             "file": "audio/ch4-dini-comp-p2.ogg",
+             "duration": 498
             }
            ]
           }

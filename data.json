@@ -273,6 +273,13 @@
              "title": "درس جامع فصل ۱ — نظریه اعداد — قسمت 2",
              "file": "audio/ch1-gosaste-comp-p2.ogg",
              "duration": 525
+            },
+            {
+             "id": "ch2-gosaste-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 2 — معرفی گراف — قسمت 1",
+             "file": "audio/ch2-gosaste-comp-p1.ogg",
+             "duration": 460
             }
            ]
           }
@@ -1026,6 +1033,13 @@
              "title": "خلاصه سریع فصل 2 — معرفی گراف",
              "file": "audio/ch2-gosaste-summary.ogg",
              "duration": 522
+            },
+            {
+             "id": "ch2-gosaste-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 2 — معرفی گراف — قسمت 1",
+             "file": "audio/ch2-gosaste-comp-p1.ogg",
+             "duration": 460
             }
            ]
           }

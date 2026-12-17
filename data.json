@@ -623,6 +623,13 @@
              "duration": 444
             },
             {
+             "id": "ch2-dini-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس دوم — یگانه بی‌همتا",
+             "file": "audio/ch2-dini-summary.ogg",
+             "duration": 543
+            },
+            {
              "id": "ch1-dini-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع درس ۱ — هستی‌بخش — قسمت 1",
@@ -1730,7 +1737,23 @@
          "id": "dini-ch2",
          "number": 2,
          "title": "یگانه بی‌همتا",
-         "sections": []
+         "sections": [
+          {
+           "id": "dini-ch2-s1",
+           "number": 1,
+           "title": "فصل 2 — پیش‌نیاز، خلاصه و جامع",
+           "description": "یگانه بی‌همتا",
+           "audios": [
+            {
+             "id": "ch2-dini-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس دوم — یگانه بی‌همتا",
+             "file": "audio/ch2-dini-summary.ogg",
+             "duration": 543
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "dini-ch3",

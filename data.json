@@ -303,6 +303,13 @@
              "title": "درس جامع فصل ۱ — مولکول‌ها در خدمت تندرستی — قسمت 2",
              "file": "audio/ch1-shimi-comp-p2.ogg",
              "duration": 596
+            },
+            {
+             "id": "ch2-shimi-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۲ — الکتروشیمی — قسمت 1",
+             "file": "audio/ch2-shimi-comp-p1.ogg",
+             "duration": 570
             }
            ]
           }
@@ -946,6 +953,13 @@
              "title": "خلاصه سریع فصل ۲ — الکتروشیمی",
              "file": "audio/ch2-shimi-summary.ogg",
              "duration": 593
+            },
+            {
+             "id": "ch2-shimi-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۲ — الکتروشیمی — قسمت 1",
+             "file": "audio/ch2-shimi-comp-p1.ogg",
+             "duration": 570
             }
            ]
           }

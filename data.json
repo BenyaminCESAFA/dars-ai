@@ -775,6 +775,13 @@
              "title": "درس جامع درس پنجم — قدرت پرواز — قسمت 2",
              "file": "audio/ch5-dini-comp-p2.ogg",
              "duration": 499
+            },
+            {
+             "id": "ch6-dini-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس ششم — سنت‌های خداوند در زندگی — قسمت 1",
+             "file": "audio/ch6-dini-comp-p1.ogg",
+             "duration": 522
             }
            ]
           }
@@ -2227,6 +2234,13 @@
              "title": "خلاصه سریع درس ششم — سنت‌های خداوند در زندگی",
              "file": "audio/ch6-dini-summary.ogg",
              "duration": 550
+            },
+            {
+             "id": "ch6-dini-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس ششم — سنت‌های خداوند در زندگی — قسمت 1",
+             "file": "audio/ch6-dini-comp-p1.ogg",
+             "duration": 522
             }
            ]
           }

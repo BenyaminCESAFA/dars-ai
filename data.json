@@ -99,6 +99,13 @@
              "duration": 526
             },
             {
+             "id": "ch2-hendese-prereq-p2",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۲ هندسه — مقاطع مخروطی و دایره — قسمت 2",
+             "file": "audio/ch2-hendese-prereq-p2.ogg",
+             "duration": 561
+            },
+            {
              "id": "ch1-hendese-summary",
              "type": "summary",
              "title": "خلاصه سریع فصل ۱ — ماتریس و کاربردها",
@@ -669,6 +676,13 @@
              "title": "پیش‌نیاز فصل ۲ هندسه — مقاطع مخروطی و دایره — قسمت 1",
              "file": "audio/ch2-hendese-prereq-p1.ogg",
              "duration": 526
+            },
+            {
+             "id": "ch2-hendese-prereq-p2",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۲ هندسه — مقاطع مخروطی و دایره — قسمت 2",
+             "file": "audio/ch2-hendese-prereq-p2.ogg",
+             "duration": 561
             },
             {
              "id": "ch2-hendese-summary",

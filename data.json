@@ -253,6 +253,13 @@
              "title": "درس جامع فصل ۱ — حرکت بر خط راست — قسمت 2",
              "file": "audio/ch1-fizik-comp-p2.ogg",
              "duration": 552
+            },
+            {
+             "id": "ch2-fizik-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۲ — دینامیک و حرکت دایره‌ای — قسمت 1",
+             "file": "audio/ch2-fizik-comp-p1.ogg",
+             "duration": 523
             }
            ]
           }
@@ -904,6 +911,13 @@
              "title": "خلاصه سریع فصل ۲ — دینامیک و حرکت دایره‌ای",
              "file": "audio/ch2-fizik-summary.ogg",
              "duration": 515
+            },
+            {
+             "id": "ch2-fizik-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۲ — دینامیک و حرکت دایره‌ای — قسمت 1",
+             "file": "audio/ch2-fizik-comp-p1.ogg",
+             "duration": 523
             }
            ]
           }

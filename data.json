@@ -400,6 +400,13 @@
              "title": "درس جامع فصل 3 — نوسان و موج تا صفحه ۷۷ — قسمت 1",
              "file": "audio/ch3-fizik-comp-p1.ogg",
              "duration": 551
+            },
+            {
+             "id": "ch3-fizik-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 3 — نوسان و موج تا صفحه ۷۷ — قسمت 2",
+             "file": "audio/ch3-fizik-comp-p2.ogg",
+             "duration": 562
             }
            ]
           }
@@ -1240,6 +1247,13 @@
              "title": "درس جامع فصل 3 — نوسان و موج تا صفحه ۷۷ — قسمت 1",
              "file": "audio/ch3-fizik-comp-p1.ogg",
              "duration": 551
+            },
+            {
+             "id": "ch3-fizik-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 3 — نوسان و موج تا صفحه ۷۷ — قسمت 2",
+             "file": "audio/ch3-fizik-comp-p2.ogg",
+             "duration": 562
             }
            ]
           }

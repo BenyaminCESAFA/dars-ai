@@ -226,6 +226,10 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
   background-size:200% 100%;animation:sh 1.2s infinite;border:1px solid var(--line)}
 @keyframes sh{to{background-position:-200% 0}}
 
+/* dars-covers-v1 subject cover images */
+.logo img,.icon img,.hero-icon img,.cover img,.lyr-cover img{width:100%;height:100%;display:block;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.12)}
+.logo:has(img),.icon:has(img),.hero-icon:has(img),.cover:has(img),.lyr-cover:has(img){background:none;box-shadow:0 13px 28px rgba(0,0,0,.38)}
+.icon:has(img)::before,.icon:has(img)::after,.hero-icon:has(img)::after,.cover:has(img)::after{display:none}
 /* dars-lyrics-v5-apple-exact */
 .lyrics-btn{flex:none;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;
   border-radius:999px;padding:8px 13px;font-size:12px;font-weight:900;cursor:pointer;backdrop-filter:blur(10px)}
@@ -391,6 +395,8 @@ const DECOR={
   hoviyat:["◎","جامعه","هویت","فرهنگ"],
   test:["🎙","صدا","تست","Gemini"]
 };
+const COVERS={term1:"covers/term1.webp",hesaban:"covers/hesaban.webp",hendese:"covers/hendese.webp",gosaste:"covers/gosaste.webp",fizik:"covers/fizik.webp",shimi:"covers/shimi.webp",farsi:"covers/farsi.webp",arabi:"covers/arabi.webp",dini:"covers/dini.webp",zaban:"covers/zaban.webp",salamat:"covers/salamat.webp",hoviyat:"covers/hoviyat.webp",test:"covers/test.webp"};
+const coverImg=s=>COVERS[s.id]?`<img src="${COVERS[s.id]}" alt="${s.title}" loading="lazy" onerror="this.remove()">`:s.icon;
 let DATA=null,GRADE=null,queue=[],qIndex=-1,lastSaveSecond=-1;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const progress=()=>store.get("dars-progress",{});
@@ -400,7 +406,7 @@ const subjectProgress=s=>{const a=allAudios(s);if(!a.length)return 0;const p=pro
 const decor=id=>`<div class="decor" aria-hidden="true">${(DECOR[id]||["✦","درس","ویس","🎧"]).map((x,i)=>`<span class="d${i+1}">${x}</span>`).join("")}</div>`;
 const ring=(s,pr)=>{if(!pr)return "";const r=19,c=2*Math.PI*r;return `<div class="ring" title="پیشرفت شنیدن"><svg viewBox="0 0 46 46"><circle class="track" cx="23" cy="23" r="${r}"></circle><circle class="bar" cx="23" cy="23" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-pr/100)}"></circle></svg><b>${fa(pr)}٪</b></div>`};
 const hero=(s,title,desc,meta)=>`<div class="hero" style="--c:${s.color}">${decor(s.id)}
-  <div class="hero-icon">${s.icon}</div><h2>${title}</h2>${desc?`<p>${desc}</p>`:""}
+  <div class="hero-icon">${coverImg(s)}</div><h2>${title}</h2>${desc?`<p>${desc}</p>`:""}
   ${meta?`<div class="meta">${meta.map(x=>`<span>${x}</span>`).join("")}</div>`:""}</div>`;
 function refreshApp(html){const app=document.getElementById("app");app.style.animation="none";void app.offsetWidth;app.style.animation="";app.innerHTML=html;window.scrollTo(0,0)}
 
@@ -410,7 +416,7 @@ function continueCard(){
   const pr=progress()[a.id];if(!pr||pr.done||pr.pos<3)return "";
   const s=a._subject;
   return `<div class="continue" style="--c:${s.color}" onclick='playQueue(${JSON.stringify([a.id])},0)'>
-    <div class="cover" style="--pc:${s.color}">${s.icon}</div>
+    <div class="cover" style="--pc:${s.color}">${coverImg(s)}</div>
     <div style="min-width:0"><div class="cs">▶ ادامه گوش دادن · ${s.title}</div>
     <div class="ct">${a.title}</div><div class="cs">از ${fmt(pr.pos)} ادامه بده</div></div>
     <div class="go"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10-6.8a1.1 1.1 0 0 0 0-1.8l-10-6.8c-.7-.4-1.6.1-1.6.9z"/></svg></div></div>`;
@@ -420,7 +426,7 @@ function home(){
   setAmbient(null);
   const total=GRADE.subjects.reduce((n,s)=>n+allAudios(s).length,0);
   const done=GRADE.subjects.reduce((n,s)=>n+allAudios(s).filter(a=>progress()[a.id]?.done).length,0);
-  let h=`<header><div class="brand"><div class="logo">🎧</div><div>
+  let h=`<header><div class="brand"><div class="logo"><img src="covers/header.webp" alt="درس‌های من" onerror="this.remove()"></div><div>
     <div class="kicker">کتابخانه صوتی آموزشی</div><h1>درس‌های من</h1></div></div>
     <div class="sub">درس رو انتخاب کن، خلاصه یا جامع رو گوش بده و از همون‌جا که موندی ادامه بده.</div>
     <div class="pills"><span class="pill">🎓 پایه <b>${GRADE.name} · ${GRADE.stream}</b></span>
@@ -430,7 +436,7 @@ function home(){
   GRADE.subjects.forEach((s,i)=>{
     const n=allAudios(s).length,pr=subjectProgress(s),featured=s.id==="term1";
     h+=`<div class="card ${featured?"featured":""}" style="--c:${s.color}" onclick="openSubject(${i})">${decor(s.id)}
-      <div class="card-top"><div class="icon">${s.icon}</div>${ring(s,pr)}</div>
+      <div class="card-top"><div class="icon">${coverImg(s)}</div>${ring(s,pr)}</div>
       <div class="t">${s.title}</div>
       <div class="s">${featured?s.description:fa(s.chapters.length)+" فصل · "+(pr?fa(pr)+"٪ شنیده‌شده":"هنوز شروع نشده")}</div>
       ${n?`<span class="badge">🎙️ ${fa(n)} ویس آماده</span>`:`<span class="badge soon">ویس‌ها به‌زودی</span>`}</div>`;
@@ -520,7 +526,7 @@ function loadCurrent(autoplay){
   const s=a._subject||{color:"#7c5cff",icon:"🎧",title:"درس"};
   player.style.setProperty("--pc",a.type==="summary"?"#00c2a8":s.color);setAmbient(s.color);store.set("dars-last",a.id);
   player.classList.add("show");
-  document.getElementById("pCover").textContent=s.icon;
+  document.getElementById("pCover").innerHTML=coverImg(s);
   document.getElementById("pTitle").textContent=a.title;
   document.getElementById("pKind").textContent=(a.type==="prerequisite"?"🧩 پیش‌نیاز":a.type==="summary"?"⚡ خلاصه سریع":"🎓 درس جامع")+" · "+s.title;
   document.getElementById("tCur").textContent="0:00";
@@ -705,7 +711,7 @@ function lightWords(el,frac,line,now){
 function renderLyrics(a){
   const s=a._subject||{color:"#7c5cff",icon:"🎧",title:"درس"};
   lyricsView.style.setProperty("--pc",a.type==="summary"?"#00c2a8":s.color);
-  document.getElementById("lyrCover").textContent=s.icon;
+  document.getElementById("lyrCover").innerHTML=coverImg(s);
   document.getElementById("lyrTitle").textContent=a.title;
   document.getElementById("lyrKind").textContent=(a.type==="prerequisite"?"🧩 پیش‌نیاز":a.type==="summary"?"⚡ خلاصه سریع":"🎓 درس جامع")+" · "+s.title;
   document.getElementById("lyrDur").textContent=fmt(a.duration||audio.duration||0);

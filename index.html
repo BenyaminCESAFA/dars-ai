@@ -558,7 +558,7 @@ function home(){
   const done=GRADE.subjects.reduce((n,s)=>n+allAudios(s).filter(a=>progress()[a.id]?.done).length,0);
   let h=`<header><div class="brand"><div class="logo"><img src="covers/header.webp" alt="درس‌های من" onerror="this.remove()"></div><div>
     <div class="kicker">کتابخانه صوتی آموزشی</div><h1>درس‌های من</h1></div></div>
-    <div class="user-row"><span class="user-pill" id="activeUserPill"></span><button class="lock-now" onclick="lockApp()">قفل کردن</button></div>
+    <div class="user-row"><span class="user-pill" id="activeUserPill">${savedAuth()?.username?"@"+savedAuth().username.replace(/^@/,""):""}</span><button class="lock-now" onclick="lockApp()">قفل کردن</button></div>
     <div class="sub">درس رو انتخاب کن، خلاصه یا جامع رو گوش بده و از همون‌جا که موندی ادامه بده.</div>
     <div class="pills"><span class="pill">🎓 پایه <b>${GRADE.name} · ${GRADE.stream}</b></span>
     <span class="pill">🎙️ <b>${fa(total)}</b> ویس آماده</span>

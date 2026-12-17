@@ -736,6 +736,12 @@
       background: linear-gradient(135deg, #7c5cff, #2ea6ff);
     }
     .track-play-btn:active { transform: scale(0.95); }
+    .track-actions { display: flex; align-items: center; gap: 8px; }
+    .track-dl-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); color: #fff; display: grid; place-items: center; cursor: pointer; }
+    .track-dl-btn svg { width: 19px; height: 19px; }
+    .mini-btn.active { color: var(--gold); background: rgba(255,207,63,.16); }
+    .mini-btn svg { width: 17px; height: 17px; }
+    /* dars-download-loop-v1 */
 
     /* ============================================================
        FLOATING MINI PLAYER (#player) — WAVEFORM + CLOSE BUTTON (✕)
@@ -1110,6 +1116,7 @@
       justify-content: space-around;
     }
     .act-btn {
+      min-width: 44px; min-height: 44px; justify-content: center;
       background: none;
       border: none;
       color: rgba(255, 255, 255, 0.55);
@@ -1503,6 +1510,8 @@ h1{font-size:25px}.kicker{font-size:11px}
           </div>
         </div>
       </div>
+      <button class="mini-btn" id="miniLoopBtn" aria-label="لوپ ویس" title="لوپ ویس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
+      <button class="mini-btn" id="miniDlBtn" aria-label="دانلود ویس در تلگرام" title="دانلود در تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button>
       <button class="mini-btn" id="miniPlayBtn" aria-label="پخش یا توقف"></button>
       <button class="mini-btn close-mini" id="miniCloseBtn" aria-label="بستن پلیر">✕</button>
     </div>
@@ -1561,6 +1570,14 @@ h1{font-size:25px}.kicker{font-size:11px}
           <button class="act-btn" id="lyrLoop">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
             <span>تکرار جمله</span>
+          </button>
+          <button class="act-btn" id="lyrLoopTrack">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/><text x="12" y="15" text-anchor="middle" font-size="8" fill="currentColor" stroke="none" font-weight="700">1</text></svg>
+            <span>لوپ ویس</span>
+          </button>
+          <button class="act-btn" id="lyrDownload">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            <span>دانلود</span>
           </button>
           <button class="act-btn" id="lyrBookmark">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
@@ -1654,7 +1671,7 @@ h1{font-size:25px}.kicker{font-size:11px}
     const state = {
       filter: "all", currentView: "home", selectedCourse: null, selectedChapter: null,
       playingCourse: null, playingTrack: null, playing: false, currentTime: 0,
-      speedIdx: 0, loopSentence: false, activeIdx: 0, userScrolling: false, scrollTimer: null,
+      speedIdx: 0, loopSentence: false, loopTrack: localStorage.getItem("dars-loop-track")==="1", activeIdx: 0, userScrolling: false, scrollTimer: null,
       savedNotes: JSON.parse(localStorage.getItem(NOTES_KEY) || "[]")
     };
 
@@ -1791,12 +1808,15 @@ const tracks = chapter.tracks;
             </div>
             <div class="track-foot">
               <span class="track-status">${t.progress ? `${t.progress}٪ شنیده‌شده` : "شروع نشده"}</span>
-              <button class="track-play-btn" data-tidx="${i}">▶ پخش ویس</button>
+              <span class="track-actions"><button class="track-dl-btn" data-dlidx="${i}" aria-label="دانلود ویس در تلگرام" title="دانلود در تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button><button class="track-play-btn" data-tidx="${i}">▶ پخش ویس</button></span>
             </div>
           </div>`
         )
         .join("");
 
+      $("trackList").querySelectorAll(".track-dl-btn").forEach((btn) => {
+        btn.addEventListener("click", () => downloadTrack(tracks[Number(btn.dataset.dlidx)]));
+      });
       $("trackList").querySelectorAll(".track-play-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const tr = tracks[Number(btn.dataset.tidx)];
@@ -2043,6 +2063,7 @@ function lightWords(el,frac,line,now){
 
 
     audio.addEventListener('ended',()=>{
+      if(state.loopTrack && state.playingTrack){ audio.currentTime=0; audio.play().catch(()=>{}); return; }
       saveProgress();
       const c=state.playingCourse; if(!c)return;
       const all=c.chapters.flatMap(ch=>ch.tracks);
@@ -2153,6 +2174,22 @@ function lightWords(el,frac,line,now){
       $("btnSpeed").textContent = `${state.playingTrack.badge.replace(/^[^\s]+\s/, "")} · ${SPEEDS[state.speedIdx]}×`;
       showToast(`سرعت پخش: ${SPEEDS[state.speedIdx]}×`);
     });
+    function syncLoopUI(){ $("lyrLoopTrack").classList.toggle("active", state.loopTrack); $("miniLoopBtn").classList.toggle("active", state.loopTrack); }
+    function toggleLoopTrack(){ state.loopTrack=!state.loopTrack; localStorage.setItem("dars-loop-track", state.loopTrack?"1":"0"); syncLoopUI(); showToast(state.loopTrack ? "لوپ ویس فعال شد" : "لوپ ویس خاموش شد"); }
+    function downloadTrack(track){
+      if(!track || !track.file){ showToast("ویسی انتخاب نشده"); return; }
+      const base = track.file.split("/").pop().replace(/\.ogg$/i,"");
+      const url = "https://t.me/pedi12xbot?start=dl_" + encodeURIComponent(base);
+      showToast("ویس داره میاد توی چت بات تلگرام");
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if(tg && tg.openTelegramLink) tg.openTelegramLink(url);
+      else window.open(url, "_blank");
+    }
+    syncLoopUI();
+    $("lyrLoopTrack").addEventListener("click", toggleLoopTrack);
+    $("miniLoopBtn").addEventListener("click", (e)=>{ e.stopPropagation(); toggleLoopTrack(); });
+    $("lyrDownload").addEventListener("click", () => downloadTrack(state.playingTrack));
+    $("miniDlBtn").addEventListener("click", (e)=>{ e.stopPropagation(); downloadTrack(state.playingTrack); });
     $("lyrLoop").addEventListener("click", () => {
       state.loopSentence = !state.loopSentence;
       $("lyrLoop").classList.toggle("active", state.loopSentence);

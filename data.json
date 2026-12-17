@@ -1105,7 +1105,7 @@
        "title": "امریکن فایل ۱",
        "icon": "🇺🇸",
        "color": "#3b82f6",
-       "description": "American English File 1 — ۱۲ یونیت، آموزش هر یونیت به‌زودی",
+       "description": "American English File 1 — ۱۲ یونیت، هر یونیت ۳ بخش آموزش تعاملی؛ ویس‌ها به‌زودی",
        "chapters": [
         {
          "id": "american-file-1-unit-1",
@@ -1115,8 +1115,22 @@
           {
            "id": "american-file-1-unit-1-s1",
            "number": 1,
-           "title": "آموزش",
-           "description": "verb be، ضمیرهای فاعلی، کشورها و ملیت‌ها، صفت‌های ملکی، زبان کلاس، اعداد و روزهای هفته · به‌زودی",
+           "title": "آموزش A — Welcome to the class",
+           "description": "verb be، ضمیرهای فاعلی، روزهای هفته و اعداد ۰ تا ۲۰ · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-1-s2",
+           "number": 2,
+           "title": "آموزش B — One world",
+           "description": "verb be، کشورها و ملیت‌ها، اعداد ۲۱ تا ۱۰۰ · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-1-s3",
+           "number": 3,
+           "title": "آموزش C — What's your email?",
+           "description": "صفت‌های ملکی، زبان کلاس و الفبا · به‌زودی",
            "audios": []
           }
          ]
@@ -1129,8 +1143,22 @@
           {
            "id": "american-file-1-unit-2-s1",
            "number": 1,
-           "title": "آموزش",
-           "description": "اسم مفرد و جمع، صفت‌ها و رنگ‌ها، دستور دادن و احساسات · به‌زودی",
+           "title": "آموزش A — Are you neat or messy?",
+           "description": "اسم مفرد و جمع، وسایل و in/on/under · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-2-s2",
+           "number": 2,
+           "title": "آموزش B — Made in America",
+           "description": "صفت‌ها، رنگ‌ها و very/really · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-2-s3",
+           "number": 3,
+           "title": "آموزش C — Slow down!",
+           "description": "دستور و let's، احساسات · به‌زودی",
            "audios": []
           }
          ]
@@ -1143,8 +1171,22 @@
           {
            "id": "american-file-1-unit-3-s1",
            "number": 1,
-           "title": "آموزش",
-           "description": "حال ساده، شغل‌ها، ترتیب کلمات در سؤال · به‌زودی",
+           "title": "آموزش A — America: the good and the bad",
+           "description": "حال ساده، عبارت‌های فعلی روزمره · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-3-s2",
+           "number": 2,
+           "title": "آموزش B — 9 to 5",
+           "description": "حال ساده و شغل‌ها · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-3-s3",
+           "number": 3,
+           "title": "آموزش C — Love me, love my dog",
+           "description": "ترتیب کلمات در سؤال و کلمات پرسشی · به‌زودی",
            "audios": []
           }
          ]
@@ -1157,8 +1199,22 @@
           {
            "id": "american-file-1-unit-4-s1",
            "number": 1,
-           "title": "آموزش",
-           "description": "خانواده، برنامه روزانه، قیدهای تکرار · به‌زودی",
+           "title": "آموزش A — Family photos",
+           "description": "possessive 's و Whose، خانواده · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-4-s2",
+           "number": 2,
+           "title": "آموزش B — From morning to night",
+           "description": "حروف اضافه زمان و مکان، برنامه روزانه · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-4-s3",
+           "number": 3,
+           "title": "آموزش C — Blue Zones",
+           "description": "قیدها و عبارت‌های تکرار، ماه‌ها · به‌زودی",
            "audios": []
           }
          ]
@@ -1171,8 +1227,22 @@
           {
            "id": "american-file-1-unit-5-s1",
            "number": 1,
-           "title": "آموزش",
-           "description": "توانایی، حال استمراری، آب‌وهوا و فصل‌ها · به‌زودی",
+           "title": "آموزش A — Vote for me",
+           "description": "can/can't و عبارت‌های فعلی · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-5-s2",
+           "number": 2,
+           "title": "آموزش B — A quiet life?",
+           "description": "حال استمراری و صدا · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-5-s3",
+           "number": 3,
+           "title": "آموزش C — A city for all seasons",
+           "description": "حال ساده یا استمراری؟ آب‌وهوا و فصل‌ها · به‌زودی",
            "audios": []
           }
          ]
@@ -1185,8 +1255,22 @@
           {
            "id": "american-file-1-unit-6-s1",
            "number": 1,
-           "title": "آموزش",
-           "description": "ضمیر مفعولی، علاقه‌ها، تاریخ و موسیقی · به‌زودی",
+           "title": "آموزش A — A North African story",
+           "description": "ضمیر مفعولی و کلمات داستان · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-6-s2",
+           "number": 2,
+           "title": "آموزش B — The second Friday in July",
+           "description": "like + فعل-ing، تاریخ و اعداد ترتیبی · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-6-s3",
+           "number": 3,
+           "title": "آموزش C — Making music",
+           "description": "مرور be یا do، موسیقی · به‌زودی",
            "audios": []
           }
          ]
@@ -1199,8 +1283,22 @@
           {
            "id": "american-file-1-unit-7-s1",
            "number": 1,
-           "title": "آموزش",
-           "description": "گذشته ساده فعل be، فعل‌های باقاعده و بی‌قاعده · به‌زودی",
+           "title": "آموزش A — Selfies",
+           "description": "گذشته ساده be: was/were و ساخت کلمه · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-7-s2",
+           "number": 2,
+           "title": "آموزش B — Wrong name, wrong place",
+           "description": "گذشته ساده فعل‌های باقاعده و عبارت‌های زمان گذشته · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-7-s3",
+           "number": 3,
+           "title": "آموزش C — Happy New Year?",
+           "description": "گذشته ساده فعل‌های بی‌قاعده، go/have/get · به‌زودی",
            "audios": []
           }
          ]
@@ -1213,8 +1311,22 @@
           {
            "id": "american-file-1-unit-8-s1",
            "number": 1,
-           "title": "آموزش",
-           "description": "داستان معمایی، خانه، مکان‌ها در گذشته · به‌زودی",
+           "title": "آموزش A — A murder mystery",
+           "description": "گذشته ساده باقاعده و بی‌قاعده · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-8-s2",
+           "number": 2,
+           "title": "آموزش B — A house with a history",
+           "description": "there is/are و some/any، خانه · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-8-s3",
+           "number": 3,
+           "title": "آموزش C — Haunted rooms",
+           "description": "there was/were و حروف اضافه مکان و حرکت · به‌زودی",
            "audios": []
           }
          ]
@@ -1227,8 +1339,22 @@
           {
            "id": "american-file-1-unit-9-s1",
            "number": 1,
-           "title": "آموزش",
-           "description": "غذا و نوشیدنی، مقدارها، مقایسه · به‌زودی",
+           "title": "آموزش A — #mydinnerlastnight",
+           "description": "اسم قابل‌شمارش و غیرقابل‌شمارش، غذا و نوشیدنی · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-9-s2",
+           "number": 2,
+           "title": "آموزش B — White gold",
+           "description": "مقدارها: how much/how many و ظرف‌های غذا · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-9-s3",
+           "number": 3,
+           "title": "آموزش C — Facts and figures",
+           "description": "صفت‌های مقایسه‌ای و اعداد بزرگ · به‌زودی",
            "audios": []
           }
          ]
@@ -1241,8 +1367,22 @@
           {
            "id": "american-file-1-unit-10-s1",
            "number": 1,
-           "title": "آموزش",
-           "description": "برترین‌ها، برنامه آینده و پیش‌بینی · به‌زودی",
+           "title": "آموزش A — The most dangerous place...",
+           "description": "صفت‌های برترین، مکان‌ها و ساختمان‌ها · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-10-s2",
+           "number": 2,
+           "title": "آموزش B — Five continents in a day",
+           "description": "be going to برای برنامه، سفر شهری · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-10-s3",
+           "number": 3,
+           "title": "آموزش C — The fortune-teller",
+           "description": "be going to برای پیش‌بینی و عبارت‌های فعلی · به‌زودی",
            "audios": []
           }
          ]
@@ -1255,8 +1395,22 @@
           {
            "id": "american-file-1-unit-11-s1",
            "number": 1,
-           "title": "آموزش",
-           "description": "قیدها، فعل + مصدر، گوشی و اینترنت · به‌زودی",
+           "title": "آموزش A — Culture shock",
+           "description": "قیدهای حالت و قیدهای رایج · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-11-s2",
+           "number": 2,
+           "title": "آموزش B — Experiences or things?",
+           "description": "فعل + مصدر · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-11-s3",
+           "number": 3,
+           "title": "آموزش C — How smart is your phone?",
+           "description": "the یا بدون the، گوشی و اینترنت · به‌زودی",
            "audios": []
           }
          ]
@@ -1269,8 +1423,22 @@
           {
            "id": "american-file-1-unit-12-s1",
            "number": 1,
-           "title": "آموزش",
-           "description": "حال کامل، تفاوت حال کامل و گذشته ساده، مرور سؤال‌سازی · به‌زودی",
+           "title": "آموزش A — I've seen it ten times!",
+           "description": "حال کامل و قسمت سوم فعل‌های بی‌قاعده · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-12-s2",
+           "number": 2,
+           "title": "آموزش B — He's been everywhere!",
+           "description": "حال کامل یا گذشته ساده؟ · به‌زودی",
+           "audios": []
+          },
+          {
+           "id": "american-file-1-unit-12-s3",
+           "number": 3,
+           "title": "آموزش C — The American English File interview",
+           "description": "مرور سؤال‌سازی و مصاحبه · به‌زودی",
            "audios": []
           }
          ]

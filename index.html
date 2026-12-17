@@ -1644,7 +1644,7 @@ h1{font-size:25px}.kicker{font-size:11px}
             const base=a.file.split('/').pop();
             tracks.push({id:a.id,type:a.type,badge:BADGE[a.type]||a.type,title:a.title,file:a.file,duration:a.duration||0,durLabel:Math.round((a.duration||0)/60)+' دقیقه',progress:trackProgress(a.file),lines:LYRICS[base]||[]});
           }));
-          return {num:ch.number,title:ch.title,ready:tracks.length>0,tracks};
+          return {num:ch.number,title:ch.title,ready:tracks.length>0,tracks,sections:(ch.sections||[]).map(s=>({title:s.title,desc:s.description||''}))};
         });
         const voices=chapters.reduce((n,c)=>n+c.tracks.length,0);
         const done=chapters.flatMap(c=>c.tracks).filter(t=>t.progress>=90).length;
@@ -1812,7 +1812,7 @@ const tracks = chapter.tracks;
             </div>
           </div>`
         )
-        .join("") : `<div class="track-card"><div class="track-title">🎓 آموزش — به‌زودی</div><div class="track-status">ویس آموزش این یونیت هنوز ساخته نشده؛ به‌زودی همین‌جا می‌آید.</div></div>`;
+        .join("") : `<div class="track-card"><div class="track-title">🎓 آموزش — به‌زودی</div><div class="track-status">ویس آموزش این یونیت هنوز ساخته نشده؛ به‌زودی همین‌جا می‌آید.</div>${(chapter.sections||[]).map(s=>`<div class="track-status" style="margin-top:10px"><b>${s.title}</b><br>${s.desc}</div>`).join("")}</div>`;
 
       $("trackList").querySelectorAll(".track-dl-btn").forEach((btn) => {
         btn.addEventListener("click", () => downloadTrack(tracks[Number(btn.dataset.dlidx)]));

@@ -1482,6 +1482,706 @@
               ]
             },
             {
+              "id": "american-file-2",
+              "title": "امریکن فایل ۲",
+              "icon": "🇺🇸",
+              "color": "#1d6fe0",
+              "description": "American English File 2 — ۱۲ یونیت، هر یونیت دقیقاً ۳ ویس: 🎓 گرامر، 📚 واژگان، 🗣️ انگلیسی کاربردی و مهارت‌ها؛ بدون سقف ۱۰ دقیقه، آموزش عمیق؛ ویس‌ها به‌زودی",
+              "chapters": [
+                {
+                  "id": "american-file-2-unit-1",
+                  "number": 1,
+                  "title": "Unit 1 — Are you? Can you? Do you? Did you?",
+                  "sections": [
+                    {
+                      "id": "american-file-2-unit-1-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — Are you? Can you? Do you? Did you?",
+                      "description": "ترتیب کلمات در سؤال، عبارت‌های فعلی رایج · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-2-unit-1-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — The perfect date?",
+                      "description": "حال ساده، توصیف ظاهر و شخصیت · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-2-unit-1-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — The Remake Project",
+                      "description": "حال استمراری، لباس و حروف اضافه مکان · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-2-unit-2",
+                  "number": 2,
+                  "title": "Unit 2 — OMG! Where's my passport?",
+                  "sections": [
+                    {
+                      "id": "american-file-2-unit-2-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — OMG! Where's my passport?",
+                      "description": "گذشته ساده باقاعده و بی‌قاعده، سفر و تعطیلات · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-2-unit-2-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — That's me in the picture!",
+                      "description": "گذشته استمراری، حروف اضافه زمان و مکان · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-2-unit-2-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — One dark October evening",
+                      "description": "ترتیب‌دهنده‌های زمان و کلمات ربط، عبارت‌های فعلی · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-2-unit-3",
+                  "number": 3,
+                  "title": "Unit 3 — TripAside",
+                  "sections": [
+                    {
+                      "id": "american-file-2-unit-3-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — TripAside",
+                      "description": "be going to برای برنامه و پیش‌بینی، فرودگاه · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-2-unit-3-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — Put it on your calendar!",
+                      "description": "حال استمراری برای قرار آینده، فعل + حرف اضافه · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-2-unit-3-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Word games",
+                      "description": "جمله‌واره موصولی تعریف‌کننده، بازگویی با کلمات دیگر · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-2-unit-4",
+                  "number": 4,
+                  "title": "Unit 4 — Who does what?",
+                  "sections": [
+                    {
+                      "id": "american-file-2-unit-4-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — Who does what?",
+                      "description": "حال کامل با yet و already، کار خانه و make/do · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-2-unit-4-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — In your cart",
+                      "description": "حال کامل یا گذشته ساده؟ خرید · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-2-unit-4-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — #greatweekend",
+                      "description": "something/anything/nothing، صفت‌های -ed و -ing · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-2-unit-5",
+                  "number": 5,
+                  "title": "Unit 5 — I want it NOW!",
+                  "sections": [
+                    {
+                      "id": "american-file-2-unit-5-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — I want it NOW!",
+                      "description": "صفت و قید مقایسه‌ای و as...as، انواع عدد · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-2-unit-5-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — Twelve lost wallets",
+                      "description": "صفت برترین با ever و حال کامل، توصیف شهر · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-2-unit-5-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — How much is enough?",
+                      "description": "مقدارها و too/enough، سلامت و بدن · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-2-unit-6",
+                  "number": 6,
+                  "title": "Unit 6 — Think positive - or negative?",
+                  "sections": [
+                    {
+                      "id": "american-file-2-unit-6-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — Think positive - or negative?",
+                      "description": "will/won't برای پیش‌بینی، فعل‌های مخالف · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-2-unit-6-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — I'll always love you",
+                      "description": "کاربردهای دیگر will/won't، فعل + back · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-2-unit-6-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — The meaning of dreaming",
+                      "description": "مرور زمان‌ها: حال، گذشته و آینده، تعدیل‌کننده‌ها · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-2-unit-7",
+                  "number": 7,
+                  "title": "Unit 7 — First day nerves",
+                  "sections": [
+                    {
+                      "id": "american-file-2-unit-7-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — First day nerves",
+                      "description": "کاربرد مصدر، فعل + مصدر · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-2-unit-7-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — Happiness is ...",
+                      "description": "کاربرد اسم مصدر (-ing)، فعل + -ing · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-2-unit-7-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Could you pass the test?",
+                      "description": "have to/must/can't، صفت + حرف اضافه · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-2-unit-8",
+                  "number": 8,
+                  "title": "Unit 8 — Should I stay or should I go?",
+                  "sections": [
+                    {
+                      "id": "american-file-2-unit-8-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — Should I stay or should I go?",
+                      "description": "should برای توصیه، کاربردهای get · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-2-unit-8-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — Murphy's Law",
+                      "description": "شرطی نوع اول، فعل‌های گیج‌کننده · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-2-unit-8-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Who is Vivienne?",
+                      "description": "ضمیرهای ملکی، قیدهای حالت · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-2-unit-9",
+                  "number": 9,
+                  "title": "Unit 9 — Beware of the dog",
+                  "sections": [
+                    {
+                      "id": "american-file-2-unit-9-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — Beware of the dog",
+                      "description": "شرطی نوع دوم، حیوانات و حشرات · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-2-unit-9-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — Fearof.net",
+                      "description": "حال کامل با for و since، ترس · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-2-unit-9-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Scream queens",
+                      "description": "حال کامل یا گذشته ساده؟ زندگینامه · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-2-unit-10",
+                  "number": 10,
+                  "title": "Unit 10 — Into the net",
+                  "sections": [
+                    {
+                      "id": "american-file-2-unit-10-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — Into the net",
+                      "description": "بیان حرکت، ورزش · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-2-unit-10-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — Early birds",
+                      "description": "ترتیب کلمات در فعل‌های عبارتی · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-2-unit-10-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — International inventions",
+                      "description": "مجهول، مردم کشورهای مختلف · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-2-unit-11",
+                  "number": 11,
+                  "title": "Unit 11 — Ask the teacher",
+                  "sections": [
+                    {
+                      "id": "american-file-2-unit-11-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — Ask the teacher",
+                      "description": "used to، درس‌های مدرسه · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-2-unit-11-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — Help! I can't decide!",
+                      "description": "might برای احتمال، ساخت اسم · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-2-unit-11-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Twinstrangers.net",
+                      "description": "so/neither، شباهت و تفاوت · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-2-unit-12",
+                  "number": 12,
+                  "title": "Unit 12 — Unbelievable!",
+                  "sections": [
+                    {
+                      "id": "american-file-2-unit-12-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — Unbelievable!",
+                      "description": "گذشته کامل، عبارت‌های زمانی · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-2-unit-12-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — Think before you speak",
+                      "description": "گفتار غیرمستقیم، say یا tell؟ · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-2-unit-12-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — The American English File quiz",
+                      "description": "سؤال بدون فعل کمکی، مرور کلمات پرسشی · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "american-file-3",
+              "title": "امریکن فایل ۳",
+              "icon": "🇺🇸",
+              "color": "#154a9e",
+              "description": "American English File 3 — ۱۰ یونیت (ساختار واقعی کتاب: هر یونیت درس A و B + کاربردی/مرور)، هر یونیت دقیقاً ۳ ویس: 🎓 گرامر، 📚 واژگان، 🗣️ انگلیسی کاربردی و مهارت‌ها؛ بدون سقف ۱۰ دقیقه، آموزش عمیق؛ ویس‌ها به‌زودی",
+              "chapters": [
+                {
+                  "id": "american-file-3-unit-1",
+                  "number": 1,
+                  "title": "Unit 1 — Eating in…and out",
+                  "sections": [
+                    {
+                      "id": "american-file-3-unit-1-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — Eating in…and out",
+                      "description": "حال ساده و استمراری، فعل‌های کنشی و غیرکنشی، غذا و آشپزی · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-3-unit-1-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — Modern families",
+                      "description": "شکل‌های آینده، خانواده و صفت‌های شخصیت · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-3-unit-1-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Practical English Episode 1 — reacting to what people say",
+                      "description": "واکنش به حرف دیگران · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-3-unit-2",
+                  "number": 2,
+                  "title": "Unit 2 — Spending money",
+                  "sections": [
+                    {
+                      "id": "american-file-3-unit-2-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — Spending money",
+                      "description": "حال کامل و گذشته ساده، پول · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-3-unit-2-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — Changing lives",
+                      "description": "حال کامل با for/since و حال کامل استمراری، صفت‌های قوی · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-3-unit-2-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Review and Check 1&2",
+                      "description": "مرور و سنجش یونیت ۱ و ۲ · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-3-unit-3",
+                  "number": 3,
+                  "title": "Unit 3 — Survive the drive",
+                  "sections": [
+                    {
+                      "id": "american-file-3-unit-3-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — Survive the drive",
+                      "description": "مقایسه‌ای و برترین، حمل‌ونقل · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-3-unit-3-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — Men, women, and children",
+                      "description": "حرف تعریف a/an/the، هم‌آیی فعل و صفت با حرف اضافه · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-3-unit-3-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Practical English Episode 2 — giving opinions",
+                      "description": "نظر دادن · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-3-unit-4",
+                  "number": 4,
+                  "title": "Unit 4 — Bad manners?",
+                  "sections": [
+                    {
+                      "id": "american-file-3-unit-4-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — Bad manners?",
+                      "description": "اجبار و ممنوعیت have to/must/should، زبان تلفن · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-3-unit-4-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — Yes, I can!",
+                      "description": "توانایی و امکان can/could/be able to، صفت‌های -ed/-ing · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-3-unit-4-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Review and Check 3&4",
+                      "description": "مرور و سنجش یونیت ۳ و ۴ · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-3-unit-5",
+                  "number": 5,
+                  "title": "Unit 5 — Sporting superstitions",
+                  "sections": [
+                    {
+                      "id": "american-file-3-unit-5-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — Sporting superstitions",
+                      "description": "زمان‌های گذشته ساده/استمراری/کامل، ورزش · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-3-unit-5-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — #thewaywemet",
+                      "description": "عادت و حالت گذشته و حال، روابط · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-3-unit-5-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Practical English Episode 3 — permission and requests",
+                      "description": "اجازه گرفتن و درخواست · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-3-unit-6",
+                  "number": 6,
+                  "title": "Unit 6 — Behind the scenes",
+                  "sections": [
+                    {
+                      "id": "american-file-3-unit-6-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — Behind the scenes",
+                      "description": "مجهول در همه زمان‌ها، سینما · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-3-unit-6-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — Every picture tells a story",
+                      "description": "فعل‌های استنتاج might/can't/must، بدن · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-3-unit-6-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Review and Check 5&6",
+                      "description": "مرور و سنجش یونیت ۵ و ۶ · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-3-unit-7",
+                  "number": 7,
+                  "title": "Unit 7 — Live and learn",
+                  "sections": [
+                    {
+                      "id": "american-file-3-unit-7-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — Live and learn",
+                      "description": "شرطی نوع اول و جمله‌های زمانی آینده، آموزش · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-3-unit-7-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — The hotel of Mom and Dad",
+                      "description": "شرطی نوع دوم و انتخاب بین شرطی‌ها، خانه · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-3-unit-7-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Practical English Episode 4 — making suggestions",
+                      "description": "پیشنهاد دادن · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-3-unit-8",
+                  "number": 8,
+                  "title": "Unit 8 — The right job for you",
+                  "sections": [
+                    {
+                      "id": "american-file-3-unit-8-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — The right job for you",
+                      "description": "انتخاب بین -ing و مصدر، کار · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-3-unit-8-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — Have a nice day!",
+                      "description": "گفتار غیرمستقیم، خرید و ساخت اسم از فعل · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-3-unit-8-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Review and Check 7&8",
+                      "description": "مرور و سنجش یونیت ۷ و ۸ · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-3-unit-9",
+                  "number": 9,
+                  "title": "Unit 9 — Lucky encounters",
+                  "sections": [
+                    {
+                      "id": "american-file-3-unit-9-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — Lucky encounters",
+                      "description": "شرطی نوع سوم، ساخت صفت و قید · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-3-unit-9-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — Digital detox",
+                      "description": "مقدارها، وسایل الکترونیکی · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-3-unit-9-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Practical English Episode 5 — indirect questions",
+                      "description": "سؤال غیرمستقیم · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                },
+                {
+                  "id": "american-file-3-unit-10",
+                  "number": 10,
+                  "title": "Unit 10 — Idols and icons",
+                  "sections": [
+                    {
+                      "id": "american-file-3-unit-10-s1",
+                      "number": 1,
+                      "title": "🎓 گرامر — Idols and icons",
+                      "description": "جمله‌واره موصولی تعریف‌کننده و غیرتعریف‌کننده، اسم‌های مرکب · به‌زودی",
+                      "audios": [],
+                      "type": "grammar"
+                    },
+                    {
+                      "id": "american-file-3-unit-10-s2",
+                      "number": 2,
+                      "title": "📚 واژگان — And the murderer is…",
+                      "description": "سؤال تأییدی (tag questions)، جرم و جنایت · به‌زودی",
+                      "audios": [],
+                      "type": "vocabulary"
+                    },
+                    {
+                      "id": "american-file-3-unit-10-s3",
+                      "number": 3,
+                      "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Review and Check 9&10",
+                      "description": "مرور و سنجش یونیت ۹ و ۱۰ · به‌زودی",
+                      "audios": [],
+                      "type": "practical"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "id": "music",
               "title": "🎵 آهنگ",
               "icon": "🎵",

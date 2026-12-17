@@ -284,6 +284,13 @@
              "duration": 474
             },
             {
+             "id": "ch2-shimi-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۲ — الکتروشیمی",
+             "file": "audio/ch2-shimi-summary.ogg",
+             "duration": 593
+            },
+            {
              "id": "ch1-shimi-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع فصل ۱ — مولکول‌ها در خدمت تندرستی — قسمت 1",
@@ -926,7 +933,23 @@
          "id": "shimi-ch2",
          "number": 2,
          "title": "آسایش و رفاه در سایه شیمی",
-         "sections": []
+         "sections": [
+          {
+           "id": "shimi-ch2-s1",
+           "number": 1,
+           "title": "فصل ۲ — پیش‌نیاز، خلاصه و جامع",
+           "description": "الکتروشیمی",
+           "audios": [
+            {
+             "id": "ch2-shimi-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۲ — الکتروشیمی",
+             "file": "audio/ch2-shimi-summary.ogg",
+             "duration": 593
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "shimi-ch3",

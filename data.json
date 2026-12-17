@@ -566,6 +566,13 @@
              "duration": 491
             },
             {
+             "id": "ch2-arabi-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس دوم — مکه مکرمه و مدینه منوره",
+             "file": "audio/ch2-arabi-summary.ogg",
+             "duration": 646
+            },
+            {
              "id": "ch1-arabi-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع درس ۱ — الدین و التدین — قسمت 1",
@@ -1578,6 +1585,13 @@
            "title": "فصل 2 — پیش‌نیاز، خلاصه و جامع",
            "description": "مکه مکرمه و مدینه منوره",
            "audios": [
+            {
+             "id": "ch2-arabi-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس دوم — مکه مکرمه و مدینه منوره",
+             "file": "audio/ch2-arabi-summary.ogg",
+             "duration": 646
+            },
             {
              "id": "ch2-arabi-comp-p1",
              "type": "comprehensive",

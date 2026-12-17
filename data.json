@@ -664,6 +664,13 @@
              "title": "درس جامع درس دوم — Look it Up — قسمت 1",
              "file": "audio/ch2-zaban-comp-p1.ogg",
              "duration": 558
+            },
+            {
+             "id": "ch2-zaban-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس دوم — Look it Up — قسمت 2",
+             "file": "audio/ch2-zaban-comp-p2.ogg",
+             "duration": 499
             }
            ]
           }
@@ -1797,6 +1804,13 @@
              "title": "درس جامع درس دوم — Look it Up — قسمت 1",
              "file": "audio/ch2-zaban-comp-p1.ogg",
              "duration": 558
+            },
+            {
+             "id": "ch2-zaban-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس دوم — Look it Up — قسمت 2",
+             "file": "audio/ch2-zaban-comp-p2.ogg",
+             "duration": 499
             }
            ]
           }

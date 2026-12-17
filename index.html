@@ -1443,6 +1443,7 @@ body{display:block!important}
         <div class="stat-pill">پایه دوازدهم · ریاضی‌فیزیک</div>
         <div class="stat-pill" id="statTotalVoices">۲۰۷ ویس آماده</div>
         <div class="stat-pill" id="statDoneVoices">۳ شنیده‌شده</div>
+        <div class="stat-pill" id="statListenTime">⏱ مجموع گوش دادن: ۰ دقیقه</div>
       </div>
 
       <!-- Continue Listening Card -->
@@ -1669,7 +1670,7 @@ body{display:block!important}
       const done=COURSES.filter(c=>c.id!=='term1').flatMap(c=>c.chapters.flatMap(ch=>ch.tracks)).filter(t=>t.progress>=90).length;
       const fa=n=>Number(n).toLocaleString('fa-IR');
       $('statTotalVoices').textContent=fa(total)+' ویس آماده';
-      $('statDoneVoices').textContent=fa(done)+' شنیده‌شده';
+      $('statDoneVoices').textContent=fa(done)+' شنیده‌شده'; renderListenTime();
       renderCourseGrid(); restoreContinue();
     }
     function restoreContinue(){
@@ -2060,9 +2061,28 @@ function lightWords(el,frac,line,now){
       syncTgBack();
     }
 
+
+    // dars-listen-time-v1: total real listening seconds, persisted
+    const LISTEN_KEY='dars-listen-seconds';
+    let listenSeconds=parseFloat(localStorage.getItem(LISTEN_KEY)||'0')||0;
+    let lastTickWall=0, lastListenSave=0;
+    function fmtListen(sec){
+      const fa=n=>Number(n).toLocaleString('fa-IR');
+      const m=Math.floor(sec/60), hr=Math.floor(m/60), rm=m%60;
+      if(hr>0) return fa(hr)+' ساعت'+(rm?' و '+fa(rm)+' دقیقه':'');
+      if(m>0) return fa(m)+' دقیقه';
+      return fa(Math.floor(sec))+' ثانیه';
+    }
+    function renderListenTime(){const el=$('statListenTime');if(el)el.textContent='⏱ مجموع گوش دادن: '+fmtListen(listenSeconds);}
+    function saveListenTime(){try{localStorage.setItem(LISTEN_KEY,String(listenSeconds));}catch(e){} renderListenTime();}
     // Playback Clock — audio.currentTime is source of truth
     let lastSave=0;
     function tick(now) {
+      if(lastTickWall && state.playingTrack && !audio.paused){
+        const delta=Math.min(2,(now-lastTickWall)/1000);
+        if(delta>0){listenSeconds+=delta; if(now-lastListenSave>5000){lastListenSave=now;saveListenTime();}}
+      }
+      lastTickWall=now;
       if(state.playingTrack){
         state.currentTime=audio.currentTime; state.playing=!audio.paused;
         if(state.loopSentence && state.playingTrack.lines.length){
@@ -2086,7 +2106,7 @@ function lightWords(el,frac,line,now){
       if(i>=0&&i+1<all.length) startTrack(c,all[i+1],lyrView.classList.contains('open'));
       else {state.playing=false;updatePlayerUI();}
     });
-    audio.addEventListener('pause',()=>{state.playing=false;saveProgress();updatePlayerUI();});
+    audio.addEventListener('pause',()=>{state.playing=false;saveProgress();saveListenTime();updatePlayerUI();});
     audio.addEventListener('play',()=>{state.playing=true;updatePlayerUI();});
     // Saved Notes Sheet
     function saveCurrentLine(type) {

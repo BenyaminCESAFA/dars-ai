@@ -698,6 +698,13 @@
              "title": "درس جامع درس دوم — یگانه بی‌همتا — قسمت 2",
              "file": "audio/ch2-dini-comp-p2.ogg",
              "duration": 514
+            },
+            {
+             "id": "ch3-dini-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس سوم — توحید و سبک زندگی — قسمت 1",
+             "file": "audio/ch3-dini-comp-p1.ogg",
+             "duration": 362
             }
            ]
           }
@@ -1935,6 +1942,13 @@
              "title": "خلاصه سریع درس سوم — توحید و سبک زندگی",
              "file": "audio/ch3-dini-summary.ogg",
              "duration": 513
+            },
+            {
+             "id": "ch3-dini-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس سوم — توحید و سبک زندگی — قسمت 1",
+             "file": "audio/ch3-dini-comp-p1.ogg",
+             "duration": 362
             }
            ]
           }

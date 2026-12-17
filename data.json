@@ -1002,6 +1002,13 @@
              "title": "درس جامع درس چهارم — ارزیابی فرهنگ‌ها — قسمت 2",
              "file": "audio/ch4-hoviyat-comp-p2.ogg",
              "duration": 524
+            },
+            {
+             "id": "ch5-hoviyat-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس پنجم — هویت — قسمت 1",
+             "file": "audio/ch5-hoviyat-comp-p1.ogg",
+             "duration": 530
             }
            ]
           }
@@ -2575,7 +2582,23 @@
          "id": "hoviyat-ch5",
          "number": 5,
          "title": "هویت ایرانی",
-         "sections": []
+         "sections": [
+          {
+           "id": "hoviyat-ch5-s1",
+           "number": 1,
+           "title": "فصل 5 — پیش‌نیاز، خلاصه و جامع",
+           "description": "هویت",
+           "audios": [
+            {
+             "id": "ch5-hoviyat-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس پنجم — هویت — قسمت 1",
+             "file": "audio/ch5-hoviyat-comp-p1.ogg",
+             "duration": 530
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "hoviyat-ch6",

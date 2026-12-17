@@ -360,6 +360,13 @@
              "duration": 515
             },
             {
+             "id": "ch3-fizik-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل 3 — نوسان و موج تا صفحه ۷۷",
+             "file": "audio/ch3-fizik-summary.ogg",
+             "duration": 565
+            },
+            {
              "id": "ch1-fizik-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع فصل ۱ — حرکت بر خط راست — قسمت 1",
@@ -1206,7 +1213,23 @@
          "id": "fizik-ch3",
          "number": 3,
          "title": "نوسان و موج",
-         "sections": []
+         "sections": [
+          {
+           "id": "fizik-ch3-s1",
+           "number": 1,
+           "title": "فصل 3 — پیش‌نیاز، خلاصه و جامع",
+           "description": "نوسان و موج تا صفحه ۷۷",
+           "audios": [
+            {
+             "id": "ch3-fizik-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل 3 — نوسان و موج تا صفحه ۷۷",
+             "file": "audio/ch3-fizik-summary.ogg",
+             "duration": 565
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "fizik-ch4",

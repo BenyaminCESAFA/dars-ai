@@ -733,6 +733,13 @@
              "title": "درس جامع درس پنجم — قدرت پرواز — قسمت 1",
              "file": "audio/ch5-dini-comp-p1.ogg",
              "duration": 455
+            },
+            {
+             "id": "ch5-dini-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس پنجم — قدرت پرواز — قسمت 2",
+             "file": "audio/ch5-dini-comp-p2.ogg",
+             "duration": 357
             }
            ]
           }
@@ -2098,6 +2105,13 @@
              "title": "درس جامع درس پنجم — قدرت پرواز — قسمت 1",
              "file": "audio/ch5-dini-comp-p1.ogg",
              "duration": 455
+            },
+            {
+             "id": "ch5-dini-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس پنجم — قدرت پرواز — قسمت 2",
+             "file": "audio/ch5-dini-comp-p2.ogg",
+             "duration": 357
             }
            ]
           }

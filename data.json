@@ -254,6 +254,13 @@
              "duration": 476
             },
             {
+             "id": "ch2-gosaste-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل 2 — معرفی گراف",
+             "file": "audio/ch2-gosaste-summary.ogg",
+             "duration": 522
+            },
+            {
              "id": "ch1-gosaste-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع فصل ۱ — نظریه اعداد — قسمت 1",
@@ -1006,7 +1013,23 @@
          "id": "gosaste-ch2",
          "number": 2,
          "title": "گراف و مدل‌سازی",
-         "sections": []
+         "sections": [
+          {
+           "id": "gosaste-ch2-s1",
+           "number": 1,
+           "title": "فصل 2 — پیش‌نیاز، خلاصه و جامع",
+           "description": "معرفی گراف",
+           "audios": [
+            {
+             "id": "ch2-gosaste-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل 2 — معرفی گراف",
+             "file": "audio/ch2-gosaste-summary.ogg",
+             "duration": 522
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "gosaste-ch3",

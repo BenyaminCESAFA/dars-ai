@@ -247,6 +247,13 @@
              "duration": 600
             },
             {
+             "id": "ch2-gosaste-prereq-p1",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل 2 — معرفی گراف — قسمت 1",
+             "file": "audio/ch2-gosaste-prereq-p1.ogg",
+             "duration": 499
+            },
+            {
              "id": "ch1-gosaste-summary",
              "type": "summary",
              "title": "خلاصه سریع فصل ۱ — نظریه اعداد",
@@ -1034,6 +1041,13 @@
            "title": "فصل 2 — پیش‌نیاز، خلاصه و جامع",
            "description": "معرفی گراف",
            "audios": [
+            {
+             "id": "ch2-gosaste-prereq-p1",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل 2 — معرفی گراف — قسمت 1",
+             "file": "audio/ch2-gosaste-prereq-p1.ogg",
+             "duration": 499
+            },
             {
              "id": "ch2-gosaste-summary",
              "type": "summary",

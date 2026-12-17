@@ -103,6 +103,13 @@
              "title": "درس جامع فصل ۲ — مثلثات — قسمت 2",
              "file": "audio/ch2-hesaban-comp-p2.ogg",
              "duration": 519
+            },
+            {
+             "id": "ch3-hesaban-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 3 — حدهای نامتناهی و حد در بی‌نهایت — قسمت 1",
+             "file": "audio/ch3-hesaban-comp-p1.ogg",
+             "duration": 523
             }
            ]
           }
@@ -755,6 +762,13 @@
              "title": "خلاصه سریع فصل 3 — حدهای نامتناهی و حد در بی‌نهایت",
              "file": "audio/ch3-hesaban-summary.ogg",
              "duration": 548
+            },
+            {
+             "id": "ch3-hesaban-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 3 — حدهای نامتناهی و حد در بی‌نهایت — قسمت 1",
+             "file": "audio/ch3-hesaban-comp-p1.ogg",
+             "duration": 523
             }
            ]
           }

@@ -570,6 +570,13 @@
              "title": "درس جامع فصل 3 — ادبیات غنایی — قسمت 1",
              "file": "audio/ch3-farsi-comp-p1.ogg",
              "duration": 523
+            },
+            {
+             "id": "ch3-farsi-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 3 — ادبیات غنایی — قسمت 2",
+             "file": "audio/ch3-farsi-comp-p2.ogg",
+             "duration": 534
             }
            ]
           }
@@ -1813,6 +1820,13 @@
              "title": "درس جامع فصل 3 — ادبیات غنایی — قسمت 1",
              "file": "audio/ch3-farsi-comp-p1.ogg",
              "duration": 523
+            },
+            {
+             "id": "ch3-farsi-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 3 — ادبیات غنایی — قسمت 2",
+             "file": "audio/ch3-farsi-comp-p2.ogg",
+             "duration": 534
             }
            ]
           }

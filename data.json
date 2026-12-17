@@ -665,6 +665,13 @@
              "duration": 543
             },
             {
+             "id": "ch3-dini-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس سوم — توحید و سبک زندگی",
+             "file": "audio/ch3-dini-summary.ogg",
+             "duration": 513
+            },
+            {
              "id": "ch1-dini-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع درس ۱ — هستی‌بخش — قسمت 1",
@@ -1915,7 +1922,23 @@
          "id": "dini-ch3",
          "number": 3,
          "title": "توحید و سبک زندگی",
-         "sections": []
+         "sections": [
+          {
+           "id": "dini-ch3-s1",
+           "number": 1,
+           "title": "فصل 3 — پیش‌نیاز، خلاصه و جامع",
+           "description": "توحید و سبک زندگی",
+           "audios": [
+            {
+             "id": "ch3-dini-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس سوم — توحید و سبک زندگی",
+             "file": "audio/ch3-dini-summary.ogg",
+             "duration": 513
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "dini-ch4",

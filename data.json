@@ -821,6 +821,13 @@
              "duration": 602
             },
             {
+             "id": "ch4-salamat-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل 4 — بهداشت در دوران نوجوانی",
+             "file": "audio/ch4-salamat-summary.ogg",
+             "duration": 551
+            },
+            {
              "id": "ch1-salamat-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع فصل ۱ — سلامت چیست و سبک زندگی سالم — قسمت 1",
@@ -2322,7 +2329,23 @@
          "id": "salamat-ch4",
          "number": 4,
          "title": "بیماری‌ها",
-         "sections": []
+         "sections": [
+          {
+           "id": "salamat-ch4-s1",
+           "number": 1,
+           "title": "فصل 4 — پیش‌نیاز، خلاصه و جامع",
+           "description": "بهداشت در دوران نوجوانی",
+           "audios": [
+            {
+             "id": "ch4-salamat-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل 4 — بهداشت در دوران نوجوانی",
+             "file": "audio/ch4-salamat-summary.ogg",
+             "duration": 551
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "salamat-ch5",

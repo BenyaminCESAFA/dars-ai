@@ -882,6 +882,13 @@
              "title": "درس جامع فصل 4 — بهداشت در دوران نوجوانی — قسمت 1",
              "file": "audio/ch4-salamat-comp-p1.ogg",
              "duration": 486
+            },
+            {
+             "id": "ch4-salamat-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 4 — بهداشت در دوران نوجوانی — قسمت 2",
+             "file": "audio/ch4-salamat-comp-p2.ogg",
+             "duration": 561
             }
            ]
           }
@@ -2356,6 +2363,13 @@
              "title": "درس جامع فصل 4 — بهداشت در دوران نوجوانی — قسمت 1",
              "file": "audio/ch4-salamat-comp-p1.ogg",
              "duration": 486
+            },
+            {
+             "id": "ch4-salamat-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 4 — بهداشت در دوران نوجوانی — قسمت 2",
+             "file": "audio/ch4-salamat-comp-p2.ogg",
+             "duration": 561
             }
            ]
           }

@@ -310,6 +310,13 @@
              "title": "درس جامع فصل ۲ — الکتروشیمی — قسمت 1",
              "file": "audio/ch2-shimi-comp-p1.ogg",
              "duration": 570
+            },
+            {
+             "id": "ch2-shimi-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۲ — الکتروشیمی — قسمت 2",
+             "file": "audio/ch2-shimi-comp-p2.ogg",
+             "duration": 556
             }
            ]
           }
@@ -960,6 +967,13 @@
              "title": "درس جامع فصل ۲ — الکتروشیمی — قسمت 1",
              "file": "audio/ch2-shimi-comp-p1.ogg",
              "duration": 570
+            },
+            {
+             "id": "ch2-shimi-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۲ — الکتروشیمی — قسمت 2",
+             "file": "audio/ch2-shimi-comp-p2.ogg",
+             "duration": 556
             }
            ]
           }

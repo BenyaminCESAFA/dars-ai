@@ -642,6 +642,13 @@
              "title": "درس جامع درس ۱ — هستی‌بخش — قسمت 2",
              "file": "audio/ch1-dini-comp-p2.ogg",
              "duration": 569
+            },
+            {
+             "id": "ch2-dini-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس دوم — یگانه بی‌همتا — قسمت 1",
+             "file": "audio/ch2-dini-comp-p1.ogg",
+             "duration": 522
             }
            ]
           }
@@ -1750,6 +1757,13 @@
              "title": "خلاصه سریع درس دوم — یگانه بی‌همتا",
              "file": "audio/ch2-dini-summary.ogg",
              "duration": 543
+            },
+            {
+             "id": "ch2-dini-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس دوم — یگانه بی‌همتا — قسمت 1",
+             "file": "audio/ch2-dini-comp-p1.ogg",
+             "duration": 522
             }
            ]
           }

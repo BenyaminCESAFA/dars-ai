@@ -350,7 +350,29 @@
            "number": 1,
            "title": "خلاصه و جامع ترم اول",
            "description": "تغذیه و پیشگیری از بیماری‌ها",
-           "audios": []
+           "audios": [
+            {
+             "id": "ch1-salamat-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۱ — سلامت چیست و سبک زندگی سالم",
+             "file": "audio/ch1-salamat-summary.ogg",
+             "duration": 524
+            },
+            {
+             "id": "ch1-salamat-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ — سلامت چیست و سبک زندگی سالم — قسمت 1",
+             "file": "audio/ch1-salamat-comp-p1.ogg",
+             "duration": 610
+            },
+            {
+             "id": "ch1-salamat-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ — سلامت چیست و سبک زندگی سالم — قسمت 2",
+             "file": "audio/ch1-salamat-comp-p2.ogg",
+             "duration": 622
+            }
+           ]
           }
          ]
         },
@@ -1038,7 +1060,37 @@
          "id": "salamat-ch1",
          "number": 1,
          "title": "سلامت چیست؟",
-         "sections": []
+         "sections": [
+          {
+           "id": "salamat-ch1-s1",
+           "number": 1,
+           "title": "فصل ۱ — خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "ch1-salamat-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۱ — سلامت چیست و سبک زندگی سالم",
+             "file": "audio/ch1-salamat-summary.ogg",
+             "duration": 524
+            },
+            {
+             "id": "ch1-salamat-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ — سلامت چیست و سبک زندگی سالم — قسمت 1",
+             "file": "audio/ch1-salamat-comp-p1.ogg",
+             "duration": 610
+            },
+            {
+             "id": "ch1-salamat-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۱ — سلامت چیست و سبک زندگی سالم — قسمت 2",
+             "file": "audio/ch1-salamat-comp-p2.ogg",
+             "duration": 622
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "salamat-ch2",

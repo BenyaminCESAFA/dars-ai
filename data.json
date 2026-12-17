@@ -110,6 +110,13 @@
              "title": "درس جامع فصل 3 — حدهای نامتناهی و حد در بی‌نهایت — قسمت 1",
              "file": "audio/ch3-hesaban-comp-p1.ogg",
              "duration": 523
+            },
+            {
+             "id": "ch3-hesaban-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 3 — حدهای نامتناهی و حد در بی‌نهایت — قسمت 2",
+             "file": "audio/ch3-hesaban-comp-p2.ogg",
+             "duration": 494
             }
            ]
           }
@@ -769,6 +776,13 @@
              "title": "درس جامع فصل 3 — حدهای نامتناهی و حد در بی‌نهایت — قسمت 1",
              "file": "audio/ch3-hesaban-comp-p1.ogg",
              "duration": 523
+            },
+            {
+             "id": "ch3-hesaban-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 3 — حدهای نامتناهی و حد در بی‌نهایت — قسمت 2",
+             "file": "audio/ch3-hesaban-comp-p2.ogg",
+             "duration": 494
             }
            ]
           }

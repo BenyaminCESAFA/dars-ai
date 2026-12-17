@@ -726,6 +726,13 @@
              "title": "درس جامع درس چهارم — فقط برای تو — قسمت 2",
              "file": "audio/ch4-dini-comp-p2.ogg",
              "duration": 498
+            },
+            {
+             "id": "ch5-dini-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس پنجم — قدرت پرواز — قسمت 1",
+             "file": "audio/ch5-dini-comp-p1.ogg",
+             "duration": 455
             }
            ]
           }
@@ -2078,7 +2085,23 @@
          "id": "dini-ch5",
          "number": 5,
          "title": "قدرت پرواز",
-         "sections": []
+         "sections": [
+          {
+           "id": "dini-ch5-s1",
+           "number": 1,
+           "title": "فصل 5 — پیش‌نیاز، خلاصه و جامع",
+           "description": "قدرت پرواز",
+           "audios": [
+            {
+             "id": "ch5-dini-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس پنجم — قدرت پرواز — قسمت 1",
+             "file": "audio/ch5-dini-comp-p1.ogg",
+             "duration": 455
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "dini-ch6",

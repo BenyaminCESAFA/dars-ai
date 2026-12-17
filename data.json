@@ -63,6 +63,13 @@
              "duration": 537
             },
             {
+             "id": "ch3-hesaban-prereq-p2",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل 3 — حدهای نامتناهی و حد در بی‌نهایت — قسمت 2",
+             "file": "audio/ch3-hesaban-prereq-p2.ogg",
+             "duration": 537
+            },
+            {
              "id": "ch1-hesaban-summary",
              "type": "summary",
              "title": "خلاصه سریع فصل ۱ حسابان — تابع",
@@ -775,6 +782,13 @@
              "type": "prerequisite",
              "title": "پیش‌نیاز فصل 3 — حدهای نامتناهی و حد در بی‌نهایت — قسمت 1",
              "file": "audio/ch3-hesaban-prereq-p1.ogg",
+             "duration": 537
+            },
+            {
+             "id": "ch3-hesaban-prereq-p2",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل 3 — حدهای نامتناهی و حد در بی‌نهایت — قسمت 2",
+             "file": "audio/ch3-hesaban-prereq-p2.ogg",
              "duration": 537
             },
             {

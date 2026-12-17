@@ -918,6 +918,13 @@
              "title": "درس جامع درس سوم — جامعه و فرهنگ — قسمت 1",
              "file": "audio/ch3-hoviyat-comp-p1.ogg",
              "duration": 515
+            },
+            {
+             "id": "ch3-hoviyat-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس سوم — جامعه و فرهنگ — قسمت 2",
+             "file": "audio/ch3-hoviyat-comp-p2.ogg",
+             "duration": 535
             }
            ]
           }
@@ -2356,6 +2363,13 @@
              "title": "درس جامع درس سوم — جامعه و فرهنگ — قسمت 1",
              "file": "audio/ch3-hoviyat-comp-p1.ogg",
              "duration": 515
+            },
+            {
+             "id": "ch3-hoviyat-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس سوم — جامعه و فرهنگ — قسمت 2",
+             "file": "audio/ch3-hoviyat-comp-p2.ogg",
+             "duration": 535
             }
            ]
           }

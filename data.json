@@ -234,6 +234,13 @@
              "duration": 517
             },
             {
+             "id": "ch2-fizik-prereq-p2",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۲ — دینامیک و حرکت دایره‌ای — قسمت 2",
+             "file": "audio/ch2-fizik-prereq-p2.ogg",
+             "duration": 535
+            },
+            {
              "id": "ch1-fizik-summary",
              "type": "summary",
              "title": "خلاصه سریع فصل ۱ — حرکت بر خط راست",
@@ -925,6 +932,13 @@
              "title": "پیش‌نیاز فصل ۲ — دینامیک و حرکت دایره‌ای — قسمت 1",
              "file": "audio/ch2-fizik-prereq-p1.ogg",
              "duration": 517
+            },
+            {
+             "id": "ch2-fizik-prereq-p2",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۲ — دینامیک و حرکت دایره‌ای — قسمت 2",
+             "file": "audio/ch2-fizik-prereq-p2.ogg",
+             "duration": 535
             },
             {
              "id": "ch2-fizik-summary",

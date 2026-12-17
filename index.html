@@ -1,285 +1,1205 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>درس‌های من — کتابخانه صوتی</title>
-<script src="https://telegram.org/js/telegram-web-app.js">
-/* lock gate: client-side only, not real access control */
-const VALID_PASSCODES=["yosef"],AUTH_KEY="dars_ai_auth_v1";
-const lockScreen=document.getElementById("lockScreen"),lockForm=document.getElementById("lockForm");
-const inpUsername=document.getElementById("inpUsername"),inpPasscode=document.getElementById("inpPasscode"),lockError=document.getElementById("lockError");
-const savedAuth=()=>{try{return JSON.parse(localStorage.getItem(AUTH_KEY)||"null")}catch(e){return null}};
-function applyUser(u){const el=document.getElementById("activeUserPill");if(el)el.textContent="@"+u.trim().replace(/^@/,"")}
-function unlockApp(u){applyUser(u);lockScreen.classList.add("unlocked");lockError.textContent="";inpPasscode.value=""}
-function lockApp(){audio.pause();player.classList.remove("show");document.getElementById("lyricsView").classList.remove("open");localStorage.removeItem(AUTH_KEY);lockScreen.classList.remove("unlocked");inpPasscode.value="";setTimeout(()=>inpUsername.focus(),150)}
-lockForm.addEventListener("submit",e=>{e.preventDefault();const u=inpUsername.value.trim(),code=inpPasscode.value.trim();
- const fail=m=>{lockError.textContent=m;lockForm.classList.remove("shake");void lockForm.offsetWidth;lockForm.classList.add("shake");try{Telegram.WebApp.HapticFeedback.notificationOccurred("error")}catch(_){}};
- if(u.length<2)return fail("یوزرنیم حداقل باید ۲ کاراکتر باشه.");
- if(!VALID_PASSCODES.includes(code))return fail("کد فعال‌سازی اشتباهه.");
- localStorage.setItem(AUTH_KEY,JSON.stringify({username:u,at:Date.now()}));unlockApp(u);showToast("خوش اومدی @"+u.replace(/^@/,""));home();});
-(function(){const a=savedAuth();if(a&&a.username){inpUsername.value=a.username;unlockApp(a.username)}})();
-</script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<style>
-/* dars-premium-v3-spotify */
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{
-  --bg:#07080d;--surface:rgba(255,255,255,.045);--surface2:rgba(255,255,255,.08);
-  --text:#f6f7fb;--muted:#9aa3b8;--line:rgba(255,255,255,.09);
-}
-html{scroll-behavior:smooth}
-body{
-  font-family:Vazirmatn,system-ui,sans-serif;color:var(--text);
-  background:
-    radial-gradient(640px 420px at 88% -6%,rgba(124,92,255,.34),transparent 62%),
-    radial-gradient(560px 380px at -12% 12%,rgba(46,166,255,.20),transparent 60%),
-    radial-gradient(700px 500px at 50% 112%,rgba(0,194,168,.14),transparent 62%),
-    var(--bg);
-  background-attachment:fixed;
-  max-width:560px;margin:0 auto;padding:22px 16px 230px;min-height:100vh;overflow-x:hidden;
-}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);
-  background-size:26px 26px;opacity:.16;mask-image:linear-gradient(180deg,#000,transparent 55%)}
-#ambient{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.85;transition:background 1s ease;
-  background:radial-gradient(620px 430px at 85% -8%,var(--amb,rgba(124,92,255,.34)),transparent 64%),radial-gradient(520px 380px at -10% 22%,rgba(46,166,255,.16),transparent 62%)}
-#app{position:relative;z-index:1;animation:pageIn .45s cubic-bezier(.2,.8,.25,1)}
-#app>*{animation:riseIn .55s cubic-bezier(.2,.85,.3,1) both}
-#app>*:nth-child(2){animation-delay:.05s}#app>*:nth-child(3){animation-delay:.10s}
-#app>*:nth-child(4){animation-delay:.15s}#app>*:nth-child(5){animation-delay:.20s}
-#app>*:nth-child(n+6){animation-delay:.24s}
-.grid .card,.row,.audio-card{animation:riseIn .55s cubic-bezier(.2,.85,.3,1) both}
-.grid .card:nth-child(2),.row:nth-of-type(3){animation-delay:.05s}
-.grid .card:nth-child(3){animation-delay:.10s}.grid .card:nth-child(4){animation-delay:.15s}
-.grid .card:nth-child(5){animation-delay:.20s}.grid .card:nth-child(n+6){animation-delay:.24s}
-@keyframes riseIn{from{opacity:0;transform:translateY(16px) scale(.985)}}
-body::after{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E")}
-@keyframes pageIn{from{opacity:0;transform:translateY(10px)}}
-button{font-family:inherit}
-header{padding:6px 2px 20px}
-.brand{display:flex;align-items:center;gap:14px}
-.logo{width:58px;height:58px;flex:none;border-radius:19px;display:grid;place-items:center;font-size:27px;
-  background:linear-gradient(140deg,#7c5cff,#2ea6ff 60%,#00c2a8);
-  box-shadow:0 16px 36px rgba(124,92,255,.45),inset 0 1px 0 rgba(255,255,255,.45)}
-.kicker{color:#b9aaff;font-size:12.5px;font-weight:800;letter-spacing:.2px}
-h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-top:2px}
-.sub{color:var(--muted);font-size:14px;margin-top:10px;line-height:1.9}
-.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.pill{display:inline-flex;gap:7px;align-items:center;background:var(--surface2);border:1px solid var(--line);
-  backdrop-filter:blur(14px);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:800}
-.pill b{color:#fff}
-.continue{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;border-radius:26px;padding:16px;margin-bottom:20px;cursor:pointer;
-  background:linear-gradient(135deg,color-mix(in srgb,var(--c) 34%,transparent),rgba(255,255,255,.05) 65%);
-  border:1px solid color-mix(in srgb,var(--c) 40%,rgba(255,255,255,.08));box-shadow:0 20px 46px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(18px)}
-.continue:active{transform:scale(.982)}
-.continue .cover{width:58px;height:58px;border-radius:18px;font-size:26px}
-.continue .ct{font-size:15.5px;font-weight:900;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.continue .cs{color:var(--muted);font-size:12px;font-weight:800;margin-top:2px}
-.continue .go{margin-inline-start:auto;width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;
-  background:linear-gradient(140deg,var(--c),#2ea6ff);box-shadow:0 14px 30px color-mix(in srgb,var(--c) 50%,transparent)}
-.continue .go svg{width:21px;height:21px;fill:#fff}
-.section-label{display:flex;align-items:center;gap:10px;margin:4px 2px 13px;color:var(--muted);font-size:13px;font-weight:900}
-.section-label::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.card{position:relative;overflow:hidden;min-height:178px;border-radius:27px;padding:18px 16px 15px;cursor:pointer;
-  background:linear-gradient(155deg,color-mix(in srgb,var(--c) 24%,transparent),rgba(255,255,255,.045) 52%,rgba(255,255,255,.02));
-  border:1px solid color-mix(in srgb,var(--c) 34%,rgba(255,255,255,.08));
-  box-shadow:0 18px 42px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.10);
-  backdrop-filter:blur(16px);transition:transform .18s,border-color .18s}
-.card:active{transform:scale(.972)}
-.card::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;left:-58px;bottom:-78px;
-  background:radial-gradient(circle,var(--c),transparent 68%);opacity:.34;filter:blur(6px);pointer-events:none}
-.card.featured{grid-column:1/-1;min-height:158px;padding:21px;
-  background:linear-gradient(135deg,rgba(255,207,63,.30),rgba(255,140,61,.16) 42%,rgba(255,255,255,.045) 78%)}
-.decor{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.decor span{position:absolute;font-weight:900;color:#fff;opacity:.10;white-space:nowrap;line-height:1}
-.decor .d1{font-size:54px;left:8px;top:8px;transform:rotate(-13deg)}
-.decor .d2{font-size:21px;left:18px;bottom:42px;transform:rotate(9deg);opacity:.13}
-.decor .d3{font-size:17px;right:14px;bottom:14px;transform:rotate(-7deg);opacity:.11}
-.decor .d4{font-size:28px;right:52px;top:12px;transform:rotate(14deg);opacity:.08}
-.hero .decor span{opacity:.13}
-.hero .decor .d1{font-size:92px;left:-4px;top:-12px}
-.hero .decor .d2{font-size:30px;bottom:20px}
-.hero .decor .d3{font-size:22px}
-.card>*{position:relative;z-index:1}
-.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.icon{position:relative;overflow:hidden;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:25px;font-weight:900;color:#fff;
-  background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));
-  box-shadow:0 13px 28px color-mix(in srgb,var(--c) 42%,transparent),inset 0 1px 0 rgba(255,255,255,.42)}
-.featured .icon{width:64px;height:64px;border-radius:21px;font-size:31px}
-.icon::after,.hero-icon::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.34),transparent 44%)}
-.icon::before{content:"";position:absolute;width:34px;height:34px;border-radius:50%;left:-12px;bottom:-14px;border:7px solid rgba(0,0,0,.22)}
-.ring{width:46px;height:46px;flex:none;position:relative}
-.ring svg{width:46px;height:46px;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:4.5;stroke-linecap:round}
-.ring .track{stroke:rgba(255,255,255,.13)}
-.ring .bar{stroke:var(--c);filter:drop-shadow(0 0 5px var(--c))}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:10.5px;font-weight:900}
-.card .t{font-size:18px;font-weight:900;margin-top:15px;line-height:1.45}
-.featured .t{font-size:24px;margin-top:12px}
-.card .s{color:var(--muted);font-size:12.5px;margin-top:4px;line-height:1.75}
-.badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:900;border-radius:999px;padding:4px 10px;margin-top:11px;
-  background:rgba(61,220,132,.15);color:#55e69a;border:1px solid rgba(61,220,132,.22)}
-.badge.soon{background:rgba(255,255,255,.06);color:var(--muted);border-color:var(--line)}
-.back{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--line);color:#cfe0ff;
-  font-size:13.5px;font-weight:900;cursor:pointer;padding:8px 14px;border-radius:999px;margin-bottom:15px;backdrop-filter:blur(12px)}
-.back:active{transform:scale(.96)}
-.hero{position:relative;overflow:hidden;border-radius:30px;padding:25px 22px 22px;margin-bottom:16px;
-  background:linear-gradient(145deg,color-mix(in srgb,var(--c) 42%,transparent),rgba(255,255,255,.05) 58%,rgba(255,255,255,.02));
-  border:1px solid color-mix(in srgb,var(--c) 42%,rgba(255,255,255,.08));
-  box-shadow:0 24px 55px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.13);backdrop-filter:blur(18px)}
-.hero::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;left:-85px;top:-110px;
-  background:radial-gradient(circle,var(--c),transparent 68%);opacity:.42;filter:blur(8px)}
-.hero>*{position:relative;z-index:1}
-.hero-icon{position:relative;overflow:hidden;width:66px;height:66px;border-radius:22px;display:grid;place-items:center;font-size:31px;font-weight:900;color:#fff;margin-bottom:15px;
-  background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c) 52%,#000));
-  box-shadow:0 16px 34px color-mix(in srgb,var(--c) 45%,transparent),inset 0 1px 0 rgba(255,255,255,.45)}
-.hero h2{font-size:31px;font-weight:900;line-height:1.45;letter-spacing:-.4px}
-.hero p{color:rgba(255,255,255,.78);font-size:14px;margin-top:7px;line-height:1.9}
-.meta{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.meta span{background:rgba(0,0,0,.30);border:1px solid rgba(255,255,255,.10);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;backdrop-filter:blur(10px)}
-.row{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.028));
-  border:1px solid var(--line);border-radius:23px;padding:16px;margin-bottom:11px;display:flex;align-items:center;gap:14px;cursor:pointer;
-  box-shadow:0 12px 30px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(14px);transition:transform .16s}
-.row:active{transform:scale(.982)}
-.row::before{content:"";position:absolute;inset-inline-start:0;top:18%;height:64%;width:3px;border-radius:99px;background:var(--c);box-shadow:0 0 14px var(--c)}
-.num{width:50px;height:50px;flex:0 0 50px;border-radius:17px;display:grid;place-items:center;font-weight:900;font-size:18px;color:#fff;
-  background:linear-gradient(140deg,color-mix(in srgb,var(--c) 82%,#fff 6%),color-mix(in srgb,var(--c) 48%,#000));
-  box-shadow:0 11px 24px color-mix(in srgb,var(--c) 34%,transparent),inset 0 1px 0 rgba(255,255,255,.38)}
-.row .t{font-size:16px;font-weight:900;line-height:1.65}
-.row .s{color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.7}
-.arrow{margin-inline-start:auto;width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;
-  background:rgba(255,255,255,.06);color:#dbe4f5;font-size:21px;line-height:1}
-.empty{text-align:center;color:var(--muted);padding:46px 24px;line-height:2.05;font-size:14.5px;
-  background:linear-gradient(150deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
-  border:1px dashed rgba(255,255,255,.16);border-radius:26px;backdrop-filter:blur(14px)}
-.empty .big{font-size:38px;display:block;margin-bottom:8px;filter:drop-shadow(0 10px 20px rgba(124,92,255,.4))}
-.audio-card{position:relative;overflow:hidden;border-radius:28px;padding:21px;margin-bottom:14px;backdrop-filter:blur(17px);
-  box-shadow:0 20px 46px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.11)}
-.audio-card.prerequisite{background:linear-gradient(150deg,rgba(255,207,63,.28),rgba(255,255,255,.045) 62%);border:1px solid rgba(255,207,63,.34)}
-.audio-card.summary{background:linear-gradient(150deg,rgba(0,194,168,.25),rgba(255,255,255,.045) 62%);border:1px solid rgba(46,230,200,.28)}
-.audio-card.comprehensive{background:linear-gradient(150deg,rgba(124,92,255,.32),rgba(255,255,255,.045) 62%);border:1px solid rgba(167,139,250,.34)}
-.audio-card::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;left:-70px;bottom:-105px;filter:blur(7px);opacity:.35}
-.audio-card.summary::after{background:radial-gradient(circle,#00c2a8,transparent 68%)}
-.audio-card.comprehensive::after{background:radial-gradient(circle,#7c5cff,transparent 68%)}
-.audio-card>*{position:relative;z-index:1}
-.audio-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.kind{display:inline-flex;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:900}
-.prerequisite .kind{color:#ffe08a;background:rgba(255,207,63,.15);border:1px solid rgba(255,207,63,.3)}
-.summary .kind{color:#52f0d2;background:rgba(0,194,168,.14);border:1px solid rgba(46,230,200,.24)}
-.comprehensive .kind{color:#cdbcff;background:rgba(124,92,255,.17);border:1px solid rgba(167,139,250,.28)}
-.audio-card .t{font-size:19px;font-weight:900;margin-top:13px;line-height:1.75}
-.audio-card .d{color:var(--muted);font-size:13px;margin-top:5px}
-.mini-wave{display:flex;align-items:center;gap:3px;height:30px;margin-top:16px;direction:ltr;opacity:.9}
-.mini-wave i{flex:1;border-radius:99px;background:rgba(255,255,255,.17);min-height:4px}
-.summary .mini-wave i.on{background:linear-gradient(180deg,#52f0d2,#00a88f);box-shadow:0 0 7px rgba(0,194,168,.45)}
-.comprehensive .mini-wave i.on{background:linear-gradient(180deg,#c4b5fd,#7c5cff);box-shadow:0 0 7px rgba(124,92,255,.5)}
-.play-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
-.play-btn{border:none;cursor:pointer;font-weight:900;font-size:14.5px;color:#fff;border-radius:999px;padding:12px 24px;
-  display:inline-flex;align-items:center;gap:9px;transition:transform .15s}
-.play-btn:active{transform:scale(.95)}
-.play-btn svg{width:17px;height:17px;fill:#fff}
-.prerequisite .play-btn{background:linear-gradient(135deg,#e0a800,#ffcf3f);color:#231a00;box-shadow:0 13px 30px rgba(255,207,63,.35)}
-.summary .play-btn{background:linear-gradient(135deg,#00b79b,#00c2a8);box-shadow:0 13px 30px rgba(0,194,168,.34)}
-.comprehensive .play-btn{background:linear-gradient(135deg,#7c5cff,#2ea6ff);box-shadow:0 13px 30px rgba(124,92,255,.42)}
-.pct{color:var(--muted);font-size:12px;font-weight:900}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>12 Ai — کتابخانه صوتی پایه دوازدهم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06070c;
+      --surface: rgba(18, 20, 31, 0.78);
+      --surface-2: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.6);
+      --muted-2: rgba(255, 255, 255, 0.4);
+      --c: #7c5cff;
+      --c2: #2ea6ff;
+      --gold: #ffcf3f;
+      --teal: #00c2a8;
+      --purple: #7c5cff;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-/* ---------- Premium player ---------- */
-#player{position:fixed;z-index:60;left:50%;transform:translate(-50%,28px);bottom:calc(12px + env(safe-area-inset-bottom));
-  width:min(536px,calc(100% - 20px));border-radius:31px;padding:17px 18px 15px;opacity:0;pointer-events:none;
-  background:
-    radial-gradient(330px 190px at 8% -20%,color-mix(in srgb,var(--pc,#7c5cff) 48%,transparent),transparent 68%),
-    linear-gradient(155deg,rgba(255,255,255,.115),rgba(17,19,29,.88) 48%,rgba(9,11,18,.94));
-  border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(26px) saturate(150%);
-  box-shadow:0 30px 75px rgba(0,0,0,.66),0 0 0 1px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.17);
-  transition:opacity .32s,transform .38s cubic-bezier(.2,.9,.28,1.12)}
-#player.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
-.player-top{display:flex;align-items:center;gap:13px}
-.cover{width:68px;height:68px;flex:none;border-radius:20px;display:grid;place-items:center;position:relative;overflow:hidden;
-  font-size:29px;font-weight:900;color:#fff;
-  background:linear-gradient(140deg,var(--pc,#7c5cff),color-mix(in srgb,var(--pc,#7c5cff) 45%,#000));
-  box-shadow:0 16px 34px color-mix(in srgb,var(--pc,#7c5cff) 48%,transparent),inset 0 1px 0 rgba(255,255,255,.48)}
-.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 42%)}
-.player-meta{min-width:0;flex:1}
-#player .pt{font-size:16.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.65}
-#player .pk{font-size:11.5px;color:#c9c2ff;font-weight:800;margin-top:2px;display:flex;align-items:center;gap:8px}
-.eq{display:inline-flex;align-items:flex-end;gap:2.5px;height:13px;direction:ltr}
-.eq i{width:3px;height:4px;border-radius:99px;background:#52f0d2;opacity:.45}
-#player.playing .eq i{opacity:1;animation:eqBounce .72s ease-in-out infinite alternate}
-#player.playing .eq i:nth-child(2){animation-delay:.14s}
-#player.playing .eq i:nth-child(3){animation-delay:.28s}
-#player.playing .eq i:nth-child(4){animation-delay:.07s}
-@keyframes eqBounce{from{height:4px}to{height:13px}}
-.speed-pill{flex:none;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;
-  border-radius:999px;padding:8px 12px;font-size:12px;font-weight:900;cursor:pointer;backdrop-filter:blur(10px)}
-.speed-pill:active{transform:scale(.94)}
-.wave{height:54px;margin:15px 1px 3px;display:flex;align-items:center;gap:2.5px;direction:ltr;cursor:pointer;touch-action:none}
-.wave i{flex:1;min-width:2px;border-radius:99px;background:rgba(255,255,255,.18);transition:background .12s,box-shadow .12s}
-.wave i.on{background:linear-gradient(180deg,#d8ceff,var(--pc,#7c5cff) 58%,#2ea6ff);
-  box-shadow:0 0 8px color-mix(in srgb,var(--pc,#7c5cff) 58%,transparent)}
-.wave i.head{background:#fff;box-shadow:0 0 12px #fff}
-.times{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums;padding:0 2px}
-/* dars-controls-v4-spotify */
-.controls{display:flex;align-items:center;justify-content:space-between;max-width:400px;margin:10px auto 2px;direction:ltr;padding:0 2px}
-.controls button{border:none;background:transparent;color:#fff;cursor:pointer;width:56px;height:56px;padding:0;
-  display:grid;place-items:center;border-radius:50%;transition:transform .16s cubic-bezier(.2,.9,.3,1.4),opacity .2s;flex:none;position:relative}
-.controls button:active{transform:scale(.88)}
-.controls button svg{display:block;fill:currentColor}
-.controls .nav svg{width:27px;height:27px}
-.controls .skip10 svg{width:31px;height:31px}
-.controls .main{width:72px;height:72px;border-radius:50%;color:#fff;
-  background:linear-gradient(140deg,var(--pc,#7c5cff),#2ea6ff 72%,#00c2a8);
-  box-shadow:0 18px 42px color-mix(in srgb,var(--pc,#7c5cff) 55%,transparent),0 4px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5)}
-.controls .main svg{width:34px;height:34px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
-.controls .main:active{transform:scale(.93)}
-.controls button.dim{opacity:.32}
-.skel{height:178px;border-radius:27px;background:linear-gradient(100deg,rgba(255,255,255,.045) 40%,rgba(255,255,255,.10) 50%,rgba(255,255,255,.045) 60%);
-  background-size:200% 100%;animation:sh 1.2s infinite;border:1px solid var(--line)}
-@keyframes sh{to{background-position:-200% 0}}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-/* dars-covers-v1 subject cover images */
-.logo img,.icon img,.hero-icon img,.cover img,.lyr-cover img{width:100%;height:100%;display:block;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.12)}
-.logo:has(img),.icon:has(img),.hero-icon:has(img),.cover:has(img),.lyr-cover:has(img){background:none;box-shadow:0 13px 28px rgba(0,0,0,.38)}
-.icon:has(img)::before,.icon:has(img)::after,.hero-icon:has(img)::after,.cover:has(img)::after{display:none}
-/* dars-lyrics-v5-apple-exact */
-.lyrics-btn{flex:none;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;
-  border-radius:999px;padding:8px 13px;font-size:12px;font-weight:900;cursor:pointer;backdrop-filter:blur(10px)}
-.lyrics-btn:active{transform:scale(.94)}
-.lyrics-btn.off{opacity:.35}
-#lyricsView{position:fixed;inset:0;z-index:70;max-width:560px;margin:0 auto;overflow:hidden;opacity:0;pointer-events:none;transform:translateY(26px) scale(.985);transition:opacity .38s ease,transform .44s cubic-bezier(.2,.9,.28,1.05);background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--pc,#7c5cff) 34%,#05060a),#05060a 62%),linear-gradient(180deg,color-mix(in srgb,var(--pc,#7c5cff) 16%,#05060a),#030408 78%)}
-#lyricsView.open{opacity:1;pointer-events:auto;transform:none}
-#lyricsView::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 70% at 50% 42%,transparent 55%,rgba(0,0,0,.55))}
-.lyr-head{position:absolute;top:0;inset-inline:0;z-index:3;display:flex;align-items:center;gap:12px;
-  padding:calc(14px + env(safe-area-inset-top)) 18px 26px;
-  background:linear-gradient(180deg,rgba(5,6,11,.72),transparent)}
-.lyr-cover{width:46px;height:46px;flex:none;border-radius:15px;display:grid;place-items:center;font-size:24px;font-weight:900;color:#fff;
-  background:linear-gradient(140deg,var(--pc,#7c5cff),color-mix(in srgb,var(--pc,#7c5cff) 45%,#000));
-  box-shadow:0 14px 32px color-mix(in srgb,var(--pc,#7c5cff) 52%,transparent),inset 0 1px 0 rgba(255,255,255,.48)}
-.lyr-meta{min-width:0;flex:1}
-.lyr-title{font-size:14.5px;font-weight:800;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.55}
-.lyr-kind{font-size:11.5px;color:rgba(255,255,255,.72);font-weight:800}
-.lyr-close{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
-  background:rgba(255,255,255,.10);color:#fff;font-size:17px;font-weight:900;cursor:pointer;backdrop-filter:blur(12px)}
-.lyr-close:active{transform:scale(.92)}
-#lyrLines{position:absolute;top:0;left:0;right:0;bottom:198px;z-index:2;overflow-y:auto;overflow-x:hidden;padding:17vh 30px 16vh;box-sizing:border-box;max-width:100%;scrollbar-width:none;
-  -webkit-mask-image:linear-gradient(180deg,transparent,#000 11%,#000 84%,transparent);
-  mask-image:linear-gradient(180deg,transparent,#000 11%,#000 84%,transparent)}
-#lyrLines::-webkit-scrollbar{display:none}
-.lyr-line{font-size:28px;font-weight:800;line-height:2.05;color:#fff;padding:11px 4px;cursor:pointer;
-  opacity:.20;filter:blur(2.4px);transform:scale(.975);transform-origin:right center;
-  transition:opacity .45s ease,filter .45s ease,transform .45s cubic-bezier(.2,.9,.3,1.15);
-  overflow-wrap:break-word;word-break:normal;text-align:right;max-width:100%;box-sizing:border-box}
-.lyr-line.near{opacity:.48;filter:blur(1px)}
-.lyr-line.far{opacity:.11;filter:blur(3.2px)}
-.lyr-line.past{opacity:.34;filter:blur(1.4px)}
-.lyr-line.active{opacity:1;filter:none;transform:scale(1);font-size:33px;font-weight:900;line-height:1.95;
-  text-shadow:0 6px 34px color-mix(in srgb,var(--pc,#7c5cff) 72%,transparent)}
+    html, body {
+      font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+      background: #040509;
+      color: var(--text);
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
 
-/* formula rendering: RichMessage-grade centered math */
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Ambient App Background */
+    .app-frame {
+      width: 100%;
+      max-width: 440px;
+      min-height: 100dvh;
+      background:
+        radial-gradient(600px circle at 85% -5%, rgba(124, 92, 255, 0.22), transparent 55%),
+        radial-gradient(500px circle at 10% 18%, rgba(46, 166, 255, 0.16), transparent 55%),
+        radial-gradient(500px circle at 50% 95%, rgba(0, 194, 168, 0.12), transparent 55%),
+        var(--bg);
+      position: relative;
+      padding-bottom: 130px;
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       LOCK & NEW USERNAME ACTIVATION SCREEN (#lockScreen)
+       ============================================================ */
+    #lockScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(124, 92, 255, 0.3), transparent 50%),
+        radial-gradient(circle at 80% 85%, rgba(0, 194, 168, 0.22), transparent 50%),
+        #06070c;
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+    }
+    #lockScreen.unlocked {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 360px;
+      background: rgba(16, 18, 28, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 30px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7);
+      text-align: center;
+    }
+    .lock-card.shake { animation: lockShake 0.42s ease; }
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-7px); }
+      80% { transform: translateX(7px); }
+    }
+    .lock-logo {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 14px 36px rgba(46, 166, 255, 0.3);
+      margin: 0 auto 14px;
+      display: block;
+    }
+    .lock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(255, 207, 63, 0.12);
+      border: 1px solid rgba(255, 207, 63, 0.28);
+      padding: 4px 12px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    .lock-card h2 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+    .lock-card p { font-size: 12px; color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
+    .lock-field { text-align: right; margin-bottom: 12px; }
+    .lock-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+      margin-bottom: 6px;
+    }
+    .lock-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .lock-input:focus {
+      border-color: var(--purple);
+      background: rgba(124, 92, 255, 0.1);
+    }
+    .lock-input.ltr { direction: ltr; text-align: center; letter-spacing: 3px; }
+    .lock-error { min-height: 18px; font-size: 12px; color: #ff6b81; margin: 4px 0 10px; }
+    .lock-submit {
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 13px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #7c5cff, #2ea6ff);
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(124, 92, 255, 0.38);
+      transition: transform 0.15s ease;
+    }
+    .lock-submit:active { transform: scale(0.97); }
+
+    /* ============================================================
+       VIEWS & SMOOTH TRANSITIONS (NO BLACK FLASH)
+       ============================================================ */
+    .view {
+      display: none;
+      padding: 16px 16px 24px;
+      animation: viewIn 0.28s var(--ease);
+    }
+    .view.active { display: block; }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ============================================================
+       HOME VIEW — TOP BAR, HERO HEADER, CONTINUE, FEATURED, GRID
+       ============================================================ */
+    .top-utility {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 8px;
+    }
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .user-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #3ddc84;
+      box-shadow: 0 0 10px #3ddc84;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: rgba(255, 255, 255, 0.85);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .icon-pill-btn:active { transform: scale(0.95); background: rgba(255, 255, 255, 0.14); }
+    .icon-pill-btn.gold-tint {
+      color: var(--gold);
+      border-color: rgba(255, 207, 63, 0.28);
+      background: rgba(255, 207, 63, 0.09);
+    }
+
+    /* Main Brand Header */
+    .brand-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 19px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 12px 30px rgba(46, 166, 255, 0.25);
+      flex-shrink: 0;
+    }
+    .brand-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      color: #a78bfa;
+      letter-spacing: 0.2px;
+      margin-bottom: 2px;
+    }
+    .brand-hero h1 {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .brand-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    /* Stats Pills Row */
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .stat-pill svg { width: 14px; height: 14px; opacity: 0.85; }
+
+    /* Continue Listening Card */
+    .continue-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--resume-c, #e8b34b) 24%, #121420), rgba(16, 18, 28, 0.92));
+      border: 1px solid color-mix(in srgb, var(--resume-c, #e8b34b) 38%, rgba(255, 255, 255, 0.1));
+      margin-bottom: 20px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.2s var(--ease);
+    }
+    .continue-card:active { transform: scale(0.98); }
+    .continue-cover {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+    .continue-info { flex: 1; min-width: 0; }
+    .continue-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      color: color-mix(in srgb, var(--resume-c, #e8b34b) 85%, #fff);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 3px;
+    }
+    .continue-title {
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .continue-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .continue-progress {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 99px;
+      margin-top: 8px;
+      overflow: hidden;
+      direction: ltr;
+    }
+    .continue-progress span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--resume-c, #e8b34b), #fff);
+      border-radius: 99px;
+    }
+    .continue-play {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #2ea6ff, #7c5cff);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 22px rgba(46, 166, 255, 0.35);
+      cursor: pointer;
+    }
+
+    /* Section Header + Category Filter Tabs */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sec-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .filter-tabs {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .f-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .f-tab.active {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    /* Featured Wide Card (ترم اول) */
+    .featured-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(255, 207, 63, 0.24), transparent 60%),
+        linear-gradient(145deg, rgba(42, 34, 16, 0.85), rgba(15, 16, 24, 0.95));
+      border: 1px solid rgba(255, 207, 63, 0.34);
+      margin-bottom: 14px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.22s var(--ease), border-color 0.22s ease;
+    }
+    .featured-card:active { transform: scale(0.98); }
+    .featured-card img {
+      width: 66px;
+      height: 66px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 207, 63, 0.35);
+      box-shadow: 0 10px 26px rgba(255, 207, 63, 0.2);
+      flex-shrink: 0;
+    }
+    .featured-body { flex: 1; min-width: 0; }
+    .featured-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .featured-body h2 { font-size: 17px; font-weight: 900; color: #fff; }
+    .voice-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: rgba(0, 194, 168, 0.16);
+      border: 1px solid rgba(0, 194, 168, 0.34);
+      color: #5ef2dc;
+      white-space: nowrap;
+    }
+    .featured-body p {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.68);
+      line-height: 1.55;
+    }
+
+    /* 2-Column Course Grid */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 340px) {
+      .course-grid { grid-template-columns: 1fr; }
+    }
+
+    .course-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 14px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 85% 15%, color-mix(in srgb, var(--card-c) 26%, transparent), transparent 62%),
+        linear-gradient(165deg, rgba(20, 22, 34, 0.92), rgba(11, 13, 21, 0.96));
+      border: 1px solid color-mix(in srgb, var(--card-c) 30%, rgba(255, 255, 255, 0.08));
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.22s var(--ease), border-color 0.22s ease;
+    }
+    .course-card:active { transform: scale(0.97); }
+    .card-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+    }
+    .card-pct {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 3px 8px;
+      border-radius: 99px;
+    }
+    .course-card h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .course-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .card-bar {
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.09);
+      margin-bottom: 10px;
+      overflow: hidden;
+      direction: ltr;
+    }
+    .card-bar span {
+      display: block;
+      height: 100%;
+      background: var(--card-c);
+      border-radius: 99px;
+    }
+
+    /* ============================================================
+       LEVEL 2 & 3: COURSE CHAPTERS & AUDIO CARDS (NO HEADER CLIP!)
+       ============================================================ */
+    .back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .back-btn:active { transform: scale(0.96); background: rgba(255, 255, 255, 0.14); }
+    .back-btn svg { width: 16px; height: 16px; }
+
+    /* Course Hero Banner */
+    .course-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 16px;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--hero-c) 32%, transparent), transparent 65%),
+        linear-gradient(150deg, rgba(22, 24, 38, 0.92), rgba(11, 13, 21, 0.96));
+      border: 1px solid color-mix(in srgb, var(--hero-c) 38%, rgba(255, 255, 255, 0.1));
+      margin-bottom: 18px;
+    }
+    .course-hero img {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+    .course-hero h2 { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+    .course-hero p { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.5; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hero-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* Chapter Rows */
+    .chapter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chapter-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 15px;
+      border-radius: 20px;
+      background: rgba(20, 22, 33, 0.86);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.18s var(--ease), border-color 0.18s ease;
+    }
+    .chapter-row:active { transform: scale(0.985); }
+    .chapter-row.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+      cursor: default;
+    }
+    .ch-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: color-mix(in srgb, var(--hero-c, #7c5cff) 20%, rgba(255, 255, 255, 0.05));
+      border: 1px solid color-mix(in srgb, var(--hero-c, #7c5cff) 38%, transparent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .ch-info { flex: 1; min-width: 0; }
+    .ch-info h4 { font-size: 14px; font-weight: 800; margin-bottom: 3px; }
+    .ch-info span { font-size: 11.5px; color: var(--muted); }
+    .ch-arrow { color: var(--muted-2); flex-shrink: 0; }
+
+    /* Audio Track Cards (3 Color-Coded Types Preserved!) */
+    .track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 4px;
+    }
+    .track-card {
+      --tc: #7c5cff;
+      padding: 15px;
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 90% 10%, color-mix(in srgb, var(--tc) 26%, transparent), transparent 60%),
+        rgba(17, 19, 30, 0.92);
+      border: 1px solid color-mix(in srgb, var(--tc) 38%, rgba(255, 255, 255, 0.08));
+      transition: transform 0.2s var(--ease);
+    }
+    .track-card.type-prerequisite { --tc: #ffcf3f; }
+    .track-card.type-summary      { --tc: #00c2a8; }
+    .track-card.type-comprehensive{ --tc: #7c5cff; }
+
+    .track-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .track-tag {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: color-mix(in srgb, var(--tc) 20%, transparent);
+      border: 1px solid color-mix(in srgb, var(--tc) 42%, transparent);
+      color: color-mix(in srgb, var(--tc) 85%, #fff);
+    }
+    .track-dur {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .track-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+    .mini-wave {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 22px;
+      margin-bottom: 12px;
+      direction: ltr;
+    }
+    .mini-wave i {
+      flex: 1;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      display: block;
+    }
+    .mini-wave i.played { background: var(--tc); }
+    .track-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .track-status { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .track-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: 99px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      color: #07080d;
+      background: linear-gradient(135deg, var(--tc), color-mix(in srgb, var(--tc) 70%, #fff));
+      cursor: pointer;
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--tc) 30%, transparent);
+      transition: transform 0.15s ease;
+    }
+    .track-card.type-comprehensive .track-play-btn {
+      color: #fff;
+      background: linear-gradient(135deg, #7c5cff, #2ea6ff);
+    }
+    .track-play-btn:active { transform: scale(0.95); }
+
+    /* ============================================================
+       FLOATING MINI PLAYER (#player) — WAVEFORM + CLOSE BUTTON (✕)
+       ============================================================ */
+    #player {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      width: calc(100% - 24px);
+      max-width: 416px;
+      z-index: 60;
+      background: rgba(18, 20, 31, 0.88);
+      backdrop-filter: blur(28px) saturate(1.7);
+      -webkit-backdrop-filter: blur(28px) saturate(1.7);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 10px 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      transition: transform 0.35s var(--ease), opacity 0.25s ease;
+    }
+    #player.hidden {
+      transform: translateX(-50%) translateY(140%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .mini-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mini-tap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+    #pCover {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+    .mini-meta { flex: 1; min-width: 0; }
+    .mini-title {
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mini-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 11px;
+    }
+    .eq-bars i {
+      width: 2.5px;
+      border-radius: 2px;
+      background: var(--c);
+      height: 4px;
+      animation: eq 0.8s ease-in-out infinite alternate;
+    }
+    .eq-bars i:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars i:nth-child(3) { animation-delay: 0.4s; }
+    .eq-bars.paused i { animation: none; height: 4px; }
+    @keyframes eq { from { height: 3px; } to { height: 11px; } }
+
+    .mini-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .mini-btn:active { transform: scale(0.9); background: rgba(255, 255, 255, 0.2); }
+    .mini-btn.close-mini { background: rgba(255, 255, 255, 0.06); color: rgba(255, 255, 255, 0.65); }
+
+    .mini-progress-bar {
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12);
+      margin-top: 9px;
+      overflow: hidden;
+      direction: ltr;
+    }
+    .mini-progress-bar span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--c), #fff);
+      border-radius: 99px;
+      transition: width 0.12s linear;
+    }
+
+    /* ============================================================
+       APPLE MUSIC STYLE FULL-SCREEN LYRICS VIEW (#lyricsView)
+       ============================================================ */
+    #lyricsView {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(100%);
+      transition: transform 0.45s var(--ease), opacity 0.3s ease;
+    }
+    #lyricsView.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    #lyricsView.dragging { transition: none; }
+
+    .lyr-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      background: #0c0a14;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .lyr-ambient {
+      position: absolute;
+      inset: -25%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .lyr-ambient-cover {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: blur(75px) saturate(1.9) brightness(0.55);
+      transform: scale(1.25);
+      opacity: 0.72;
+      animation: ambientDrift 20s ease-in-out infinite alternate;
+    }
+    .lyr-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(85px);
+      opacity: 0.48;
+      mix-blend-mode: screen;
+    }
+    .lyr-orb.orb-1 {
+      width: 340px;
+      height: 340px;
+      background: var(--c);
+      top: -6%;
+      right: -12%;
+      animation: orbFloat1 16s ease-in-out infinite alternate;
+    }
+    .lyr-orb.orb-2 {
+      width: 320px;
+      height: 320px;
+      background: var(--c2);
+      bottom: -8%;
+      left: -14%;
+      animation: orbFloat2 22s ease-in-out infinite alternate;
+    }
+    .lyr-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(circle at 50% 35%, rgba(10, 10, 18, 0.25), rgba(7, 7, 13, 0.74) 100%);
+      pointer-events: none;
+    }
+    @keyframes ambientDrift {
+      0%   { transform: scale(1.22) translate(0%, 0%) rotate(0deg); }
+      100% { transform: scale(1.34) translate(-4%, 3%) rotate(6deg); }
+    }
+    @keyframes orbFloat1 {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-40px, 50px) scale(1.18); }
+    }
+    @keyframes orbFloat2 {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(45px, -40px) scale(1.15); }
+    }
+
+    .lyr-top-wrap {
+      position: relative;
+      z-index: 10;
+      padding: 10px 20px 8px;
+      flex-shrink: 0;
+      touch-action: none;
+    }
+    .lyr-grabber {
+      width: 38px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.3);
+      margin: 0 auto 14px;
+      cursor: grab;
+    }
+    .lyr-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    #lyrCover {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .lyr-meta { flex: 1; min-width: 0; }
+    .lyr-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lyr-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.62);
+      margin-top: 2px;
+    }
+    #btnLyrClose {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    #lyrLines {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      overflow-y: auto;
+      padding: 46px 24px 120px;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 80%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 80%, transparent 100%);
+    }
+    #lyrLines::-webkit-scrollbar { display: none; }
+
+    .lyr-line {
+      font-size: 24px;
+      line-height: 1.55;
+      font-weight: 800;
+      color: #fff;
+      padding: 12px 0;
+      cursor: pointer;
+      transform-origin: right center;
+      transition: opacity 0.45s var(--ease), filter 0.45s var(--ease), transform 0.45s var(--ease);
+      opacity: 0.22;
+      filter: blur(2.2px);
+      transform: scale(0.94);
+      user-select: none;
+    }
+    .lyr-line[data-dist="0"] {
+      opacity: 1;
+      filter: blur(0px);
+      transform: scale(1.02);
+      text-shadow: 0 4px 28px rgba(255, 255, 255, 0.22);
+    }
+    .lyr-line[data-dist="1"] { opacity: 0.42; filter: blur(1.1px); transform: scale(0.97); }
+    .lyr-line[data-dist="2"] { opacity: 0.24; filter: blur(2.1px); transform: scale(0.94); }
+    .lyr-line[data-dist="3"] { opacity: 0.14; filter: blur(3px); transform: scale(0.92); }
+    #lyrLines.user-scrolling .lyr-line { filter: blur(0px) !important; opacity: 0.65; }
+    #lyrLines.user-scrolling .lyr-line[data-dist="0"] { opacity: 1; }
+    .lyr-line.has-bookmark::after { content: " ✦"; color: var(--gold); font-size: 16px; }
+
+    .lyr-controls {
+      position: relative;
+      z-index: 10;
+      flex-shrink: 0;
+      padding: 8px 24px calc(22px + env(safe-area-inset-bottom));
+    }
+    .scrub-wrap { direction: ltr; margin-bottom: 18px; }
+    .scrub-track {
+      position: relative;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      overflow: hidden;
+      transition: height 0.18s ease;
+    }
+    .scrub-track:hover { height: 9px; }
+    .scrub-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 99px;
+    }
+    .scrub-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.55);
+      font-variant-numeric: tabular-nums;
+    }
+    .center-badge {
+      background: rgba(255, 255, 255, 0.11);
+      color: rgba(255, 255, 255, 0.88);
+      border: none;
+      border-radius: 99px;
+      padding: 3px 11px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      direction: rtl;
+    }
+    .transport {
+      direction: ltr;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 44px;
+      margin-bottom: 20px;
+    }
+    .t-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 8px;
+      transition: transform 0.16s var(--ease), opacity 0.16s ease;
+    }
+    .t-btn:active { transform: scale(0.86); opacity: 0.72; }
+    .t-btn.play-main svg { width: 44px; height: 44px; }
+    .t-btn.skip svg { width: 30px; height: 30px; }
+
+    .bottom-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+    }
+    .act-btn {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .act-btn.active { color: var(--gold); background: rgba(255, 207, 63, 0.14); }
+    .act-btn svg { width: 20px; height: 20px; }
+
+    /* Global Saved Notes Bottom Sheet */
+    .notes-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .notes-modal.open { opacity: 1; pointer-events: auto; }
+    .notes-sheet {
+      width: 100%;
+      max-width: 440px;
+      max-height: 70dvh;
+      background: rgba(18, 20, 30, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 26px 26px 0 0;
+      padding: 18px 20px 28px;
+      transform: translateY(100%);
+      transition: transform 0.35s var(--ease);
+      display: flex;
+      flex-direction: column;
+    }
+    .notes-modal.open .notes-sheet { transform: translateY(0); }
+    .notes-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .notes-head h4 { font-size: 15px; font-weight: 800; }
+    .notes-list { overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .note-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .note-item small { display: block; font-size: 10.5px; color: var(--gold); margin-bottom: 4px; font-weight: 700; }
+    .note-item p { font-size: 13px; line-height: 1.6; }
+    .note-del { background: none; border: none; color: var(--muted-2); font-size: 15px; cursor: pointer; padding: 2px 6px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      z-index: 500;
+      background: rgba(22, 24, 36, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(18px);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 99px;
+      transition: transform 0.3s var(--ease);
+      pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  /* formula rendering: RichMessage-grade centered math */
 .math{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Georgia,"Times New Roman",serif;
   font-style:italic;font-weight:600;letter-spacing:.01em;padding:0 .12em;color:#fff}
 .math sup,.math sub{font-size:.62em;line-height:0}
@@ -438,298 +1358,489 @@ h1{font-size:25px}.kicker{font-size:11px}
 .user-pill{display:inline-flex;font-size:11.5px;font-weight:800;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);padding:6px 12px;border-radius:99px;direction:ltr}
 .lock-now{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);color:rgba(255,255,255,.8);font-family:inherit;font-size:11.5px;font-weight:800;padding:7px 13px;border-radius:99px;cursor:pointer;min-height:36px}
 @media(prefers-reduced-motion:reduce){#lockScreen{transition:none}.lock-card.shake{animation:none}}
+
+.lyr-line .w{background:linear-gradient(to left,#fff calc(var(--p,0%)),rgba(255,255,255,.38) calc(var(--p,0%)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lyr-line[data-dist="0"] .w{background-image:linear-gradient(to left,#fff calc(var(--p,0%)),rgba(255,255,255,.45) calc(var(--p,0%)))}
+.math{direction:ltr;unicode-bidi:isolate}
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<!-- dars-redesign-v1-real -->
 </head>
 <body>
-<div id="lockScreen"><form class="lock-card" id="lockForm" autocomplete="off">
-<img class="lock-logo" src="covers/header.webp" alt="درس‌های من" onerror="this.remove()">
-<h2>ورود و فعال‌سازی</h2><p>یوزرنیم و کد فعال‌سازی رو وارد کن تا درس‌ها باز بشن.</p>
-<div class="lock-field"><label for="inpUsername">یوزرنیم</label><input class="lock-input" id="inpUsername" type="text" placeholder="مثلاً yosef_12" required></div>
-<div class="lock-field"><label for="inpPasscode">کد فعال‌سازی</label><input class="lock-input ltr" id="inpPasscode" type="password" placeholder="••••" required></div>
-<div class="lock-error" id="lockError" role="alert"></div>
-<button class="lock-submit" type="submit">فعال‌سازی و ورود</button></form></div>
-<div id="ambient"></div><div id="app"><div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
+  <!-- ============================================================
+       LOCK SCREEN (PASSCODE: yosef + NEW USERNAME)
+       ============================================================ -->
+  <div id="lockScreen">
+    <form class="lock-card" id="lockForm" autocomplete="off">
+      <img class="lock-logo" src="covers/header.webp" alt="12 Ai" />
+      <div class="lock-badge">🔒 ورود و فعال‌سازی</div>
+      <h2>کتابخانه صوتی 12 Ai</h2>
+      <p>برای فعال‌سازی مینی‌اپ، یوزرنیم جدیدت و رمز ورود رو بزن.</p>
 
-<div id="player" aria-label="پخش‌کننده درس">
-  <div class="player-top">
-    <div class="cover" id="pCover">🎧</div>
-    <div class="player-meta">
-      <div class="pt" id="pTitle"></div>
-      <div class="pk"><span id="pKind"></span><span class="eq"><i></i><i></i><i></i><i></i></span></div>
+      <div class="lock-field">
+        <label for="inpUsername">یوزرنیم جدید</label>
+        <input class="lock-input" id="inpUsername" type="text" placeholder="مثلاً: yosef_12" required />
+      </div>
+
+      <div class="lock-field">
+        <label for="inpPasscode">رمز فعال‌سازی</label>
+        <input class="lock-input ltr" id="inpPasscode" type="password" placeholder="•••••" required />
+      </div>
+
+      <div class="lock-error" id="lockError"></div>
+      <button class="lock-submit" type="submit">فعال‌سازی و ورود</button>
+    </form>
+  </div>
+
+  <!-- ============================================================
+       MAIN APP SHELL
+       ============================================================ -->
+  <div class="app-frame">
+    <!-- VIEW 1: HOME -->
+    <section class="view active" id="viewHome">
+      <div class="top-utility">
+        <div class="user-chip"><span class="user-dot"></span><span id="activeUserLabel">@yosef</span></div>
+        <div class="top-actions">
+          <button class="icon-pill-btn gold-tint" id="btnHomeNotes">⚡ نکات من (<span id="notesCountBadge">0</span>)</button>
+          <button class="icon-pill-btn" id="btnLockNow">🔒 قفل</button>
+        </div>
+      </div>
+
+      <header class="brand-hero">
+        <img class="brand-logo" src="covers/header.webp" alt="12 Ai" />
+        <div>
+          <div class="brand-kicker">کتابخانه صوتی آموزشی · 12 Ai</div>
+          <h1>درس‌های من</h1>
+        </div>
+      </header>
+      <p class="brand-desc">درس رو انتخاب کن، پیش‌نیاز، خلاصه یا جامع رو گوش بده و از همون‌جا که موندی ادامه بده.</p>
+
+      <div class="stats-row">
+        <div class="stat-pill">پایه دوازدهم · ریاضی‌فیزیک</div>
+        <div class="stat-pill" id="statTotalVoices">۲۰۷ ویس آماده</div>
+        <div class="stat-pill" id="statDoneVoices">۳ شنیده‌شده</div>
+      </div>
+
+      <!-- Continue Listening Card -->
+      <div class="continue-card" id="continueCard" style="--resume-c:#e8b34b">
+        <img class="continue-cover" id="contCover" src="covers/farsi.webp" alt="" />
+        <div class="continue-info">
+          <div class="continue-kicker">▶ ادامه گوش دادن · <span id="contCourse">فارسی ۳</span></div>
+          <div class="continue-title" id="contTitle">خلاصه سریع فصل ۱ — ادبیات تعلیمی</div>
+          <div class="continue-meta" id="contTime">از 0:12 ادامه بده</div>
+          <div class="continue-progress"><span id="contBar" style="width: 34%"></span></div>
+        </div>
+        <button class="continue-play" aria-label="ادامه پخش">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg>
+        </button>
+      </div>
+
+      <!-- Featured Term 1 Banner -->
+      <div class="featured-card" id="featuredTerm1">
+        <img src="covers/term1.webp" alt="ترم اول" />
+        <div class="featured-body">
+          <div class="featured-top">
+            <h2>ترم اول</h2>
+            <span class="voice-chip">۱۰۲ ویس آماده</span>
+          </div>
+          <p>خلاصه و درس جامع محدوده امتحان دی‌ماه، جدا از درس‌ها</p>
+        </div>
+      </div>
+
+      <!-- Filter Tabs + Course Grid -->
+      <div class="sec-head">
+        <div class="sec-title">همه درس‌ها</div>
+        <div class="filter-tabs" id="filterTabs">
+          <button class="f-tab active" data-filter="all">همه</button>
+          <button class="f-tab" data-filter="spec">تخصصی</button>
+          <button class="f-tab" data-filter="gen">عمومی</button>
+        </div>
+      </div>
+
+      <div class="course-grid" id="courseGrid"></div>
+    </section>
+
+    <!-- VIEW 2: COURSE CHAPTERS -->
+    <section class="view" id="viewCourse">
+      <div class="back-bar">
+        <button class="back-btn" id="btnBackHome">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          <span>همه درس‌ها</span>
+        </button>
+      </div>
+      <div class="course-hero" id="courseHero"></div>
+      <div class="chapter-list" id="chapterList"></div>
+    </section>
+
+    <!-- VIEW 3: CHAPTER AUDIO CARDS -->
+    <section class="view" id="viewTracks">
+      <div class="back-bar">
+        <button class="back-btn" id="btnBackCourse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+          <span id="backCourseLabel">بازگشت</span>
+        </button>
+      </div>
+      <div class="course-hero" id="chapterHero"></div>
+      <div class="track-list" id="trackList"></div>
+    </section>
+  </div>
+
+  <!-- ============================================================
+       DISMISSIBLE FLOATING MINI PLAYER (#player)
+       ============================================================ -->
+  <div id="player" class="hidden">
+    <div class="mini-row">
+      <div class="mini-tap" id="miniOpen">
+        <img id="pCover" src="covers/farsi.webp" alt="" />
+        <div class="mini-meta">
+          <div class="mini-title" id="miniTitle">خلاصه سریع فصل ۱</div>
+          <div class="mini-sub">
+            <span class="eq-bars paused" id="miniEq"><i></i><i></i><i></i></span>
+            <span id="miniSub">فارسی ۳ · برای باز کردن متن بزن</span>
+          </div>
+        </div>
+      </div>
+      <button class="mini-btn" id="miniPlayBtn" aria-label="پخش یا توقف"></button>
+      <button class="mini-btn close-mini" id="miniCloseBtn" aria-label="بستن پلیر">✕</button>
     </div>
-    <button class="lyrics-btn" id="btnLyrics" title="متن همگام ویس">🎤 متن</button>
-    <button class="speed-pill" id="btnSpeed" title="سرعت پخش">۱×</button>
-    <button class="mini-close" id="btnMiniClose" aria-label="بستن پلیر">✕</button>
+    <div class="mini-progress-bar"><span id="miniBar"></span></div>
   </div>
-  <div class="wave" id="wave" role="slider" aria-label="جلو و عقب بردن ویس"></div>
-  <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
-  <div class="controls">
-    <button class="nav" id="btnPrev" title="قبلی" aria-label="ویس قبلی"><svg viewBox="0 0 24 24"><rect x="4.6" y="5" width="2.7" height="14" rx="1.35"/><path d="M19.6 5.9v12.2c0 1-1.1 1.6-1.95 1.05L9.4 13.05a1.25 1.25 0 0 1 0-2.1l8.25-6.1c.85-.55 1.95.05 1.95 1.05z"/></svg></button>
-    <button class="skip10" id="btnBack" title="۱۰ ثانیه عقب" aria-label="۱۰ ثانیه عقب"><svg viewBox="0 0 24 24"><path d="M12 4.2a7.8 7.8 0 1 1-7.8 7.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M3.4 3.2v5.4h5.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><text x="12.4" y="15.6" text-anchor="middle" font-size="7.6" font-weight="800" fill="currentColor" font-family="inherit">10</text></svg></button>
-    <button class="main" id="btnPlay" aria-label="پخش یا توقف"><svg viewBox="0 0 24 24"><path d="M9 5.4v13.2c0 1 1.1 1.65 1.95 1.1l9.7-6.6a1.25 1.25 0 0 0 0-2.2l-9.7-6.6C9.1 3.75 8 4.4 8 5.4z" transform="translate(1 0)"/></svg></button>
-    <button class="skip10" id="btnFwd" title="۱۰ ثانیه جلو" aria-label="۱۰ ثانیه جلو"><svg viewBox="0 0 24 24"><path d="M12 4.2a7.8 7.8 0 1 0 7.8 7.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M20.6 3.2v5.4h-5.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><text x="11.6" y="15.6" text-anchor="middle" font-size="7.6" font-weight="800" fill="currentColor" font-family="inherit">10</text></svg></button>
-    <button class="nav" id="btnNext" title="بعدی" aria-label="ویس بعدی"><svg viewBox="0 0 24 24"><rect x="16.7" y="5" width="2.7" height="14" rx="1.35"/><path d="M4.4 5.9v12.2c0 1 1.1 1.6 1.95 1.05l8.25-6.1a1.25 1.25 0 0 0 0-2.1L6.35 4.85C5.5 4.3 4.4 4.9 4.4 5.9z"/></svg></button>
-  </div>
-</div>
 
-<div id="lyricsView" aria-label="متن همگام ویس"><div class="lyr-ambient" id="lyrAmbient"></div><div class="lyr-grabber"></div>
-  <div class="lyr-head">
-    <div class="lyr-cover" id="lyrCover">🎧</div>
-    <div class="lyr-meta"><div class="lyr-title" id="lyrTitle"></div><div class="lyr-kind" id="lyrKind"></div></div>
-    <button class="lyr-close" id="btnLyrClose" aria-label="بستن متن">✕</button>
-  </div>
-  <div id="lyrLines"></div>
-  <div class="lyr-foot">
-    <div class="lyr-progress" id="lyrProgress"><i id="lyrBar"></i></div>
-    <div class="lyr-times"><span id="lyrCur">0:00</span><button class="lyr-speed" id="lyrSpeed" aria-label="سرعت پخش">۱×</button><span id="lyrDur">-0:00</span></div>
-    <div class="lyr-tools">
-      <button id="lyrLoop" aria-label="تکرار جمله" title="تکرار جمله"><svg viewBox="0 0 24 24"><path d="M17 2.5 21 6.5l-4 4"/><path d="M3 12.5v-1a5 5 0 0 1 5-5h13"/><path d="m7 21.5-4-4 4-4"/><path d="M21 11.5v1a5 5 0 0 1-5 5H3"/></svg><span>تکرار جمله</span></button>
-      <button id="lyrBookmark" aria-label="نشان کردن جمله" title="نشان"><svg viewBox="0 0 24 24"><path d="M6 3.5h12V21l-6-4.2L6 21z"/></svg><span>نشان</span></button>
-      <button id="lyrSaveNote" aria-label="ذخیره نکته امتحانی" title="ذخیره نکته"><svg viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11L9.5 21.5 18.5 10H12z"/></svg><span>ذخیره نکته</span></button>
-      <button id="lyrNotes" aria-label="نکته‌ها و نشان‌های من" title="نکات من"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>نکات من</span></button>
-      <button id="lyrReturn" aria-label="برگرد به جمله جاری" title="جمله جاری" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3"/></svg><span>جمله جاری</span></button>
+  <!-- ============================================================
+       APPLE MUSIC STYLE FULL-SCREEN LYRICS VIEW (#lyricsView)
+       ============================================================ -->
+  <div id="lyricsView" role="dialog" aria-modal="true">
+    <div class="lyr-sheet" id="lyrSheet">
+      <div class="lyr-ambient">
+        <div class="lyr-ambient-cover" id="lyrAmbientCover"></div>
+        <div class="lyr-orb orb-1"></div>
+        <div class="lyr-orb orb-2"></div>
+      </div>
+      <div class="lyr-scrim"></div>
+
+      <div class="lyr-top-wrap" id="lyrDragZone">
+        <div class="lyr-grabber"></div>
+        <div class="lyr-head">
+          <img id="lyrCover" src="covers/farsi.webp" alt="" />
+          <div class="lyr-meta">
+            <div class="lyr-title" id="lyrTitle">خلاصه سریع فصل ۱ — ادبیات تعلیمی</div>
+            <div class="lyr-sub" id="lyrSub">فارسی ۳ · خلاصه سریع</div>
+          </div>
+          <button id="btnLyrClose" aria-label="بستن">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="lyrLines"></div>
+
+      <div class="lyr-controls">
+        <div class="scrub-wrap">
+          <div class="scrub-track" id="scrubTrack"><div class="scrub-fill" id="scrubFill"></div></div>
+          <div class="scrub-meta">
+            <span id="timeElapsed">0:00</span>
+            <button class="center-badge" id="btnSpeed">خلاصه سریع · ۱×</button>
+            <span id="timeRemain">-0:36</span>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button class="t-btn skip" id="btnBack10" aria-label="۱۰ ثانیه عقب">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/></svg>
+          </button>
+          <button class="t-btn play-main" id="btnPlayPause" aria-label="پخش یا توقف"></button>
+          <button class="t-btn skip" id="btnFwd10" aria-label="۱۰ ثانیه جلو">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/></svg>
+          </button>
+        </div>
+
+        <div class="bottom-actions">
+          <button class="act-btn" id="lyrLoop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+            <span>تکرار جمله</span>
+          </button>
+          <button class="act-btn" id="lyrBookmark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+            <span>نشان</span>
+          </button>
+          <button class="act-btn" id="lyrSaveNote">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>ذخیره نکته</span>
+          </button>
+          <button class="act-btn" id="lyrNotesList">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>نکات من</span>
+          </button>
+        </div>
+      </div>
     </div>
-    <div class="lyr-controls">
-      <button class="nav" id="lyrPrev" aria-label="ویس قبلی"><svg viewBox="0 0 24 24"><rect x="4.6" y="5" width="2.7" height="14" rx="1.35"/><path d="M19.6 5.9v12.2c0 1-1.1 1.6-1.95 1.05L9.4 13.05a1.25 1.25 0 0 1 0-2.1l8.25-6.1c.85-.55 1.95.05 1.95 1.05z"/></svg></button>
-      <button class="skip10" id="lyrBack" aria-label="۱۰ ثانیه عقب"><svg viewBox="0 0 24 24"><path d="M12 4.2a7.8 7.8 0 1 1-7.8 7.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M3.4 3.2v5.4h5.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><text x="12.4" y="15.6" text-anchor="middle" font-size="7.6" font-weight="800" fill="currentColor">10</text></svg></button>
-      <button class="main" id="lyrPlay" aria-label="پخش یا توقف"><svg viewBox="0 0 24 24"><path d="M9 5.4v13.2c0 1 1.1 1.65 1.95 1.1l9.7-6.6a1.25 1.25 0 0 0 0-2.2l-9.7-6.6C9.1 3.75 8 4.4 8 5.4z" transform="translate(1 0)"/></svg></button>
-      <button class="skip10" id="lyrFwd" aria-label="۱۰ ثانیه جلو"><svg viewBox="0 0 24 24"><path d="M12 4.2a7.8 7.8 0 1 0 7.8 7.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M20.6 3.2v5.4h-5.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><text x="11.6" y="15.6" text-anchor="middle" font-size="7.6" font-weight="800" fill="currentColor">10</text></svg></button>
-      <button class="nav" id="lyrNext" aria-label="ویس بعدی"><svg viewBox="0 0 24 24"><rect x="16.7" y="5" width="2.7" height="14" rx="1.35"/><path d="M4.4 5.9v12.2c0 1 1.1 1.6 1.95 1.05l8.25-6.1a1.25 1.25 0 0 0 0-2.1L6.35 4.85C5.5 4.3 4.4 4.9 4.4 5.9z"/></svg></button>
+  </div>
+
+  <!-- Global Saved Notes Bottom Sheet -->
+  <div class="notes-modal" id="notesModal">
+    <div class="notes-sheet">
+      <div class="notes-head">
+        <h4>نکات امتحانی و نشان‌های من</h4>
+        <button class="mini-btn" id="closeNotesModal">✕</button>
+      </div>
+      <div class="notes-list" id="notesList"></div>
     </div>
   </div>
-<div class="notes-drawer" id="notesDrawer" aria-label="نکته‌ها و نشان‌ها">
-    <div class="notes-head"><span>نکته‌ها و نشان‌های من</span><button id="closeNotes" aria-label="بستن">✕</button></div>
-    <div class="notes-list" id="notesList"></div>
-  </div>
-</div>
-<div class="toast" id="toast"></div>
-<audio id="audio" preload="metadata"></audio>
 
-<script>
-const fa=n=>Number(n).toLocaleString("fa-IR");
-const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
-const durFa=s=>s>=60?fa(Math.floor(s/60))+" دقیقه":fa(s)+" ثانیه";
-const DECOR={
-  term1:["🎯","دی‌ماه","ترم اول","۲۰"],
-  hesaban:["∫","lim","sin π","√x · f(x)"],
-  hendese:["△","○","∠","⊥ ∥"],
-  gosaste:["⬡","n!","C(n,k)","گراف"],
-  fizik:["⚛","F=ma","λ","E=mc²"],
-  shimi:["⚗","H₂O","CO₂","pH"],
-  farsi:["✒","شعر","قلمرو","حافظ"],
-  arabi:["ع","فعل","ضمیر","ترجمه"],
-  dini:["☪","آیه","حدیث","قرآن"],
-  zaban:["ABC","Hello","Grammar","Reading"],
-  salamat:["♥","تغذیه","ویتامین","سلامت"],
-  hoviyat:["◎","جامعه","هویت","فرهنگ"],
-  test:["🎙","صدا","تست","Gemini"]
-};
-const COVERS={term1:"covers/term1.webp",hesaban:"covers/hesaban.webp",hendese:"covers/hendese.webp",gosaste:"covers/gosaste.webp",fizik:"covers/fizik.webp",shimi:"covers/shimi.webp",farsi:"covers/farsi.webp",arabi:"covers/arabi.webp",dini:"covers/dini.webp",zaban:"covers/zaban.webp",salamat:"covers/salamat.webp",hoviyat:"covers/hoviyat.webp",test:"covers/test.webp"};
-const coverImg=s=>COVERS[s.id]?`<img src="${COVERS[s.id]}" alt="${s.title}" loading="lazy" onerror="this.remove()">`:s.icon;
-let DATA=null,GRADE=null,queue=[],qIndex=-1,lastSaveSecond=-1;
-const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const progress=()=>store.get("dars-progress",{});
-function saveProgress(id,pos,done){const p=progress();p[id]={pos,done:!!done,at:Date.now()};store.set("dars-progress",p)}
-const allAudios=s=>s.chapters.flatMap(c=>c.sections.flatMap(x=>x.audios||[]));
-const subjectProgress=s=>{const a=allAudios(s);if(!a.length)return 0;const p=progress();return Math.round(a.filter(x=>p[x.id]?.done).length/a.length*100)};
-const decor=id=>`<div class="decor" aria-hidden="true">${(DECOR[id]||["✦","درس","ویس","🎧"]).map((x,i)=>`<span class="d${i+1}">${x}</span>`).join("")}</div>`;
-const ring=(s,pr)=>{if(!pr)return "";const r=19,c=2*Math.PI*r;return `<div class="ring" title="پیشرفت شنیدن"><svg viewBox="0 0 46 46"><circle class="track" cx="23" cy="23" r="${r}"></circle><circle class="bar" cx="23" cy="23" r="${r}" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-pr/100)}"></circle></svg><b>${fa(pr)}٪</b></div>`};
-const hero=(s,title,desc,meta)=>`<div class="hero" style="--c:${s.color}">${decor(s.id)}
-  <div class="hero-icon">${coverImg(s)}</div><h2>${title}</h2>${desc?`<p>${desc}</p>`:""}
-  ${meta?`<div class="meta">${meta.map(x=>`<span>${x}</span>`).join("")}</div>`:""}</div>`;
-function refreshApp(html){const app=document.getElementById("app");app.style.animation="none";void app.offsetWidth;app.style.animation="";app.innerHTML=html;window.scrollTo(0,0)}
+  <div class="toast" id="toast"></div>
 
-function continueCard(){
-  const id=store.get("dars-last",null),a=id&&window._audios?window._audios[id]:null;
-  if(!a)return "";
-  const pr=progress()[a.id];if(!pr||pr.done||pr.pos<3)return "";
-  const s=a._subject;
-  return `<div class="continue" style="--c:${s.color}" onclick='playQueue(${JSON.stringify([a.id])},0)'>
-    <div class="cover" style="--pc:${s.color}">${coverImg(s)}</div>
-    <div style="min-width:0"><div class="cs">▶ ادامه گوش دادن · ${s.title}</div>
-    <div class="ct">${a.title}</div><div class="cs">از ${fmt(pr.pos)} ادامه بده</div></div>
-    <div class="go"><svg viewBox="0 0 24 24"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10-6.8a1.1 1.1 0 0 0 0-1.8l-10-6.8c-.7-.4-1.6.1-1.6.9z"/></svg></div></div>`;
-}
-function setAmbient(color){document.documentElement.style.setProperty("--amb",color?color+"59":"rgba(124,92,255,.34)")}
-function nextTrackLabel(s){const a=allAudios(s);if(!a.length)return fa(s.chapters.length)+" فصل · ویس‌ها به‌زودی";const p=progress();const nxt=a.find(x=>!p[x.id]?.done)||a[0];return nxt.title}
-function home(){
-  setAmbient(null);
-  const total=GRADE.subjects.reduce((n,s)=>n+allAudios(s).length,0);
-  const done=GRADE.subjects.reduce((n,s)=>n+allAudios(s).filter(a=>progress()[a.id]?.done).length,0);
-  let h=`<header><div class="brand"><div class="logo"><img src="covers/header.webp" alt="درس‌های من" onerror="this.remove()"></div><div>
-    <div class="kicker">کتابخانه صوتی آموزشی</div><h1>درس‌های من</h1></div></div>
-    <div class="user-row"><span class="user-pill" id="activeUserPill">${savedAuth()?.username?"@"+savedAuth().username.replace(/^@/,""):""}</span><button class="lock-now" onclick="lockApp()">قفل کردن</button></div>
-    <div class="sub">درس رو انتخاب کن، خلاصه یا جامع رو گوش بده و از همون‌جا که موندی ادامه بده.</div>
-    <div class="pills"><span class="pill">🎓 پایه <b>${GRADE.name} · ${GRADE.stream}</b></span>
-    <span class="pill">🎙️ <b>${fa(total)}</b> ویس آماده</span>
-    <span class="pill">✅ <b>${fa(done)}</b> شنیده‌شده</span></div>
-    </header>${continueCard()}<div class="section-label">همه درس‌ها</div><div class="grid">`;
-  GRADE.subjects.forEach((s,i)=>{
-    const n=allAudios(s).length,pr=subjectProgress(s),featured=s.id==="term1";
-    h+=`<div class="card ${featured?"featured":""}" style="--c:${s.color}" onclick="openSubject(${i})">${decor(s.id)}
-      <div class="card-top"><div class="icon">${coverImg(s)}</div>${ring(s,pr)}</div>
-      <div class="t">${s.title}</div>
-      <div class="s">${featured?s.description:nextTrackLabel(s)}</div>
-      ${n?`<span class="badge">🎙️ ${fa(n)} ویس آماده</span>`:`<span class="badge soon">ویس‌ها به‌زودی</span>`}</div>`;
-  });
-  refreshApp(h+"</div>");
-}
-function openSubject(i){
-  const s=GRADE.subjects[i];setAmbient(s.color);
-  let h=`<button class="back" onclick="home()">› همه درس‌ها</button>`+
-    hero(s,`${s.title}`,s.description,[`${fa(s.chapters.length)} فصل`,`🎙️ ${fa(allAudios(s).length)} ویس`,`پیشرفت ${fa(subjectProgress(s))}٪`]);
-  s.chapters.forEach((c,j)=>{
-    const n=c.sections.flatMap(x=>x.audios||[]).length;
-    const label=s.id==="term1"?c.title:`فصل ${fa(c.number)}: ${c.title}`;
-    h+=`<div class="row" style="--c:${s.color}" onclick="openChapter(${i},${j})"><div class="num">${fa(c.number)}</div>
-      <div><div class="t">${label}</div>
-      <div class="s">${c.sections.length?fa(c.sections.length)+" بخش":"بخش‌ها به‌زودی"} · ${n?fa(n)+" ویس آماده":"بدون ویس"}</div></div>
-      <div class="arrow">‹</div></div>`;
-  });
-  refreshApp(h);
-}
-function openChapter(i,j){
-  const s=GRADE.subjects[i],c=s.chapters[j];setAmbient(s.color);
-  const title=s.id==="term1"?c.title:`فصل ${fa(c.number)}: ${c.title}`;
-  let h=`<button class="back" onclick="openSubject(${i})">› ${s.title}</button>`+
-    hero(s,title,`${s.title} · پایه ${GRADE.name} ${GRADE.stream}`,[`${fa(c.sections.length)} بخش`,`🎙️ ${fa(c.sections.flatMap(x=>x.audios||[]).length)} ویس`]);
-  if(!c.sections.length)h+=`<div class="empty"><span class="big">🎙️</span>بخش‌های این فصل هنوز ساخته نشدن.<br>به محض آماده شدن ویس‌ها، همین‌جا میان.</div>`;
-  c.sections.forEach((x,k)=>{
-    const sum=(x.audios||[]).some(a=>a.type==="summary"),comp=(x.audios||[]).some(a=>a.type==="comprehensive");
-    h+=`<div class="row" style="--c:${s.color}" onclick="openSection(${i},${j},${k})"><div class="num">${fa(x.number)}</div>
-      <div><div class="t">${x.title}</div><div class="s">${sum?"⚡ خلاصه سریع":""}${sum&&comp?" · ":""}${comp?"🎓 درس جامع":""}${!sum&&!comp?"ویس‌ها به‌زودی":""}</div></div>
-      <div class="arrow">‹</div></div>`;
-  });
-  refreshApp(h);
-}
-function miniWave(pct,seed){
-  let bars="";for(let i=0;i<34;i++){const h=7+Math.abs(Math.sin(i*1.37+seed))*20;
-    bars+=`<i class="${i/34*100<=pct?"on":""}" style="height:${h}px"></i>`}
-  return `<div class="mini-wave">${bars}</div>`;
-}
-function openSection(i,j,k){
-  const s=GRADE.subjects[i],c=s.chapters[j],x=c.sections[k],p=progress();setAmbient(s.color);
-  const chapterLabel=s.id==="term1"?c.title:`فصل ${fa(c.number)}: ${c.title}`;
-  let h=`<button class="back" onclick="openChapter(${i},${j})">› ${chapterLabel}</button>`+
-    hero(s,x.title,x.description||`${s.title} · ${chapterLabel}`,[s.title,chapterLabel]);
-  const order={prerequisite:0,summary:1,comprehensive:2};
-  const audios=[...(x.audios||[])].sort((a,b)=>order[a.type]-order[b.type]);
-  if(!audios.length)h+=`<div class="empty"><span class="big">🎧</span>برای این بخش هنوز ویسی ساخته نشده.<br>خلاصه و جامعش به‌زودی همین‌جا قرار می‌گیره.</div>`;
-  audios.forEach((a,idx)=>{
-    const pr=p[a.id],pct=pr?.done?100:(pr&&a.duration?Math.min(100,Math.round(pr.pos/a.duration*100)):0);
-    h+=`<div class="audio-card ${a.type}">
-      <div class="audio-head"><span class="kind">${a.type==="prerequisite"?"🧩 پیش‌نیاز":a.type==="summary"?"⚡ خلاصه سریع":"🎓 درس جامع"}</span>
-      <span class="pct">${pr?.done?"✅ کامل شنیده‌شده":pct?fa(pct)+"٪ شنیده‌شده":"شروع نشده"}</span></div>
-      <div class="t">${a.title}</div>
-      <div class="d">⏱ ${durFa(a.duration)}${pr&&!pr.done&&pr.pos>3?" · ادامه از "+fmt(pr.pos):""}</div>
-      ${miniWave(pct,idx+2)}
-      <div class="play-row"><button class="play-btn" onclick='playQueue(${JSON.stringify(audios.map(z=>z.id))},${idx})'>
-        <svg viewBox="0 0 24 24"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10-6.8a1.1 1.1 0 0 0 0-1.8l-10-6.8c-.7-.4-1.6.1-1.6.9z"/></svg>
-        ${pr&&!pr.done&&pr.pos>3?"ادامه پخش":"پخش ویس"}</button>
-        <span class="pct">${a.type==="prerequisite"?"واژه‌ها و مفاهیم پایه":a.type==="summary"?"مرور سریع":"آموزش کامل"}</span></div></div>`;
-  });
-  refreshApp(h);
-}
-function buildAudioIndex(){
-  window._audios={};
-  GRADE.subjects.forEach(s=>s.chapters.forEach(c=>c.sections.forEach(x=>(x.audios||[]).forEach(a=>{
-    window._audios[a.id]={...a,_subject:s,_chapter:c,_section:x};
-  }))));
-}
+  <script>
+    // =========================================================================
+    // DATA — ALL 11 GRADE 12 COURSES + TERM 1 (PRESERVING EXACT SITE ACCENTS)
+    // =========================================================================
+    const VALID_PASSCODES = ["yosef"];
+    const AUTH_KEY = "dars_ai_auth_v1";
+    const NOTES_KEY = "dars_ai_notes_v1";
+    const SPEEDS = [1, 1.25, 1.5, 2, 0.75];
 
-/* Player */
-const audio=document.getElementById("audio"),player=document.getElementById("player"),wave=document.getElementById("wave");
-const speeds=[0.75,1,1.25,1.5,1.75,2];let speedIdx=1,waveBars=[];
-(function buildWave(){
-  for(let i=0;i<56;i++){
-    const bar=document.createElement("i");
-    const h=8+Math.abs(Math.sin(i*.62)*.55+Math.sin(i*1.71)*.45)*34;
-    bar.style.height=h+"px";wave.appendChild(bar);waveBars.push(bar);
-  }
-})();
-function paintWave(ratio){
-  const filled=Math.round(Math.max(0,Math.min(1,ratio||0))*waveBars.length);
-  waveBars.forEach((bar,i)=>{bar.classList.toggle("on",i<filled);bar.classList.toggle("head",i===filled-1&&filled>0)});
-}
-function playQueue(ids,idx){queue=ids.map(id=>window._audios[id]).filter(Boolean);qIndex=idx;loadCurrent(true)}
-function loadCurrent(autoplay){
-  const a=queue[qIndex];if(!a)return;
-  const s=a._subject||{color:"#7c5cff",icon:"🎧",title:"درس"};
-  player.style.setProperty("--pc",a.type==="summary"?"#00c2a8":s.color);setAmbient(s.color);store.set("dars-last",a.id);
-  player.classList.add("show");
-  document.getElementById("pCover").innerHTML=coverImg(s);
-  document.getElementById("pTitle").textContent=a.title;
-  document.getElementById("pKind").textContent=(a.type==="prerequisite"?"🧩 پیش‌نیاز":a.type==="summary"?"⚡ خلاصه سریع":"🎓 درس جامع")+" · "+s.title;
-  document.getElementById("tCur").textContent="0:00";
-  document.getElementById("tDur").textContent=fmt(a.duration||0);
-  paintWave(0);lastSaveSecond=-1;
-  audio.src=a.file;audio.playbackRate=speeds[speedIdx];
-  const saved=progress()[a.id];
-  audio.onloadedmetadata=()=>{
-    document.getElementById("tDur").textContent=fmt(audio.duration);
-    if(saved&&!saved.done&&saved.pos>3&&saved.pos<audio.duration-2){
-      audio.currentTime=saved.pos;paintWave(saved.pos/audio.duration);
-      document.getElementById("tCur").textContent=fmt(saved.pos);
+    const ICON_PLAY = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg>`;
+    const ICON_PAUSE = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5"/></svg>`;
+    const ICON_PLAY_LG = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg>`;
+    const ICON_PAUSE_LG = `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5"/></svg>`;
+
+
+    let COURSES=[]; let LYRICS={};
+    const COVER={term1:'covers/term1.webp',hesaban:'covers/hesaban.webp',hendese:'covers/hendese.webp',gosaste:'covers/gosaste.webp',fizik:'covers/fizik.webp',shimi:'covers/shimi.webp',farsi:'covers/farsi.webp',arabi:'covers/arabi.webp',dini:'covers/dini.webp',zaban:'covers/zaban.webp',salamat:'covers/salamat.webp',hoviyat:'covers/hoviyat.webp',test:'covers/test.webp'};
+    const CAT={hesaban:'spec',hendese:'spec',gosaste:'spec',fizik:'spec',shimi:'spec'};
+    const BADGE={prerequisite:'🧩 پیش‌نیاز',summary:'⚡ خلاصه سریع',comprehensive:'🎓 درس جامع'};
+    const audio=new Audio(); audio.preload='metadata';
+    const PROG_KEY='dars-progress';
+    const progressStore=JSON.parse(localStorage.getItem(PROG_KEY)||'{}');
+    function saveProgress(){ if(state.playingTrack&&audio.duration){progressStore[state.playingTrack.file]={t:audio.currentTime,dur:audio.duration,at:Date.now(),courseId:state.playingCourse.id,trackId:state.playingTrack.id,title:state.playingTrack.title};localStorage.setItem(PROG_KEY,JSON.stringify(progressStore));}}
+    function trackProgress(file){const p=progressStore[file];return p&&p.dur?Math.min(100,Math.round(p.t/p.dur*100)):0}
+    async function loadRealData(){
+      const [d,l]=await Promise.all([fetch('data.json?t='+Date.now()).then(r=>r.json()),fetch('lyrics.json?t='+Date.now()).then(r=>r.json()).catch(()=>({}))]);
+      LYRICS=l;
+      const subs=d.levels[0].grades[0].subjects;
+      COURSES=subs.map(s=>{
+        const chapters=s.chapters.map(ch=>{
+          const tracks=[];
+          ch.sections.forEach(sec=>sec.audios.forEach(a=>{
+            const base=a.file.split('/').pop();
+            tracks.push({id:a.id,type:a.type,badge:BADGE[a.type]||a.type,title:a.title,file:a.file,duration:a.duration||0,durLabel:Math.round((a.duration||0)/60)+' دقیقه',progress:trackProgress(a.file),lines:LYRICS[base]||[]});
+          }));
+          return {num:ch.number,title:ch.title,ready:tracks.length>0,tracks};
+        });
+        const voices=chapters.reduce((n,c)=>n+c.tracks.length,0);
+        const done=chapters.flatMap(c=>c.tracks).filter(t=>t.progress>=90).length;
+        return {id:s.id,cat:CAT[s.id]||'gen',title:s.title.replace(/^🎯 /,''),desc:s.description||'',color:s.color||'#e8b34b',color2:s.color||'#8f4f1c',cover:COVER[s.id]||'covers/header.webp',chaptersCount:chapters.length,voicesCount:voices,progress:voices?Math.round(done/voices*100):0,chapters};
+      });
+      const total=COURSES.filter(c=>c.id!=='term1').reduce((n,c)=>n+c.voicesCount,0);
+      const done=COURSES.filter(c=>c.id!=='term1').flatMap(c=>c.chapters.flatMap(ch=>ch.tracks)).filter(t=>t.progress>=90).length;
+      const fa=n=>Number(n).toLocaleString('fa-IR');
+      $('statTotalVoices').textContent=fa(total)+' ویس آماده';
+      $('statDoneVoices').textContent=fa(done)+' شنیده‌شده';
+      renderCourseGrid(); restoreContinue();
     }
-  };
-  if(autoplay)audio.play().catch(()=>{});
-  updatePlayBtn();onTrackLyrics(a);
-}
-function updatePlayBtn(){
-  document.getElementById("btnPlay").innerHTML=audio.paused?'<svg viewBox="0 0 24 24"><path d="M9 5.4v13.2c0 1 1.1 1.65 1.95 1.1l9.7-6.6a1.25 1.25 0 0 0 0-2.2l-9.7-6.6C9.1 3.75 8 4.4 8 5.4z" transform="translate(1 0)"/></svg>':'<svg viewBox="0 0 24 24"><rect x="6.4" y="5" width="4" height="14" rx="1.6"/><rect x="13.6" y="5" width="4" height="14" rx="1.6"/></svg>';
-  player.classList.toggle("playing",!audio.paused);
-  document.getElementById("btnPrev").classList.toggle("dim",qIndex<=0);
-  document.getElementById("btnNext").classList.toggle("dim",qIndex>=queue.length-1);
-  if(window.syncLyrPlayBtn)syncLyrPlayBtn();
-}
-document.getElementById("btnPlay").onclick=()=>{audio.paused?audio.play().catch(()=>{}):audio.pause();updatePlayBtn()};
-document.getElementById("btnBack").onclick=()=>{audio.currentTime=Math.max(0,audio.currentTime-10)};
-document.getElementById("btnFwd").onclick=()=>{audio.currentTime=Math.min(audio.duration||0,audio.currentTime+10)};
-document.getElementById("btnPrev").onclick=()=>{if(qIndex>0){qIndex--;loadCurrent(true)}};
-document.getElementById("btnNext").onclick=()=>{if(qIndex<queue.length-1){qIndex++;loadCurrent(true)}};
-document.getElementById("btnSpeed").onclick=e=>{
-  speedIdx=(speedIdx+1)%speeds.length;audio.playbackRate=speeds[speedIdx];
-  e.currentTarget.textContent=fa(speeds[speedIdx])+"×";
-};
-let waveSeeking=false;
-function seekFromEvent(e){
-  if(!audio.duration)return;
-  const r=wave.getBoundingClientRect();
-  const ratio=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
-  audio.currentTime=ratio*audio.duration;
-  document.getElementById("tCur").textContent=fmt(audio.currentTime);
-  paintWave(ratio);
-}
-wave.addEventListener("pointerdown",e=>{waveSeeking=true;wave.setPointerCapture(e.pointerId);seekFromEvent(e)});
-wave.addEventListener("pointermove",e=>{if(waveSeeking)seekFromEvent(e)});
-wave.addEventListener("pointerup",()=>waveSeeking=false);
-wave.addEventListener("pointercancel",()=>waveSeeking=false);
-audio.addEventListener("timeupdate",()=>{if(audio.duration)player.style.setProperty("--mini-progress",(audio.currentTime/audio.duration*100)+"%");
-  if(audio.duration&&!waveSeeking)paintWave(audio.currentTime/audio.duration);
-  document.getElementById("tCur").textContent=fmt(audio.currentTime);
-  syncLyrics(false);
-  const sec=Math.floor(audio.currentTime),a=queue[qIndex];
-  if(a&&sec%3===0&&sec!==lastSaveSecond){lastSaveSecond=sec;saveProgress(a.id,audio.currentTime,false)}
-});
-audio.addEventListener("play",updatePlayBtn);
-audio.addEventListener("pause",()=>{updatePlayBtn();const a=queue[qIndex];if(a&&audio.currentTime)saveProgress(a.id,audio.currentTime,false)});
-audio.addEventListener("ended",()=>{
-  const a=queue[qIndex];if(a)saveProgress(a.id,a.duration||audio.currentTime,true);
-  paintWave(1);
-  if(qIndex<queue.length-1){qIndex++;loadCurrent(true)}else updatePlayBtn();
-});
-audio.addEventListener("error",()=>{document.getElementById("pKind").textContent="⚠️ فایل صوتی در دسترس نیست";player.classList.remove("playing")});
+    function restoreContinue(){
+      const entries=Object.values(progressStore).filter(p=>p.courseId&&p.trackId).sort((a,b)=>(b.at||0)-(a.at||0));
+      if(!entries.length){$('continueCard').style.display='none';return}
+      const p=entries[0]; const c=COURSES.find(x=>x.id===p.courseId); if(!c)return;
+      const tr=c.chapters.flatMap(ch=>ch.tracks).find(t=>t.id===p.trackId); if(!tr)return;
+      state.playingCourse=c; state.playingTrack=tr; state.currentTime=p.t||0;
+      $('continueCard').style.setProperty('--resume-c',c.color);
+      $('contCover').src=c.cover; $('contCourse').textContent=c.title; $('contTitle').textContent=tr.title;
+      $('contTime').textContent='از '+fmtTime(p.t||0)+' ادامه بده';
+      $('contBar').style.width=(tr.duration?Math.min(100,(p.t||0)/tr.duration*100):0)+'%';
+    }
+    const state = {
+      filter: "all", currentView: "home", selectedCourse: null, selectedChapter: null,
+      playingCourse: null, playingTrack: null, playing: false, currentTime: 0,
+      speedIdx: 0, loopSentence: false, activeIdx: 0, userScrolling: false, scrollTimer: null,
+      savedNotes: JSON.parse(localStorage.getItem(NOTES_KEY) || "[]")
+    };
 
+    const $ = (id) => document.getElementById(id);
+    const lyrView = $("lyricsView");
+    const lyrSheet = $("lyrSheet");
+    const lyrLines = $("lyrLines");
+    const playerBar = $("player");
+    const notesModal = $("notesModal");
 
-/* Synced lyrics (Apple Music / Spotify style) */
-const lyricsView=document.getElementById("lyricsView"),lyrLines=document.getElementById("lyrLines");
-let LYRICS=null,lyricsPromise=null,curLines=[],activeLine=-1,lyrManualUntil=0;
-const trackFile=a=>(a&&a.file?a.file.split("/").pop():"");
-function loadLyrics(){
-  if(LYRICS)return Promise.resolve(LYRICS);
-  if(!lyricsPromise)lyricsPromise=fetch("lyrics.json?t="+Date.now()).then(r=>r.json()).then(d=>LYRICS=d).catch(()=>LYRICS={});
-  return lyricsPromise;
-}
+    function fmtTime(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+    }
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 1900);
+    }
+
+    // Navigation with Telegram BackButton support
+    function goView(name) {
+      state.currentView = name;
+      ["viewHome", "viewCourse", "viewTracks"].forEach((id) => $(id).classList.remove("active"));
+      if (name === "home") $("viewHome").classList.add("active");
+      if (name === "course") $("viewCourse").classList.add("active");
+      if (name === "tracks") $("viewTracks").classList.add("active");
+      window.scrollTo({ top: 0, behavior: "instant" });
+      syncTgBack();
+    }
+
+    function syncTgBack() {
+      const bb = window.Telegram?.WebApp?.BackButton;
+      if (!bb) return;
+      if (lyrView.classList.contains("open") || state.currentView !== "home") bb.show();
+      else bb.hide();
+    }
+
+    // Render Home Grid
+    function renderCourseGrid() {
+      const list = COURSES.filter((c) => c.id!=="term1" && (state.filter === "all" || c.cat === state.filter));
+      $("courseGrid").innerHTML = list
+        .map(
+          (c) => `
+          <div class="course-card" style="--card-c:${c.color}" data-id="${c.id}">
+            <div class="card-top-row">
+              <img class="card-icon" src="${c.cover}" alt="${c.title}" loading="lazy" />
+              <span class="card-pct">${c.progress ? c.progress + "٪" : "جدید"}</span>
+            </div>
+            <h3>${c.title}</h3>
+            <div class="course-sub">${c.chaptersCount} فصل · ${c.progress ? "در حال مطالعه" : "هنوز شروع نشده"}</div>
+            <div class="card-bar"><span style="width:${c.progress}%"></span></div>
+            <div class="card-footer">
+              <span class="voice-chip">${c.voicesCount} ویس آماده</span>
+            </div>
+          </div>`
+        )
+        .join("");
+
+      $("courseGrid").querySelectorAll(".course-card").forEach((el) => {
+        el.addEventListener("click", () => openCourse(el.dataset.id));
+      });
+    }
+
+    function openCourse(courseId) {
+      const c = COURSES.find((x) => x.id === courseId) || COURSES[0];
+      state.selectedCourse = c;
+
+      $("courseHero").style.setProperty("--hero-c", c.color);
+      $("courseHero").innerHTML = `
+        <img src="${c.cover}" alt="${c.title}" />
+        <div>
+          <h2>${c.title}</h2>
+          <p>${c.desc}</p>
+          <div class="hero-badges">
+            <span class="hero-badge">${c.chaptersCount} فصل</span>
+            <span class="hero-badge">${c.voicesCount} ویس</span>
+            <span class="hero-badge">پیشرفت ${c.progress}٪</span>
+          </div>
+        </div>`;
+
+      $("chapterList").innerHTML = c.chapters
+        .map(
+          (ch) => `
+          <div class="chapter-row ${ch.ready ? "" : "disabled"}" style="--hero-c:${c.color}" data-num="${ch.num}">
+            <div class="ch-num">${ch.num}</div>
+            <div class="ch-info">
+              <h4>${ch.title}</h4>
+              <span>${ch.ready ? (ch.tracks.length ? `${ch.tracks.length} ویس آماده` : "ویس نمونه آماده پخش") : "به‌زودی · بدون ویس"}</span>
+            </div>
+            <svg class="ch-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </div>`
+        )
+        .join("");
+
+      $("chapterList").querySelectorAll(".chapter-row:not(.disabled)").forEach((el) => {
+        el.addEventListener("click", () => {
+          const ch = c.chapters.find((x) => x.num === Number(el.dataset.num));
+          openChapter(c, ch);
+        });
+      });
+
+      goView("course");
+    }
+
+    function openChapter(course, chapter) {
+      state.selectedChapter = chapter;
+      $("backCourseLabel").textContent = course.title;
+      $("chapterHero").style.setProperty("--hero-c", course.color);
+      $("chapterHero").innerHTML = `
+        <img src="${course.cover}" alt="${course.title}" />
+        <div>
+          <h2>${chapter.title}</h2>
+          <p>${course.title} · پیش‌نیاز، خلاصه سریع و درس جامع</p>
+        </div>`;
+
+const tracks = chapter.tracks;
+
+      const bars = [35, 65, 90, 50, 75, 100, 60, 40, 85, 70, 45, 95, 65, 50, 80, 45, 70, 55, 40, 60];
+      $("trackList").innerHTML = tracks
+        .map(
+          (t, i) => `
+          <div class="track-card type-${t.type}">
+            <div class="track-top">
+              <span class="track-tag">${t.badge}</span>
+              <span class="track-dur">⏱ ${t.durLabel}</span>
+            </div>
+            <div class="track-title">${t.title}</div>
+            <div class="mini-wave">
+              ${bars.map((h, bi) => `<i class="${bi < Math.round((t.progress / 100) * bars.length) ? "played" : ""}" style="height:${h}%"></i>`).join("")}
+            </div>
+            <div class="track-foot">
+              <span class="track-status">${t.progress ? `${t.progress}٪ شنیده‌شده` : "شروع نشده"}</span>
+              <button class="track-play-btn" data-tidx="${i}">▶ پخش ویس</button>
+            </div>
+          </div>`
+        )
+        .join("");
+
+      $("trackList").querySelectorAll(".track-play-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tr = tracks[Number(btn.dataset.tidx)];
+          startTrack(course, tr, true);
+        });
+      });
+
+      goView("tracks");
+    }
+
+    // Start Track & Sync Lyrics
+    function startTrack(course, track, openFull = true) {
+      state.playingCourse = course;
+      state.playingTrack = track;
+      state.activeIdx = 0;
+      const resume=(progressStore[track.file]||{}).t||0;
+      state.currentTime = (resume>5 && resume<track.duration-10)?resume:0;
+      if(audio.dataset.file!==track.file){audio.src=track.file;audio.dataset.file=track.file;}
+      audio.playbackRate=SPEEDS[state.speedIdx];
+      audio.currentTime=state.currentTime;
+      audio.play().catch(()=>{});
+      state.playing = true;
+
+      document.documentElement.style.setProperty("--c", course.color);
+      document.documentElement.style.setProperty("--c2", course.color2);
+
+      $("pCover").src = course.cover;
+      $("lyrCover").src = course.cover;
+      $("lyrAmbientCover").style.backgroundImage = `url('${course.cover}')`;
+      $("miniTitle").textContent = track.title;
+      $("miniSub").textContent = `${course.title} · متن همگام`;
+      $("lyrTitle").textContent = track.title;
+      $("lyrSub").textContent = `${course.title} · ${track.badge.replace(/^[^\s]+\s/, "")}`;
+      $("btnSpeed").textContent = `${track.badge.replace(/^[^\s]+\s/, "")} · ${SPEEDS[state.speedIdx]}×`;
+
+      // Update Continue Card
+      $("continueCard").style.setProperty("--resume-c", course.color);
+      $("contCover").src = course.cover;
+      $("contCourse").textContent = course.title;
+      $("contTitle").textContent = track.title;
+
+      renderLyrics();
+      updatePlayerUI();
+      playerBar.classList.remove("hidden");
+      if (openFull) openLyricsView();
+    }
 
 /* --- formula rendering (KaTeX, RichMessage-grade) --- */
 const escHtml=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -839,153 +1950,322 @@ function lightWords(el,frac,line,now){
     const wp=Math.max(0,Math.min(1,(target-st)/el._weights[i]));
     u.style.setProperty("--p",(wp*100)+"%");u.classList.toggle("lit",wp>0)});
 }
-function renderLyrics(a){
-  const s=a._subject||{color:"#7c5cff",icon:"🎧",title:"درس"};
-  lyricsView.style.setProperty("--pc",a.type==="summary"?"#00c2a8":s.color);
-  document.getElementById("lyrCover").innerHTML=coverImg(s);
-  document.getElementById("lyrAmbient").style.backgroundImage=COVERS[s.id]?`url(${COVERS[s.id]})`:"";
-  document.getElementById("lyrTitle").textContent=a.title;
-  document.getElementById("lyrKind").textContent=(a.type==="prerequisite"?"🧩 پیش‌نیاز":a.type==="summary"?"⚡ خلاصه سریع":"🎓 درس جامع")+" · "+s.title;
-  document.getElementById("lyrDur").textContent=fmt(a.duration||audio.duration||0);
-  curLines=(LYRICS&&LYRICS[trackFile(a)])||[];activeLine=-1;seenFormulas=new Set();
-  document.getElementById("btnLyrics").classList.toggle("off",!curLines.length);
-  if(!curLines.length){lyrLines.innerHTML='<div class="lyr-empty">🎤<br>متن این ویس هنوز آماده نیست.</div>';return}
-  lyrLines.innerHTML="";
-  curLines.forEach((ln,i)=>{
-    const d=document.createElement("div");d.className="lyr-line"+(/نکته|امتحان|دام|مراقب|اشتباه رایج/.test(ln.text)?" exam":"");d.innerHTML=renderLineHtml(ln.text);
-    d.onclick=()=>{lyrManualUntil=0;audio.currentTime=Math.min(ln.t+0.01,(audio.duration||ln.t+1)-0.2);audio.play().catch(()=>{});syncLyrics(true)};
-    if(readStore("dars-bookmarks").some(b=>b.file===trackFile(a)&&b.line===i))d.classList.add("marked");
-    wrapWords(d);lyrLines.appendChild(d);
-  });
-  syncLyrics(true);
-}
-function syncLyrics(force){
-  if(!lyricsView.classList.contains("open"))return;
-  const t=(audio.currentTime||0)+0.25; /* anti-delay lead */
-  document.getElementById("lyrCur").textContent=fmt(t);
-  if(audio.duration){document.getElementById("lyrBar").style.width=(t/audio.duration*100)+"%";
-    document.getElementById("lyrDur").textContent="-"+fmt(audio.duration-t)}
-  if(!curLines.length)return;
-  let lo=0,hi=curLines.length-1,idx=0;
-  while(lo<=hi){const mid=(lo+hi)>>1;if(curLines[mid].t<=t){idx=mid;lo=mid+1}else hi=mid-1}
-  const start=curLines[idx].t,end=(curLines[idx+1]?curLines[idx+1].t:(audio.duration||start+5));
-  lightWords(lyrLines.children[idx],Math.max(0,Math.min(1,(t-start)/Math.max(.1,end-start))),curLines[idx],t);
-  if(idx===activeLine&&!force)return;
-  activeLine=idx;
-  [...lyrLines.children].forEach((el,i)=>{
-    el.classList.toggle("active",i===idx);
-    el.classList.toggle("near",Math.abs(i-idx)===1);
-    el.classList.toggle("past",i<idx-1);
-    el.classList.toggle("far",Math.abs(i-idx)>=3);
-    el.classList.toggle("mid",Math.abs(i-idx)===2);
-  });
-  if(Date.now()>lyrManualUntil){
-    const el=lyrLines.children[idx];
-    if(el)el.scrollIntoView({block:"center",behavior:force?"auto":"smooth"});
-  }
-}
-let lyrRaf=0;
-function lyrTick(){if(!lyricsView.classList.contains("open")){lyrRaf=0;return}syncLyrics(false);lyrRaf=requestAnimationFrame(lyrTick)}
-function onTrackLyrics(a){loadLyrics().then(()=>{if(queue[qIndex]===a)renderLyrics(a)})}
-document.getElementById("btnLyrics").onclick=async()=>{
-  const a=queue[qIndex];if(!a)return;
-  await loadLyrics();renderLyrics(a);
-  lyricsView.classList.add("open");syncLyrics(true);if(!lyrRaf)lyrRaf=requestAnimationFrame(lyrTick);
-};
-document.getElementById("btnLyrClose").onclick=()=>lyricsView.classList.remove("open");
-document.addEventListener("keydown",e=>{if(e.key==="Escape")lyricsView.classList.remove("open")});
-let lyrScrollTimer=0;
-lyrLines.addEventListener("scroll",()=>{lyrLines.classList.add("user-scrolling");clearTimeout(lyrScrollTimer);lyrScrollTimer=setTimeout(()=>lyrLines.classList.remove("user-scrolling"),2200)},{passive:true});
-["touchmove","wheel"].forEach(ev=>lyrLines.addEventListener(ev,()=>{lyrManualUntil=Date.now()+6000;document.getElementById("lyrReturn").hidden=false},{passive:true}));
-document.getElementById("lyrReturn").onclick=e=>{lyrManualUntil=0;e.currentTarget.hidden=true;syncLyrics(true)};
-document.getElementById("lyrPlay").onclick=()=>document.getElementById("btnPlay").click();
-document.getElementById("lyrBack").onclick=()=>document.getElementById("btnBack").click();
-document.getElementById("lyrFwd").onclick=()=>document.getElementById("btnFwd").click();
-document.getElementById("lyrPrev").onclick=()=>document.getElementById("btnPrev").click();
-document.getElementById("lyrNext").onclick=()=>document.getElementById("btnNext").click();
-document.getElementById("lyrProgress").onclick=e=>{
-  if(!audio.duration)return;const r=e.currentTarget.getBoundingClientRect();
-  audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration;syncLyrics(true);
-};
 
-let loopSentence=false;
-const lyrStore=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const readStore=k=>{try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}};
-function curTrackFile(){const a=queue[qIndex];return a?trackFile(a):""}
-document.getElementById("lyrLoop").onclick=e=>{loopSentence=!loopSentence;e.currentTarget.classList.toggle("on",loopSentence);showToast(loopSentence?"تکرار جمله فعال شد":"تکرار جمله خاموش شد");
-  if(navigator.vibrate)navigator.vibrate(10)};
-document.getElementById("lyrBookmark").onclick=e=>{
-  if(activeLine<0||!curLines[activeLine])return;
-  const list=readStore("dars-bookmarks");
-  list.push({file:curTrackFile(),line:activeLine,t:curLines[activeLine].t,text:curLines[activeLine].text,at:Date.now()});
-  lyrStore("dars-bookmarks",list);e.currentTarget.classList.add("on");setTimeout(()=>e.currentTarget.classList.remove("on"),1600);showToast("ذخیره شد");if(navigator.vibrate)navigator.vibrate(10)};
-document.getElementById("lyrSaveNote").onclick=e=>{
-  if(activeLine<0||!curLines[activeLine])return;
-  const list=readStore("dars-notes");
-  list.push({file:curTrackFile(),line:activeLine,t:curLines[activeLine].t,text:curLines[activeLine].text,at:Date.now()});
-  lyrStore("dars-notes",list);e.currentTarget.classList.add("on");setTimeout(()=>e.currentTarget.classList.remove("on"),1600);showToast("ذخیره شد");if(navigator.vibrate)navigator.vibrate(10)};
-audio.addEventListener("timeupdate",()=>{
-  if(!loopSentence||activeLine<0||!curLines[activeLine])return;
-  const end=curLines[activeLine+1]?curLines[activeLine+1].t:audio.duration;
-  if(end&&audio.currentTime>=end-0.05)audio.currentTime=curLines[activeLine].t+0.01;
-});
-function syncLyrPlayBtn(){
-  document.getElementById("lyrPlay").innerHTML=audio.paused?'<svg viewBox="0 0 24 24"><path d="M9 5.4v13.2c0 1 1.1 1.65 1.95 1.1l9.7-6.6a1.25 1.25 0 0 0 0-2.2l-9.7-6.6C9.1 3.75 8 4.4 8 5.4z" transform="translate(1 0)"/></svg>':'<svg viewBox="0 0 24 24"><rect x="6.4" y="5" width="4" height="14" rx="1.6"/><rect x="13.6" y="5" width="4" height="14" rx="1.6"/></svg>';
-  document.getElementById("lyrPrev").classList.toggle("dim",qIndex<=0);
-  document.getElementById("lyrNext").classList.toggle("dim",qIndex>=queue.length-1);
-}
+    function renderLyrics() {
+      const lines = state.playingTrack ? state.playingTrack.lines : [];
+      seenFormulas=new Set();
+      if(!lines.length){lyrLines.innerHTML='<div class="lyr-line" data-dist="0">متن این ویس هنوز آماده نشده.</div>';return}
+      lyrLines.innerHTML = lines.map((l, i) => {
+          const marked = state.savedNotes.some((n) => n.trackId === state.playingTrack.id && n.lineIdx === i);
+          const exam=/نکته|امتحان|دام|مراقب|اشتباه رایج/.test(l.text)?' exam':'';
+          return `<div class="lyr-line${exam} ${marked ? "has-bookmark" : ""}" data-idx="${i}" data-dist="3">${renderLineHtml(l.text)}</div>`;
+        }).join("");
+      lyrLines.querySelectorAll(".lyr-line").forEach((el) => {
+        wrapWords(el);
+        el.addEventListener("click", () => {
+          const idx = Number(el.dataset.idx);
+          audio.currentTime = lines[idx].t + 0.05; state.currentTime=audio.currentTime;
+          state.userScrolling = false; lyrLines.classList.remove("user-scrolling");
+          updateActiveLine(true); updatePlayerUI();
+        });
+      });
+      updateActiveLine(true);
+    }
+
+    function updateActiveLine(forceScroll = false) {
+      if(!state.playingTrack) return;
+      const lines = state.playingTrack.lines; if(!lines.length) return;
+      let idx = 0;
+      for (let i = 0; i < lines.length; i++) {
+        if (state.currentTime >= lines[i].t) idx = i;
+      }
+      const changed = idx !== state.activeIdx;
+      state.activeIdx = idx;
+
+      const nodes = lyrLines.querySelectorAll(".lyr-line");
+      nodes.forEach((n, i) => (n.dataset.dist = String(Math.min(3, Math.abs(i - idx)))));
+      if(nodes[idx]) lightWords(nodes[idx],0,lines[idx],state.currentTime);
+
+      if ((changed || forceScroll) && !state.userScrolling && nodes[idx]) {
+        const top = nodes[idx].offsetTop - lyrLines.clientHeight * 0.28;
+        lyrLines.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      }
+    }
+
+    function updatePlayerUI() {
+      if(!state.playingTrack){$("notesCountBadge").textContent=state.savedNotes.length;return}
+      const dur = audio.duration||state.playingTrack.duration||1;
+      const pct = Math.min(100, Math.max(0, (state.currentTime / dur) * 100));
+      $("scrubFill").style.width = `${pct}%`;
+      $("miniBar").style.width = `${pct}%`;
+      $("contBar").style.width = `${pct}%`;
+      $("contTime").textContent = `از ${fmtTime(state.currentTime)} ادامه بده`;
+      $("timeElapsed").textContent = fmtTime(state.currentTime);
+      $("timeRemain").textContent = `-${fmtTime(dur - state.currentTime)}`;
+      $("btnPlayPause").innerHTML = state.playing ? ICON_PAUSE_LG : ICON_PLAY_LG;
+      $("miniPlayBtn").innerHTML = state.playing ? ICON_PAUSE : ICON_PLAY;
+      $("miniEq").classList.toggle("paused", !state.playing);
+      $("notesCountBadge").textContent = state.savedNotes.length;
+    }
+
+    function openLyricsView() {
+      lyrView.classList.add("open");
+      syncTgBack();
+      setTimeout(() => updateActiveLine(true), 120);
+    }
+
+    function closeLyricsView() {
+      lyrView.classList.remove("open");
+      lyrSheet.style.transform = "";
+      syncTgBack();
+    }
+
+    // Playback Clock — audio.currentTime is source of truth
+    let lastSave=0;
+    function tick(now) {
+      if(state.playingTrack){
+        state.currentTime=audio.currentTime; state.playing=!audio.paused;
+        if(state.loopSentence && state.playingTrack.lines.length){
+          const lines=state.playingTrack.lines;
+          const nextStart=state.activeIdx+1<lines.length?lines[state.activeIdx+1].t:(audio.duration||state.playingTrack.duration);
+          if(state.currentTime>=nextStart-0.08) audio.currentTime=lines[state.activeIdx].t;
+        }
+        updateActiveLine(false); updatePlayerUI();
+        if(now-lastSave>5000){lastSave=now;saveProgress();}
+      }
+      requestAnimationFrame(tick);
+    }
 
 
-/* v6 reference interactions */
-const toastEl=document.getElementById("toast");let toastTimer=0;
-function showToast(msg){toastEl.textContent=msg;toastEl.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove("show"),1900)}
-const lyrProg=document.getElementById("lyrProgress");let lyrSeeking=false;
-function lyrSeek(e){if(!audio.duration)return;const r=lyrProg.getBoundingClientRect();
-  audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*audio.duration;syncLyrics(true)}
-lyrProg.addEventListener("pointerdown",e=>{lyrSeeking=true;lyrProg.classList.add("seeking");lyrProg.setPointerCapture(e.pointerId);lyrSeek(e)});
-lyrProg.addEventListener("pointermove",e=>{if(lyrSeeking)lyrSeek(e)});
-["pointerup","pointercancel"].forEach(ev=>lyrProg.addEventListener(ev,()=>{lyrSeeking=false;lyrProg.classList.remove("seeking")}));
-document.getElementById("lyrSpeed").onclick=()=>{document.getElementById("btnSpeed").click();
-  document.getElementById("lyrSpeed").textContent=fa(speeds[speedIdx])+"×";showToast("سرعت پخش: "+fa(speeds[speedIdx])+"×")};
-player.addEventListener("click",e=>{if(e.target.closest("button"))return;document.getElementById("btnLyrics").click()});
-document.getElementById("btnMiniClose").onclick=()=>{audio.pause();player.classList.remove("show");lyricsView.classList.remove("open");showToast("پلیر بسته شد")};
-function renderNotes(){
-  const items=[...readStore("dars-notes").map(n=>({...n,kind:"نکته امتحانی"})),...readStore("dars-bookmarks").map(n=>({...n,kind:"نشان"}))].sort((a,b)=>b.at-a.at);
-  const list=document.getElementById("notesList");
-  if(!items.length){list.innerHTML='<div class="notes-empty">هنوز نکته یا نشانی ذخیره نکردی.<br>روی جمله جاری دکمه نشان یا ذخیره نکته رو بزن.</div>';return}
-  list.innerHTML="";
-  items.forEach(n=>{
-    const b=document.createElement("button");b.className="note-item";
-    b.innerHTML=`<span style="flex:1"><small>${n.kind} · ${fmt(n.t)}</small><p>${escHtml(cleanLine(n.text))}</p></span>`;
-    const del=document.createElement("span");del.className="note-del";del.textContent="✕";del.setAttribute("aria-label","حذف");
-    del.onclick=e=>{e.stopPropagation();
-      lyrStore("dars-notes",readStore("dars-notes").filter(x=>x.at!==n.at));
-      lyrStore("dars-bookmarks",readStore("dars-bookmarks").filter(x=>x.at!==n.at));renderNotes()};
-    b.appendChild(del);
-    b.onclick=()=>{
-      const a=Object.values(window._audios||{}).find(x=>trackFile(x)===n.file);
-      document.getElementById("notesDrawer").classList.remove("open");
-      if(a&&queue[qIndex]!==a){queue=[a];qIndex=0;loadCurrent(false)}
-      audio.currentTime=n.t+0.01;audio.play().catch(()=>{});syncLyrics(true)};
-    list.appendChild(b);
-  });
-}
-document.getElementById("lyrNotes").onclick=()=>{renderNotes();document.getElementById("notesDrawer").classList.add("open")};
-document.getElementById("closeNotes").onclick=()=>document.getElementById("notesDrawer").classList.remove("open");
-/* swipe down from header to close */
-let dragY=null;const lyrHead=document.querySelector(".lyr-head");
-lyrHead.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;dragY=e.clientY;lyricsView.classList.add("dragging");lyrHead.setPointerCapture(e.pointerId)});
-lyrHead.addEventListener("pointermove",e=>{if(dragY===null)return;lyricsView.style.transform=`translateY(${Math.max(0,e.clientY-dragY)}px)`});
-lyrHead.addEventListener("pointerup",e=>{if(dragY===null)return;const dy=e.clientY-dragY;dragY=null;
-  lyricsView.classList.remove("dragging");lyricsView.style.transform="";
-  if(dy>90)lyricsView.classList.remove("open")});
-if(window.Telegram&&Telegram.WebApp&&Telegram.WebApp.BackButton){
-  Telegram.WebApp.BackButton.onClick(()=>{lyricsView.classList.remove("open");document.getElementById("notesDrawer").classList.remove("open")});
-}
+    audio.addEventListener('ended',()=>{
+      saveProgress();
+      const c=state.playingCourse; if(!c)return;
+      const all=c.chapters.flatMap(ch=>ch.tracks);
+      const i=all.findIndex(t=>t.id===state.playingTrack.id);
+      if(i>=0&&i+1<all.length) startTrack(c,all[i+1],lyrView.classList.contains('open'));
+      else {state.playing=false;updatePlayerUI();}
+    });
+    audio.addEventListener('pause',()=>{state.playing=false;saveProgress();updatePlayerUI();});
+    audio.addEventListener('play',()=>{state.playing=true;updatePlayerUI();});
+    // Saved Notes Sheet
+    function saveCurrentLine(type) {
+      const line = state.playingTrack.lines[state.activeIdx];
+      if (!line) return;
+      const exists = state.savedNotes.some((n) => n.trackId === state.playingTrack.id && n.lineIdx === state.activeIdx && n.type === type);
+      if (!exists) {
+        state.savedNotes.unshift({
+          id: Date.now(),
+          type,
+          courseId: state.playingCourse.id,
+          courseTitle: state.playingCourse.title,
+          trackId: state.playingTrack.id,
+          lineIdx: state.activeIdx,
+          time: line.t,
+          text: line.text
+        });
+        localStorage.setItem(NOTES_KEY, JSON.stringify(state.savedNotes));
+      }
+      renderLyrics();
+      updatePlayerUI();
+      showToast(type === "note" ? "نکته امتحانی ذخیره شد ⚡" : "جمله نشان شد ✦");
+    }
 
-if(window.Telegram&&Telegram.WebApp){Telegram.WebApp.ready();Telegram.WebApp.expand()}
-fetch("data.json?t="+Date.now()).then(r=>r.json()).then(d=>{DATA=d;GRADE=d.levels[0].grades[0];buildAudioIndex();home()})
-.catch(()=>{document.getElementById("app").innerHTML=`<div class="empty"><span class="big">⚠️</span>داده‌ها لود نشد؛ اینترنت رو چک کن و دوباره باز کن.</div>`});
-</script>
+    function openNotesModal() {
+      const list = $("notesList");
+      if (!state.savedNotes.length) {
+        list.innerHTML = `<p style="font-size:13px;color:rgba(255,255,255,0.5);text-align:center;padding:28px 0;">هنوز نکته یا نشانی ذخیره نکردی.</p>`;
+      } else {
+        list.innerHTML = state.savedNotes
+          .map(
+            (n) => `
+            <div class="note-item" data-id="${n.id}">
+              <div>
+                <small>${n.type === "note" ? "⚡ نکته امتحانی" : "✦ نشان"} · ${n.courseTitle} (${fmtTime(n.time)})</small>
+                <p>${n.text}</p>
+              </div>
+              <button class="note-del" data-del="${n.id}">✕</button>
+            </div>`
+          )
+          .join("");
+        list.querySelectorAll(".note-item").forEach((el) => {
+          el.addEventListener("click", (e) => {
+            if (e.target.dataset.del) {
+              state.savedNotes = state.savedNotes.filter((x) => x.id !== Number(e.target.dataset.del));
+              localStorage.setItem(NOTES_KEY, JSON.stringify(state.savedNotes));
+              openNotesModal();
+              renderLyrics();
+              updatePlayerUI();
+              return;
+            }
+            const item = state.savedNotes.find((x) => x.id === Number(el.dataset.id));
+            if (!item) return;
+            notesModal.classList.remove("open");
+            const c=COURSES.find(x=>x.id===item.courseId);
+            const tr=c&&c.chapters.flatMap(ch=>ch.tracks).find(t=>t.id===item.trackId);
+            if(c&&tr){startTrack(c,tr,true);setTimeout(()=>{audio.currentTime=item.time+0.05;updateActiveLine(true);},350);}
+            else openLyricsView();
+          });
+        });
+      }
+      notesModal.classList.add("open");
+    }
+
+    // Event Listeners
+    $("filterTabs").querySelectorAll(".f-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("filterTabs").querySelectorAll(".f-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.filter = btn.dataset.filter;
+        renderCourseGrid();
+      });
+    });
+
+    $("featuredTerm1").addEventListener("click", () => openCourse("term1"));
+    $("continueCard").addEventListener("click", () => { if(state.playingCourse&&state.playingTrack) startTrack(state.playingCourse, state.playingTrack, true); });
+    $("btnBackHome").addEventListener("click", () => goView("home"));
+    $("btnBackCourse").addEventListener("click", () => goView("course"));
+    $("btnHomeNotes").addEventListener("click", openNotesModal);
+    $("lyrNotesList").addEventListener("click", openNotesModal);
+    $("closeNotesModal").addEventListener("click", () => notesModal.classList.remove("open"));
+    notesModal.addEventListener("click", (e) => { if (e.target === notesModal) notesModal.classList.remove("open"); });
+
+    $("miniOpen").addEventListener("click", openLyricsView);
+    $("btnLyrClose").addEventListener("click", closeLyricsView);
+    $("miniPlayBtn").addEventListener("click", (e) => { e.stopPropagation(); if(audio.paused)audio.play().catch(()=>{});else audio.pause(); });
+    $("btnPlayPause").addEventListener("click", () => { if(audio.paused)audio.play().catch(()=>{});else audio.pause(); });
+    $("miniCloseBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      audio.pause(); state.playing = false;
+      playerBar.classList.add("hidden");
+      updatePlayerUI();
+      showToast("پلیر بسته شد");
+    });
+
+    $("btnBack10").addEventListener("click", () => { audio.currentTime=Math.max(0,audio.currentTime-10); updateActiveLine(true); });
+    $("btnFwd10").addEventListener("click", () => { audio.currentTime=Math.min((audio.duration||state.playingTrack.duration)-0.1,audio.currentTime+10); updateActiveLine(true); });
+    $("btnSpeed").addEventListener("click", () => {
+      state.speedIdx = (state.speedIdx + 1) % SPEEDS.length; audio.playbackRate=SPEEDS[state.speedIdx];
+      $("btnSpeed").textContent = `${state.playingTrack.badge.replace(/^[^\s]+\s/, "")} · ${SPEEDS[state.speedIdx]}×`;
+      showToast(`سرعت پخش: ${SPEEDS[state.speedIdx]}×`);
+    });
+    $("lyrLoop").addEventListener("click", () => {
+      state.loopSentence = !state.loopSentence;
+      $("lyrLoop").classList.toggle("active", state.loopSentence);
+      showToast(state.loopSentence ? "تکرار جمله فعال شد" : "تکرار جمله خاموش شد");
+    });
+    $("lyrBookmark").addEventListener("click", () => saveCurrentLine("bookmark"));
+    $("lyrSaveNote").addEventListener("click", () => saveCurrentLine("note"));
+
+    $("scrubTrack").addEventListener("click", (e) => {
+      const r = $("scrubTrack").getBoundingClientRect();
+      audio.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * (audio.duration||state.playingTrack.duration); state.currentTime=audio.currentTime;
+      updateActiveLine(true);
+      updatePlayerUI();
+    });
+
+    lyrLines.addEventListener("scroll", () => {
+      state.userScrolling = true;
+      lyrLines.classList.add("user-scrolling");
+      clearTimeout(state.scrollTimer);
+      state.scrollTimer = setTimeout(() => {
+        state.userScrolling = false;
+        lyrLines.classList.remove("user-scrolling");
+      }, 2200);
+    }, { passive: true });
+
+    // Swipe-down to close lyrics
+    let dragY = null;
+    $("lyrDragZone").addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      dragY = e.clientY;
+      lyrView.classList.add("dragging");
+      $("lyrDragZone").setPointerCapture(e.pointerId);
+    });
+    $("lyrDragZone").addEventListener("pointermove", (e) => {
+      if (dragY === null) return;
+      lyrSheet.style.transform = `translateY(${Math.max(0, e.clientY - dragY)}px)`;
+    });
+    $("lyrDragZone").addEventListener("pointerup", (e) => {
+      if (dragY === null) return;
+      const dy = e.clientY - dragY;
+      dragY = null;
+      lyrView.classList.remove("dragging");
+      if (dy > 90) closeLyricsView();
+      else lyrSheet.style.transform = "";
+    });
+
+    // Lock Screen Logic (Passcode: yosef)
+    const lockScreen = $("lockScreen");
+    const lockForm = $("lockForm");
+    const inpUsername = $("inpUsername");
+    const inpPasscode = $("inpPasscode");
+    const lockError = $("lockError");
+
+    function applyUser(u) {
+      $("activeUserLabel").textContent = `@${u.trim().replace(/^@/, "")}`;
+    }
+    function lockApp() {
+      audio.pause(); state.playing = false;
+      updatePlayerUI();
+      closeLyricsView();
+      localStorage.removeItem(AUTH_KEY);
+      lockScreen.classList.remove("unlocked");
+      inpPasscode.value = "";
+    }
+    lockForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = inpUsername.value.trim();
+      const code = inpPasscode.value.trim();
+      if (u.length < 2) {
+        lockError.textContent = "یوزرنیم حداقل باید ۲ کاراکتر باشه.";
+        lockForm.classList.remove("shake"); void lockForm.offsetWidth; lockForm.classList.add("shake");
+        return;
+      }
+      if (!VALID_PASSCODES.includes(code)) {
+        lockError.textContent = "رمز فعال‌سازی اشتباهه!";
+        lockForm.classList.remove("shake"); void lockForm.offsetWidth; lockForm.classList.add("shake");
+        window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("error");
+        return;
+      }
+      localStorage.setItem(AUTH_KEY, JSON.stringify({ unlocked: true, username: u, activatedAt: Date.now() }));
+      window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("success");
+      applyUser(u);
+      lockScreen.classList.add("unlocked");
+      lockError.textContent = "";
+      showToast(`خوش اومدی @${u.replace(/^@/, "")} ✨`);
+    });
+    $("btnLockNow").addEventListener("click", lockApp);
+
+    // Keyboard & Telegram BackButton
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (notesModal.classList.contains("open")) notesModal.classList.remove("open");
+        else if (lyrView.classList.contains("open")) closeLyricsView();
+      }
+    });
+    if (window.Telegram?.WebApp) {
+      window.Telegram.WebApp.expand();
+      window.Telegram.WebApp.BackButton.onClick(() => {
+        if (lyrView.classList.contains("open")) closeLyricsView();
+        else if (state.currentView === "tracks") goView("course");
+        else if (state.currentView === "course") goView("home");
+      });
+    }
+
+    // Boot
+    loadRealData().catch(()=>showToast("خطا در بارگذاری درس‌ها"));
+    updatePlayerUI();
+    try {
+      const auth = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
+      if (auth?.unlocked && auth.username) {
+        applyUser(auth.username);
+        lockScreen.classList.add("unlocked");
+      } else {
+        const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
+        if (tgUser?.username || tgUser?.first_name) inpUsername.value = tgUser.username || tgUser.first_name;
+      }
+    } catch {}
+    requestAnimationFrame(tick);
+  </script>
 </body>
 </html>

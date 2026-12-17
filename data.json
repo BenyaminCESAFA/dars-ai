@@ -875,6 +875,13 @@
              "title": "درس جامع فصل 3 — پیشگیری از بیماری‌ها — قسمت 3",
              "file": "audio/ch3-salamat-comp-p3.ogg",
              "duration": 376
+            },
+            {
+             "id": "ch4-salamat-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 4 — بهداشت در دوران نوجوانی — قسمت 1",
+             "file": "audio/ch4-salamat-comp-p1.ogg",
+             "duration": 486
             }
            ]
           }
@@ -2342,6 +2349,13 @@
              "title": "خلاصه سریع فصل 4 — بهداشت در دوران نوجوانی",
              "file": "audio/ch4-salamat-summary.ogg",
              "duration": 551
+            },
+            {
+             "id": "ch4-salamat-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 4 — بهداشت در دوران نوجوانی — قسمت 1",
+             "file": "audio/ch4-salamat-comp-p1.ogg",
+             "duration": 486
             }
            ]
           }

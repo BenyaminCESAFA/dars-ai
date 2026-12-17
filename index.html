@@ -1625,9 +1625,9 @@ h1{font-size:25px}.kicker{font-size:11px}
 
 
     let COURSES=[]; let LYRICS={};
-    const COVER={term1:'covers/term1.webp',hesaban:'covers/hesaban.webp',hendese:'covers/hendese.webp',gosaste:'covers/gosaste.webp',fizik:'covers/fizik.webp',shimi:'covers/shimi.webp',farsi:'covers/farsi.webp',arabi:'covers/arabi.webp',dini:'covers/dini.webp',zaban:'covers/zaban.webp',salamat:'covers/salamat.webp',hoviyat:'covers/hoviyat.webp',test:'covers/test.webp'};
+    const COVER={term1:'covers/term1.webp',hesaban:'covers/hesaban.webp',hendese:'covers/hendese.webp',gosaste:'covers/gosaste.webp',fizik:'covers/fizik.webp',shimi:'covers/shimi.webp',farsi:'covers/farsi.webp',arabi:'covers/arabi.webp',dini:'covers/dini.webp',zaban:'covers/zaban.webp',salamat:'covers/salamat.webp',hoviyat:'covers/hoviyat.webp',test:'covers/test.webp','american-file-1':'covers/american-file-1.webp'};
     const CAT={hesaban:'spec',hendese:'spec',gosaste:'spec',fizik:'spec',shimi:'spec'};
-    const BADGE={prerequisite:'🧩 پیش‌نیاز',summary:'⚡ خلاصه سریع',comprehensive:'🎓 درس جامع'};
+    const BADGE={prerequisite:'🧩 پیش‌نیاز',summary:'⚡ خلاصه سریع',comprehensive:'🎓 درس جامع',teaching:'🎓 آموزش'};
     const audio=new Audio(); audio.preload='metadata';
     const PROG_KEY='dars-progress';
     const progressStore=JSON.parse(localStorage.getItem(PROG_KEY)||'{}');
@@ -1759,18 +1759,18 @@ h1{font-size:25px}.kicker{font-size:11px}
       $("chapterList").innerHTML = c.chapters
         .map(
           (ch) => `
-          <div class="chapter-row ${ch.ready ? "" : "disabled"}" style="--hero-c:${c.color}" data-num="${ch.num}">
+          <div class="chapter-row" style="--hero-c:${c.color}" data-num="${ch.num}">
             <div class="ch-num">${ch.num}</div>
             <div class="ch-info">
               <h4>${ch.title}</h4>
-              <span>${ch.ready ? (ch.tracks.length ? `${ch.tracks.length} ویس آماده` : "ویس نمونه آماده پخش") : "به‌زودی · بدون ویس"}</span>
+              <span>${ch.tracks.length ? `${ch.tracks.length} ویس آماده` : "آموزش · به‌زودی"}</span>
             </div>
             <svg class="ch-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
           </div>`
         )
         .join("");
 
-      $("chapterList").querySelectorAll(".chapter-row:not(.disabled)").forEach((el) => {
+      $("chapterList").querySelectorAll(".chapter-row").forEach((el) => {
         el.addEventListener("click", () => {
           const ch = c.chapters.find((x) => x.num === Number(el.dataset.num));
           openChapter(c, ch);
@@ -1788,13 +1788,13 @@ h1{font-size:25px}.kicker{font-size:11px}
         <img src="${course.cover}" alt="${course.title}" />
         <div>
           <h2>${chapter.title}</h2>
-          <p>${course.title} · پیش‌نیاز، خلاصه سریع و درس جامع</p>
+          <p>${course.title} · ${chapter.tracks.length ? "پیش‌نیاز، خلاصه سریع و درس جامع" : "آموزش این یونیت به‌زودی آماده می‌شود"}</p>
         </div>`;
 
 const tracks = chapter.tracks;
 
       const bars = [35, 65, 90, 50, 75, 100, 60, 40, 85, 70, 45, 95, 65, 50, 80, 45, 70, 55, 40, 60];
-      $("trackList").innerHTML = tracks
+      $("trackList").innerHTML = tracks.length ? tracks
         .map(
           (t, i) => `
           <div class="track-card type-${t.type}">
@@ -1812,7 +1812,7 @@ const tracks = chapter.tracks;
             </div>
           </div>`
         )
-        .join("");
+        .join("") : `<div class="track-card"><div class="track-title">🎓 آموزش — به‌زودی</div><div class="track-status">ویس آموزش این یونیت هنوز ساخته نشده؛ به‌زودی همین‌جا می‌آید.</div></div>`;
 
       $("trackList").querySelectorAll(".track-dl-btn").forEach((btn) => {
         btn.addEventListener("click", () => downloadTrack(tracks[Number(btn.dataset.dlidx)]));
@@ -2310,5 +2310,6 @@ function lightWords(el,frac,line,now){
     } catch {}
     requestAnimationFrame(tick);
   </script>
+<!-- dars-american-file-1-v1 -->
 </body>
 </html>

@@ -1101,6 +1101,183 @@
        ]
       },
       {
+       "id": "american-file-1",
+       "title": "امریکن فایل ۱",
+       "icon": "🇺🇸",
+       "color": "#3b82f6",
+       "description": "American English File 1 — ۱۲ یونیت، آموزش هر یونیت به‌زودی",
+       "chapters": [
+        {
+         "id": "american-file-1-unit-1",
+         "number": 1,
+         "title": "Unit 1 — Welcome to the class",
+         "sections": [
+          {
+           "id": "american-file-1-unit-1-s1",
+           "number": 1,
+           "title": "آموزش",
+           "description": "verb be، ضمیرهای فاعلی، کشورها و ملیت‌ها، صفت‌های ملکی، زبان کلاس، اعداد و روزهای هفته · به‌زودی",
+           "audios": []
+          }
+         ]
+        },
+        {
+         "id": "american-file-1-unit-2",
+         "number": 2,
+         "title": "Unit 2 — Are you neat or messy?",
+         "sections": [
+          {
+           "id": "american-file-1-unit-2-s1",
+           "number": 1,
+           "title": "آموزش",
+           "description": "اسم مفرد و جمع، صفت‌ها و رنگ‌ها، دستور دادن و احساسات · به‌زودی",
+           "audios": []
+          }
+         ]
+        },
+        {
+         "id": "american-file-1-unit-3",
+         "number": 3,
+         "title": "Unit 3 — America: the good and the bad",
+         "sections": [
+          {
+           "id": "american-file-1-unit-3-s1",
+           "number": 1,
+           "title": "آموزش",
+           "description": "حال ساده، شغل‌ها، ترتیب کلمات در سؤال · به‌زودی",
+           "audios": []
+          }
+         ]
+        },
+        {
+         "id": "american-file-1-unit-4",
+         "number": 4,
+         "title": "Unit 4 — Family photos",
+         "sections": [
+          {
+           "id": "american-file-1-unit-4-s1",
+           "number": 1,
+           "title": "آموزش",
+           "description": "خانواده، برنامه روزانه، قیدهای تکرار · به‌زودی",
+           "audios": []
+          }
+         ]
+        },
+        {
+         "id": "american-file-1-unit-5",
+         "number": 5,
+         "title": "Unit 5 — Vote for me",
+         "sections": [
+          {
+           "id": "american-file-1-unit-5-s1",
+           "number": 1,
+           "title": "آموزش",
+           "description": "توانایی، حال استمراری، آب‌وهوا و فصل‌ها · به‌زودی",
+           "audios": []
+          }
+         ]
+        },
+        {
+         "id": "american-file-1-unit-6",
+         "number": 6,
+         "title": "Unit 6 — A North African story",
+         "sections": [
+          {
+           "id": "american-file-1-unit-6-s1",
+           "number": 1,
+           "title": "آموزش",
+           "description": "ضمیر مفعولی، علاقه‌ها، تاریخ و موسیقی · به‌زودی",
+           "audios": []
+          }
+         ]
+        },
+        {
+         "id": "american-file-1-unit-7",
+         "number": 7,
+         "title": "Unit 7 — Selfies",
+         "sections": [
+          {
+           "id": "american-file-1-unit-7-s1",
+           "number": 1,
+           "title": "آموزش",
+           "description": "گذشته ساده فعل be، فعل‌های باقاعده و بی‌قاعده · به‌زودی",
+           "audios": []
+          }
+         ]
+        },
+        {
+         "id": "american-file-1-unit-8",
+         "number": 8,
+         "title": "Unit 8 — A murder mystery",
+         "sections": [
+          {
+           "id": "american-file-1-unit-8-s1",
+           "number": 1,
+           "title": "آموزش",
+           "description": "داستان معمایی، خانه، مکان‌ها در گذشته · به‌زودی",
+           "audios": []
+          }
+         ]
+        },
+        {
+         "id": "american-file-1-unit-9",
+         "number": 9,
+         "title": "Unit 9 — #mydinnerlastnight",
+         "sections": [
+          {
+           "id": "american-file-1-unit-9-s1",
+           "number": 1,
+           "title": "آموزش",
+           "description": "غذا و نوشیدنی، مقدارها، مقایسه · به‌زودی",
+           "audios": []
+          }
+         ]
+        },
+        {
+         "id": "american-file-1-unit-10",
+         "number": 10,
+         "title": "Unit 10 — The most dangerous place...",
+         "sections": [
+          {
+           "id": "american-file-1-unit-10-s1",
+           "number": 1,
+           "title": "آموزش",
+           "description": "برترین‌ها، برنامه آینده و پیش‌بینی · به‌زودی",
+           "audios": []
+          }
+         ]
+        },
+        {
+         "id": "american-file-1-unit-11",
+         "number": 11,
+         "title": "Unit 11 — Culture shock",
+         "sections": [
+          {
+           "id": "american-file-1-unit-11-s1",
+           "number": 1,
+           "title": "آموزش",
+           "description": "قیدها، فعل + مصدر، گوشی و اینترنت · به‌زودی",
+           "audios": []
+          }
+         ]
+        },
+        {
+         "id": "american-file-1-unit-12",
+         "number": 12,
+         "title": "Unit 12 — I've seen it ten times!",
+         "sections": [
+          {
+           "id": "american-file-1-unit-12-s1",
+           "number": 1,
+           "title": "آموزش",
+           "description": "حال کامل، تفاوت حال کامل و گذشته ساده، مرور سؤال‌سازی · به‌زودی",
+           "audios": []
+          }
+         ]
+        }
+       ]
+      },
+      {
        "id": "hesaban",
        "title": "حسابان ۲",
        "icon": "∫",

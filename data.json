@@ -955,6 +955,13 @@
              "duration": 535
             },
             {
+             "id": "ch4-hoviyat-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس چهارم — ارزیابی فرهنگ‌ها — قسمت 1",
+             "file": "audio/ch4-hoviyat-comp-p1.ogg",
+             "duration": 513
+            },
+            {
              "id": "ch4-hoviyat-comp-p2",
              "type": "comprehensive",
              "title": "درس جامع درس چهارم — ارزیابی فرهنگ‌ها — قسمت 2",
@@ -2457,6 +2464,13 @@
              "title": "خلاصه سریع درس چهارم — ارزیابی فرهنگ‌ها",
              "file": "audio/ch4-hoviyat-summary.ogg",
              "duration": 552
+            },
+            {
+             "id": "ch4-hoviyat-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس چهارم — ارزیابی فرهنگ‌ها — قسمت 1",
+             "file": "audio/ch4-hoviyat-comp-p1.ogg",
+             "duration": 513
             },
             {
              "id": "ch4-hoviyat-comp-p2",

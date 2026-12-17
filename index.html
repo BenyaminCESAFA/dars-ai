@@ -4,7 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>درس‌های من — کتابخانه صوتی</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js">
+/* lock gate: client-side only, not real access control */
+const VALID_PASSCODES=["yosef"],AUTH_KEY="dars_ai_auth_v1";
+const lockScreen=document.getElementById("lockScreen"),lockForm=document.getElementById("lockForm");
+const inpUsername=document.getElementById("inpUsername"),inpPasscode=document.getElementById("inpPasscode"),lockError=document.getElementById("lockError");
+const savedAuth=()=>{try{return JSON.parse(localStorage.getItem(AUTH_KEY)||"null")}catch(e){return null}};
+function applyUser(u){const el=document.getElementById("activeUserPill");if(el)el.textContent="@"+u.trim().replace(/^@/,"")}
+function unlockApp(u){applyUser(u);lockScreen.classList.add("unlocked");lockError.textContent="";inpPasscode.value=""}
+function lockApp(){audio.pause();player.classList.remove("show");document.getElementById("lyricsView").classList.remove("open");localStorage.removeItem(AUTH_KEY);lockScreen.classList.remove("unlocked");inpPasscode.value="";setTimeout(()=>inpUsername.focus(),150)}
+lockForm.addEventListener("submit",e=>{e.preventDefault();const u=inpUsername.value.trim(),code=inpPasscode.value.trim();
+ const fail=m=>{lockError.textContent=m;lockForm.classList.remove("shake");void lockForm.offsetWidth;lockForm.classList.add("shake");try{Telegram.WebApp.HapticFeedback.notificationOccurred("error")}catch(_){}};
+ if(u.length<2)return fail("یوزرنیم حداقل باید ۲ کاراکتر باشه.");
+ if(!VALID_PASSCODES.includes(code))return fail("کد فعال‌سازی اشتباهه.");
+ localStorage.setItem(AUTH_KEY,JSON.stringify({username:u,at:Date.now()}));unlockApp(u);showToast("خوش اومدی @"+u.replace(/^@/,""));home();});
+(function(){const a=savedAuth();if(a&&a.username){inpUsername.value=a.username;unlockApp(a.username)}})();
+</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -401,9 +416,38 @@ h1{font-size:25px}.kicker{font-size:11px}
 .mini-close{width:36px;height:36px}
 #player::before{content:"";position:absolute;top:0;right:0;height:2px;width:var(--mini-progress,0%);background:var(--pc,#7c5cff);border-radius:99px}
 @media(max-width:380px){.card{min-height:130px;padding:12px}.card .t{font-size:15px}}
+
+/* dars-lock-v1 */
+#lockScreen{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(560px 380px at 85% -5%,rgba(124,92,255,.26),transparent 62%),#07080d;transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .4s cubic-bezier(.22,1,.36,1)}
+#lockScreen.unlocked{opacity:0;transform:scale(1.03);pointer-events:none}
+.lock-card{width:100%;max-width:350px;background:rgba(17,19,29,.92);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:26px 22px 22px;box-shadow:0 24px 60px rgba(0,0,0,.6);text-align:center}
+.lock-card.shake{animation:lockShake .42s ease}
+@keyframes lockShake{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.lock-logo{width:72px;height:72px;border-radius:20px;object-fit:cover;border:1px solid rgba(255,255,255,.14);margin:0 auto 14px;display:block}
+.lock-card h2{font-size:20px;font-weight:900;margin-bottom:6px}
+.lock-card p{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:18px}
+.lock-field{text-align:right;margin-bottom:12px}
+.lock-field label{display:block;font-size:11.5px;font-weight:800;color:rgba(255,255,255,.72);margin-bottom:6px}
+.lock-input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;color:#fff;font-family:inherit;font-size:14px;font-weight:700;outline:none;min-height:48px}
+.lock-input:focus{border-color:#7c5cff}
+.lock-input.ltr{direction:ltr;text-align:center;letter-spacing:3px}
+.lock-error{min-height:18px;font-size:12px;color:#ff6b81;margin:4px 0 10px;font-weight:700}
+.lock-submit{width:100%;border:none;border-radius:15px;padding:13px;font-family:inherit;font-size:14.5px;font-weight:900;color:#fff;background:linear-gradient(135deg,#7c5cff,#2ea6ff);cursor:pointer;min-height:50px}
+.lock-submit:active{transform:scale(.97)}
+.user-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.user-pill{display:inline-flex;font-size:11.5px;font-weight:800;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);padding:6px 12px;border-radius:99px;direction:ltr}
+.lock-now{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);color:rgba(255,255,255,.8);font-family:inherit;font-size:11.5px;font-weight:800;padding:7px 13px;border-radius:99px;cursor:pointer;min-height:36px}
+@media(prefers-reduced-motion:reduce){#lockScreen{transition:none}.lock-card.shake{animation:none}}
 </style>
 </head>
 <body>
+<div id="lockScreen"><form class="lock-card" id="lockForm" autocomplete="off">
+<img class="lock-logo" src="covers/header.webp" alt="درس‌های من" onerror="this.remove()">
+<h2>ورود و فعال‌سازی</h2><p>یوزرنیم و کد فعال‌سازی رو وارد کن تا درس‌ها باز بشن.</p>
+<div class="lock-field"><label for="inpUsername">یوزرنیم</label><input class="lock-input" id="inpUsername" type="text" placeholder="مثلاً yosef_12" required></div>
+<div class="lock-field"><label for="inpPasscode">کد فعال‌سازی</label><input class="lock-input ltr" id="inpPasscode" type="password" placeholder="••••" required></div>
+<div class="lock-error" id="lockError" role="alert"></div>
+<button class="lock-submit" type="submit">فعال‌سازی و ورود</button></form></div>
 <div id="ambient"></div><div id="app"><div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
 
 <div id="player" aria-label="پخش‌کننده درس">
@@ -514,6 +558,7 @@ function home(){
   const done=GRADE.subjects.reduce((n,s)=>n+allAudios(s).filter(a=>progress()[a.id]?.done).length,0);
   let h=`<header><div class="brand"><div class="logo"><img src="covers/header.webp" alt="درس‌های من" onerror="this.remove()"></div><div>
     <div class="kicker">کتابخانه صوتی آموزشی</div><h1>درس‌های من</h1></div></div>
+    <div class="user-row"><span class="user-pill" id="activeUserPill"></span><button class="lock-now" onclick="lockApp()">قفل کردن</button></div>
     <div class="sub">درس رو انتخاب کن، خلاصه یا جامع رو گوش بده و از همون‌جا که موندی ادامه بده.</div>
     <div class="pills"><span class="pill">🎓 پایه <b>${GRADE.name} · ${GRADE.stream}</b></span>
     <span class="pill">🎙️ <b>${fa(total)}</b> ویس آماده</span>

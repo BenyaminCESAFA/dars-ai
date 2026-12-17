@@ -764,7 +764,7 @@ document.getElementById("lyrProgress").onclick=e=>{
 };
 
 let loopSentence=false;
-const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const lyrStore=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const readStore=k=>{try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return[]}};
 function curTrackFile(){const a=queue[qIndex];return a?trackFile(a):""}
 document.getElementById("lyrLoop").onclick=e=>{loopSentence=!loopSentence;e.currentTarget.classList.toggle("on",loopSentence);
@@ -773,13 +773,13 @@ document.getElementById("lyrBookmark").onclick=e=>{
   if(activeLine<0||!curLines[activeLine])return;
   const list=readStore("dars-bookmarks");
   list.push({file:curTrackFile(),line:activeLine,t:curLines[activeLine].t,text:curLines[activeLine].text,at:Date.now()});
-  store("dars-bookmarks",list);e.currentTarget.textContent="🔖 نشان شد ✓";
+  lyrStore("dars-bookmarks",list);e.currentTarget.textContent="🔖 نشان شد ✓";
   setTimeout(()=>e.currentTarget.textContent="🔖 نشان",1600);if(navigator.vibrate)navigator.vibrate(10)};
 document.getElementById("lyrSaveNote").onclick=e=>{
   if(activeLine<0||!curLines[activeLine])return;
   const list=readStore("dars-notes");
   list.push({file:curTrackFile(),line:activeLine,t:curLines[activeLine].t,text:curLines[activeLine].text,at:Date.now()});
-  store("dars-notes",list);e.currentTarget.textContent="⚡ ذخیره شد ✓";
+  lyrStore("dars-notes",list);e.currentTarget.textContent="⚡ ذخیره شد ✓";
   setTimeout(()=>e.currentTarget.textContent="⚡ ذخیره نکته",1600);if(navigator.vibrate)navigator.vibrate(10)};
 audio.addEventListener("timeupdate",()=>{
   if(!loopSentence||activeLine<0||!curLines[activeLine])return;

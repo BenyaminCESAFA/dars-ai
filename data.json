@@ -99,6 +99,13 @@
              "duration": 461
             },
             {
+             "id": "ch2-hendese-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۲ هندسه — مقاطع مخروطی و دایره",
+             "file": "audio/ch2-hendese-summary.ogg",
+             "duration": 523
+            },
+            {
              "id": "ch1-hendese-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع فصل ۱ — ماتریس و کاربردها — قسمت 1",
@@ -628,7 +635,23 @@
          "id": "hendese-ch2",
          "number": 2,
          "title": "آشنایی با مقاطع مخروطی",
-         "sections": []
+         "sections": [
+          {
+           "id": "hendese-ch2-s1",
+           "number": 1,
+           "title": "فصل ۲ — پیش‌نیاز، خلاصه و جامع",
+           "description": "درس ۱ و ۲: مقاطع مخروطی و دایره",
+           "audios": [
+            {
+             "id": "ch2-hendese-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۲ هندسه — مقاطع مخروطی و دایره",
+             "file": "audio/ch2-hendese-summary.ogg",
+             "duration": 523
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "hendese-ch3",

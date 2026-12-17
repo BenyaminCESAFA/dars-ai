@@ -280,6 +280,13 @@
              "title": "درس جامع فصل 2 — معرفی گراف — قسمت 1",
              "file": "audio/ch2-gosaste-comp-p1.ogg",
              "duration": 460
+            },
+            {
+             "id": "ch2-gosaste-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 2 — معرفی گراف — قسمت 2",
+             "file": "audio/ch2-gosaste-comp-p2.ogg",
+             "duration": 520
             }
            ]
           }
@@ -1040,6 +1047,13 @@
              "title": "درس جامع فصل 2 — معرفی گراف — قسمت 1",
              "file": "audio/ch2-gosaste-comp-p1.ogg",
              "duration": 460
+            },
+            {
+             "id": "ch2-gosaste-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 2 — معرفی گراف — قسمت 2",
+             "file": "audio/ch2-gosaste-comp-p2.ogg",
+             "duration": 520
             }
            ]
           }

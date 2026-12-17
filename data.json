@@ -953,6 +953,13 @@
              "title": "درس جامع درس سوم — جامعه و فرهنگ — قسمت 2",
              "file": "audio/ch3-hoviyat-comp-p2.ogg",
              "duration": 535
+            },
+            {
+             "id": "ch4-hoviyat-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس چهارم — ارزیابی فرهنگ‌ها — قسمت 2",
+             "file": "audio/ch4-hoviyat-comp-p2.ogg",
+             "duration": 524
             }
            ]
           }
@@ -2450,6 +2457,13 @@
              "title": "خلاصه سریع درس چهارم — ارزیابی فرهنگ‌ها",
              "file": "audio/ch4-hoviyat-summary.ogg",
              "duration": 552
+            },
+            {
+             "id": "ch4-hoviyat-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس چهارم — ارزیابی فرهنگ‌ها — قسمت 2",
+             "file": "audio/ch4-hoviyat-comp-p2.ogg",
+             "duration": 524
             }
            ]
           }

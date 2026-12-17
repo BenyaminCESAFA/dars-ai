@@ -578,6 +578,13 @@
              "title": "درس جامع درس ۱ — الدین و التدین — قسمت 2",
              "file": "audio/ch1-arabi-comp-p2.ogg",
              "duration": 616
+            },
+            {
+             "id": "ch2-arabi-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس دوم — مکه مکرمه و مدینه منوره — قسمت 1",
+             "file": "audio/ch2-arabi-comp-p1.ogg",
+             "duration": 635
             }
            ]
           }
@@ -1550,7 +1557,23 @@
          "id": "arabi-ch2",
          "number": 2,
          "title": "درس ۲",
-         "sections": []
+         "sections": [
+          {
+           "id": "arabi-ch2-s1",
+           "number": 1,
+           "title": "فصل 2 — پیش‌نیاز، خلاصه و جامع",
+           "description": "مکه مکرمه و مدینه منوره",
+           "audios": [
+            {
+             "id": "ch2-arabi-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس دوم — مکه مکرمه و مدینه منوره — قسمت 1",
+             "file": "audio/ch2-arabi-comp-p1.ogg",
+             "duration": 635
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "arabi-ch3",

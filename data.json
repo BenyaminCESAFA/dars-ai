@@ -314,7 +314,29 @@
            "number": 1,
            "title": "خلاصه و جامع ترم اول",
            "description": "واژگان، دستور و مهارت‌ها",
-           "audios": []
+           "audios": [
+            {
+             "id": "ch1-zaban-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس ۱ — حس قدردانی",
+             "file": "audio/ch1-zaban-summary.ogg",
+             "duration": 517
+            },
+            {
+             "id": "ch1-zaban-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس ۱ — حس قدردانی — قسمت 1",
+             "file": "audio/ch1-zaban-comp-p1.ogg",
+             "duration": 549
+            },
+            {
+             "id": "ch1-zaban-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس ۱ — حس قدردانی — قسمت 2",
+             "file": "audio/ch1-zaban-comp-p2.ogg",
+             "duration": 592
+            }
+           ]
           }
          ]
         },
@@ -959,7 +981,37 @@
          "id": "zaban-ch1",
          "number": 1,
          "title": "Sense of Appreciation",
-         "sections": []
+         "sections": [
+          {
+           "id": "zaban-ch1-s1",
+           "number": 1,
+           "title": "فصل ۱ — خلاصه و جامع",
+           "description": "",
+           "audios": [
+            {
+             "id": "ch1-zaban-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس ۱ — حس قدردانی",
+             "file": "audio/ch1-zaban-summary.ogg",
+             "duration": 517
+            },
+            {
+             "id": "ch1-zaban-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس ۱ — حس قدردانی — قسمت 1",
+             "file": "audio/ch1-zaban-comp-p1.ogg",
+             "duration": 549
+            },
+            {
+             "id": "ch1-zaban-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس ۱ — حس قدردانی — قسمت 2",
+             "file": "audio/ch1-zaban-comp-p2.ogg",
+             "duration": 592
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "zaban-ch2",

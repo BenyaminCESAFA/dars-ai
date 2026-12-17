@@ -721,6 +721,13 @@
              "title": "درس جامع فصل ۱ — سلامت چیست و سبک زندگی سالم — قسمت 2",
              "file": "audio/ch1-salamat-comp-p2.ogg",
              "duration": 622
+            },
+            {
+             "id": "ch2-salamat-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 2 — تغذیه سالم و بهداشت مواد غذایی — قسمت 1",
+             "file": "audio/ch2-salamat-comp-p1.ogg",
+             "duration": 574
             }
            ]
           }
@@ -1899,7 +1906,23 @@
          "id": "salamat-ch2",
          "number": 2,
          "title": "سبک زندگی سالم",
-         "sections": []
+         "sections": [
+          {
+           "id": "salamat-ch2-s1",
+           "number": 1,
+           "title": "فصل 2 — پیش‌نیاز، خلاصه و جامع",
+           "description": "تغذیه سالم و بهداشت مواد غذایی",
+           "audios": [
+            {
+             "id": "ch2-salamat-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 2 — تغذیه سالم و بهداشت مواد غذایی — قسمت 1",
+             "file": "audio/ch2-salamat-comp-p1.ogg",
+             "duration": 574
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "salamat-ch3",

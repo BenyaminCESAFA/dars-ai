@@ -70,6 +70,13 @@
              "duration": 525
             },
             {
+             "id": "ch3-hesaban-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل 3 — حدهای نامتناهی و حد در بی‌نهایت",
+             "file": "audio/ch3-hesaban-summary.ogg",
+             "duration": 548
+            },
+            {
              "id": "ch1-hesaban-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع فصل ۱ حسابان — قسمت ۱: تبدیل نمودار توابع",
@@ -735,7 +742,23 @@
          "id": "hesaban-ch3",
          "number": 3,
          "title": "حدهای نامتناهی و حد در بی‌نهایت",
-         "sections": []
+         "sections": [
+          {
+           "id": "hesaban-ch3-s1",
+           "number": 1,
+           "title": "فصل 3 — پیش‌نیاز، خلاصه و جامع",
+           "description": "حدهای نامتناهی و حد در بی‌نهایت",
+           "audios": [
+            {
+             "id": "ch3-hesaban-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل 3 — حدهای نامتناهی و حد در بی‌نهایت",
+             "file": "audio/ch3-hesaban-summary.ogg",
+             "duration": 548
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "hesaban-ch4",

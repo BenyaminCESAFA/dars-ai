@@ -75,6 +75,13 @@
              "title": "درس جامع فصل ۲ — مثلثات — قسمت 1",
              "file": "audio/ch2-hesaban-comp-p1.ogg",
              "duration": 527
+            },
+            {
+             "id": "ch2-hesaban-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۲ — مثلثات — قسمت 2",
+             "file": "audio/ch2-hesaban-comp-p2.ogg",
+             "duration": 519
             }
            ]
           }
@@ -684,6 +691,13 @@
              "title": "درس جامع فصل ۲ — مثلثات — قسمت 1",
              "file": "audio/ch2-hesaban-comp-p1.ogg",
              "duration": 527
+            },
+            {
+             "id": "ch2-hesaban-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۲ — مثلثات — قسمت 2",
+             "file": "audio/ch2-hesaban-comp-p2.ogg",
+             "duration": 519
             }
            ]
           }

@@ -906,6 +906,13 @@
              "duration": 541
             },
             {
+             "id": "ch4-hoviyat-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس چهارم — ارزیابی فرهنگ‌ها",
+             "file": "audio/ch4-hoviyat-summary.ogg",
+             "duration": 552
+            },
+            {
              "id": "ch1-hoviyat-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع درس ۱ — کنش‌های ما — قسمت 1",
@@ -2430,7 +2437,23 @@
          "id": "hoviyat-ch4",
          "number": 4,
          "title": "هویت",
-         "sections": []
+         "sections": [
+          {
+           "id": "hoviyat-ch4-s1",
+           "number": 1,
+           "title": "فصل 4 — پیش‌نیاز، خلاصه و جامع",
+           "description": "ارزیابی فرهنگ‌ها",
+           "audios": [
+            {
+             "id": "ch4-hoviyat-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس چهارم — ارزیابی فرهنگ‌ها",
+             "file": "audio/ch4-hoviyat-summary.ogg",
+             "duration": 552
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "hoviyat-ch5",

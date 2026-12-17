@@ -68,6 +68,13 @@
              "title": "درس جامع فصل ۱ حسابان — قسمت ۲: درجه سوم، یکنوایی و تقسیم",
              "file": "audio/ch1-hesaban-comp-p2.ogg",
              "duration": 517
+            },
+            {
+             "id": "ch2-hesaban-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۲ — مثلثات — قسمت 1",
+             "file": "audio/ch2-hesaban-comp-p1.ogg",
+             "duration": 527
             }
            ]
           }
@@ -670,6 +677,13 @@
              "title": "خلاصه سریع فصل ۲ — مثلثات",
              "file": "audio/ch2-hesaban-summary.ogg",
              "duration": 525
+            },
+            {
+             "id": "ch2-hesaban-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل ۲ — مثلثات — قسمت 1",
+             "file": "audio/ch2-hesaban-comp-p1.ogg",
+             "duration": 527
             }
            ]
           }

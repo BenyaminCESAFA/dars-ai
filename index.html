@@ -226,7 +226,7 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
   background-size:200% 100%;animation:sh 1.2s infinite;border:1px solid var(--line)}
 @keyframes sh{to{background-position:-200% 0}}
 
-/* dars-lyrics-v2-formula-richmessage */
+/* dars-lyrics-v3-karaoke-formula */
 .lyrics-btn{flex:none;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;
   border-radius:999px;padding:8px 13px;font-size:12px;font-weight:900;cursor:pointer;backdrop-filter:blur(10px)}
 .lyrics-btn:active{transform:scale(.94)}
@@ -287,6 +287,12 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
 .lyr-line.active .formula-block{background:rgba(255,255,255,.09);
   box-shadow:0 12px 42px rgba(0,0,0,.4),0 0 48px color-mix(in srgb,var(--pc,#7c5cff) 55%,transparent)}
 @media(max-width:380px){.formula-block{font-size:26px;padding:14px 10px}}
+
+.lyr-line .w{transition:opacity .18s ease,color .18s ease,text-shadow .18s ease}
+.lyr-line.active .w{opacity:.42}
+.lyr-line.active .w.lit{opacity:1;color:#fff;text-shadow:0 0 22px color-mix(in srgb,var(--pc,#7c5cff) 80%,transparent)}
+.lyr-line.active .math{opacity:.55;transition:opacity .18s}
+.lyr-line.active .math.lit{opacity:1}
 .lyr-empty{text-align:center;color:rgba(255,255,255,.75);font-size:16px;font-weight:800;line-height:2.1;padding-top:16vh}
 .lyr-foot{position:absolute;bottom:0;inset-inline:0;z-index:3;padding:30px 20px calc(14px + env(safe-area-inset-bottom));
   background:linear-gradient(0deg,rgba(5,6,11,.82),transparent)}
@@ -656,6 +662,31 @@ function renderLineHtml(raw){
   }
   return html;
 }
+
+function wrapWords(el){
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+    n.parentElement.closest(".formula-block")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  const units=[];
+  nodes.forEach(n=>{
+    if(n.parentElement.closest(".math")){const m=n.parentElement.closest(".math");if(!units.includes(m)){m.classList.add("wunit");units.push(m)}return}
+    const frag=document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(part=>{
+      if(!part)return;
+      if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part))}
+      else{const sp=document.createElement("span");sp.className="w";sp.textContent=part;frag.appendChild(sp);units.push(sp)}
+    });
+    n.parentNode.replaceChild(frag,n);
+  });
+  el._units=units;
+  el._weights=units.map(u=>Math.max(2,(u.textContent||"").length));
+  el._wtotal=el._weights.reduce((a,b)=>a+b,0)||1;
+}
+function lightWords(el,frac){
+  if(!el||!el._units)return;
+  let acc=0;const target=frac*el._wtotal;
+  el._units.forEach((u,i)=>{acc+=el._weights[i];u.classList.toggle("lit",acc-el._weights[i]<=target)});
+}
 function renderLyrics(a){
   const s=a._subject||{color:"#7c5cff",icon:"🎧",title:"درس"};
   lyricsView.style.setProperty("--pc",a.type==="summary"?"#00c2a8":s.color);
@@ -670,7 +701,7 @@ function renderLyrics(a){
   curLines.forEach((ln,i)=>{
     const d=document.createElement("div");d.className="lyr-line";d.innerHTML=renderLineHtml(ln.text);
     d.onclick=()=>{lyrManualUntil=0;audio.currentTime=Math.min(ln.t+0.01,(audio.duration||ln.t+1)-0.2);audio.play().catch(()=>{});syncLyrics(true)};
-    lyrLines.appendChild(d);
+    wrapWords(d);lyrLines.appendChild(d);
   });
   syncLyrics(true);
 }
@@ -683,6 +714,8 @@ function syncLyrics(force){
   if(!curLines.length)return;
   let lo=0,hi=curLines.length-1,idx=0;
   while(lo<=hi){const mid=(lo+hi)>>1;if(curLines[mid].t<=t){idx=mid;lo=mid+1}else hi=mid-1}
+  const start=curLines[idx].t,end=(curLines[idx+1]?curLines[idx+1].t:(audio.duration||start+5));
+  lightWords(lyrLines.children[idx],Math.max(0,Math.min(1,(t-start)/Math.max(.1,end-start))));
   if(idx===activeLine&&!force)return;
   activeLine=idx;
   [...lyrLines.children].forEach((el,i)=>{

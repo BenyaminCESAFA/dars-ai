@@ -6,6 +6,8 @@
 <title>درس‌های من — کتابخانه صوتی</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <style>
 /* dars-premium-v3-spotify */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -224,7 +226,7 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
   background-size:200% 100%;animation:sh 1.2s infinite;border:1px solid var(--line)}
 @keyframes sh{to{background-position:-200% 0}}
 
-/* dars-lyrics-v1-apple-spotify */
+/* dars-lyrics-v2-formula-richmessage */
 .lyrics-btn{flex:none;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.08);color:#fff;
   border-radius:999px;padding:8px 13px;font-size:12px;font-weight:900;cursor:pointer;backdrop-filter:blur(10px)}
 .lyrics-btn:active{transform:scale(.94)}
@@ -254,17 +256,37 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
 .lyr-close{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.18);
   background:rgba(255,255,255,.10);color:#fff;font-size:17px;font-weight:900;cursor:pointer;backdrop-filter:blur(12px)}
 .lyr-close:active{transform:scale(.92)}
-#lyrLines{position:absolute;inset:0;z-index:2;overflow-y:auto;padding:21vh 24px 30vh;scrollbar-width:none;
+#lyrLines{position:absolute;inset:0;z-index:2;overflow-y:auto;overflow-x:hidden;padding:21vh 30px 30vh;box-sizing:border-box;max-width:100%;scrollbar-width:none;
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 13%,#000 80%,transparent);
   mask-image:linear-gradient(180deg,transparent,#000 13%,#000 80%,transparent)}
 #lyrLines::-webkit-scrollbar{display:none}
 .lyr-line{font-size:27px;font-weight:800;line-height:1.95;color:#fff;padding:11px 4px;cursor:pointer;
   opacity:.26;filter:blur(1.6px);transform:scale(.975);transform-origin:right center;
-  transition:opacity .45s ease,filter .45s ease,transform .45s cubic-bezier(.2,.9,.3,1.15);overflow-wrap:break-word}
+  transition:opacity .45s ease,filter .45s ease,transform .45s cubic-bezier(.2,.9,.3,1.15);
+  overflow-wrap:break-word;word-break:normal;text-align:right;max-width:100%;box-sizing:border-box}
 .lyr-line.near{opacity:.52;filter:blur(.5px)}
 .lyr-line.past{opacity:.40;filter:blur(.8px)}
 .lyr-line.active{opacity:1;filter:none;transform:scale(1);
   text-shadow:0 6px 34px color-mix(in srgb,var(--pc,#7c5cff) 72%,transparent)}
+
+/* formula rendering: RichMessage-grade centered math */
+.math{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Georgia,"Times New Roman",serif;
+  font-style:italic;font-weight:600;letter-spacing:.01em;padding:0 .12em;color:#fff}
+.math sup,.math sub{font-size:.62em;line-height:0}
+.math .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}
+.math .frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em;line-height:1.25}
+.math .frac>span:last-child{padding:0 .3em;line-height:1.25}
+.math .rad{border-top:1.5px solid currentColor;padding:0 .15em}
+.formula-block{display:block;direction:ltr;text-align:center;margin:14px auto 6px;padding:16px 14px;
+  font-family:Georgia,"Times New Roman",serif;font-size:30px;font-weight:600;color:#fff;line-height:1.5;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10);border-radius:20px;
+  box-shadow:0 10px 36px rgba(0,0,0,.35),0 0 34px color-mix(in srgb,var(--pc,#7c5cff) 34%,transparent);
+  overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-width:none}
+.formula-block::-webkit-scrollbar{display:none}
+.formula-block .katex{font-size:1.12em;color:#fff}
+.lyr-line.active .formula-block{background:rgba(255,255,255,.09);
+  box-shadow:0 12px 42px rgba(0,0,0,.4),0 0 48px color-mix(in srgb,var(--pc,#7c5cff) 55%,transparent)}
+@media(max-width:380px){.formula-block{font-size:26px;padding:14px 10px}}
 .lyr-empty{text-align:center;color:rgba(255,255,255,.75);font-size:16px;font-weight:800;line-height:2.1;padding-top:16vh}
 .lyr-foot{position:absolute;bottom:0;inset-inline:0;z-index:3;padding:30px 20px calc(14px + env(safe-area-inset-bottom));
   background:linear-gradient(0deg,rgba(5,6,11,.82),transparent)}
@@ -284,7 +306,7 @@ h1{font-size:36px;font-weight:900;letter-spacing:-.6px;line-height:1.25;margin-t
   box-shadow:0 18px 42px rgba(0,0,0,.5),0 0 34px color-mix(in srgb,var(--pc,#7c5cff) 55%,transparent)}
 .lyr-controls .main svg{width:32px;height:32px}
 .lyr-controls button.dim{opacity:.32}
-@media(max-width:380px){.lyr-line{font-size:24px;line-height:1.9}#lyrLines{padding-inline:19px}}
+@media(max-width:380px){.lyr-line{font-size:24px;line-height:1.9}#lyrLines{padding-inline:26px}}
 @media(max-width:380px){
   body{padding-inline:13px}.card{min-height:168px;padding:16px 14px 13px}.card .t{font-size:16.5px}
   .controls button{width:50px;height:50px}.controls .main{width:66px;height:66px}
@@ -558,6 +580,82 @@ function loadLyrics(){
   if(!lyricsPromise)lyricsPromise=fetch("lyrics.json?t="+Date.now()).then(r=>r.json()).then(d=>LYRICS=d).catch(()=>LYRICS={});
   return lyricsPromise;
 }
+
+/* --- formula rendering (KaTeX, RichMessage-grade) --- */
+const escHtml=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const cleanLine=t=>(t||"").replace(/<!--[\s\S]*?-->/g," ").replace(/<!\s*PART\s*\d+\s*-->/gi," ").replace(/\s+/g," ").trim();
+function mathFallback(tex){
+  let h=escHtml(tex);
+  h=h.replace(/\\dfrac\{([^{}]+)\}\{([^{}]+)\}|\\frac\{([^{}]+)\}\{([^{}]+)\}/g,(m,a,b,c,d)=>'<span class="frac"><span>'+(a||c)+'</span><span>'+(b||d)+'</span></span>');
+  h=h.replace(/\\sqrt\{([^{}]+)\}/g,'√<span class="rad">$1</span>');
+  h=h.replace(/\^\{([^{}]+)\}/g,'<sup>$1</sup>').replace(/\^(-?\w)/g,'<sup>$1</sup>');
+  h=h.replace(/_\{([^{}]+)\}/g,'<sub>$1</sub>').replace(/_(\w)/g,'<sub>$1</sub>');
+  const sym={"\\circ":"∘","\\pi":"π","\\infty":"∞","\\le":"≤","\\ge":"≥","\\ne":"≠","\\times":"×","\\cdot":"·","\\theta":"θ","\\alpha":"α","\\beta":"β","\\Delta":"Δ","\\to":"→","\\lim":"lim","\\sin":"sin","\\cos":"cos","\\tan":"tan","\\log":"log","\\ln":"ln","\\log_":"log","\\,":" ","\\;":" ","\\left":" ","\\right":" "};
+  for(const k in sym)h=h.split(k).join(sym[k]);
+  h=h.replace(/-/g,"−").replace(/\*/g,"·");
+  return h;
+}
+function renderTex(tex,display){
+  if(typeof window!=="undefined"&&window.katex){try{return katex.renderToString(tex,{displayMode:!!display,throwOnError:false,strict:false})}catch(e){}}
+  return '<span class="math">'+mathFallback(tex)+'</span>';
+}
+/* spoken-Persian formula hints: when the voice names a formula, show it textbook-style */
+const FORMULA_HINTS=[
+ [/ترکیب (دو )?تابع|تابع مرکب/,'(f\\circ g)(x)=f(g(x))'],
+ [/وارون تابع|تابع وارون/,'f^{-1}(f(x))=x'],
+ [/تابع زوج/,'f(-x)=f(x)'],
+ [/تابع فرد/,'f(-x)=-f(x)'],
+ [/یکنوا|صعودی|نزولی/,'x_1<x_2\\;\\Rightarrow\\;f(x_1)<f(x_2)'],
+ [/تقسیم چندجمله|قضیه باقی‌مانده|باقی‌مانده تقسیم/,'P(x)=(x-a)Q(x)+P(a)'],
+ [/تابع درجه سوم|درجه‌ی? سوم/,'f(x)=ax^3+bx^2+cx+d'],
+ [/تابع درجه دوم|درجه‌ی? دوم/,'f(x)=ax^2+bx+c'],
+ [/سینوس|کسینوس|تانژانت/,'\\sin^2 x+\\cos^2 x=1'],
+ [/حد تابع|حد در بی‌نهایت|حد بی‌نهایت/,'\\lim_{x\\to\\infty} f(x)=L'],
+ [/مشتق/,"f'(x)=\\lim_{h\\to 0}\\dfrac{f(x+h)-f(x)}{h}"],
+ [/لگاریتم/,'\\log_a b=c\\;\\Leftrightarrow\\;a^c=b'],
+ [/دنباله حسابی/,'a_n=a_1+(n-1)d'],
+ [/دنباله هندسی/,'a_n=a_1\\,r^{\\,n-1}'],
+ [/احتمال/,'P(A)=\\dfrac{n(A)}{n(S)}'],
+ [/دترمینان/,'\\det A=ad-bc'],
+ [/ماتریس وارون|وارون ماتریس/,'A^{-1}=\\dfrac{1}{\\det A}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}'],
+ [/هم‌نهشتی|هم نهشتی/,'a\\equiv b\\pmod{n}'],
+ [/قضیه فیثاغورس|فیثاغورس/,'a^2+b^2=c^2'],
+ [/سرعت متوسط/,'\\bar{v}=\\dfrac{\\Delta x}{\\Delta t}'],
+ [/شتاب متوسط/,'\\bar{a}=\\dfrac{\\Delta v}{\\Delta t}'],
+ [/قانون دوم نیوتن|نیروی خالص/,'F=ma'],
+ [/انرژی جنبشی/,'K=\\dfrac{1}{2}mv^2'],
+ [/انرژی پتانسیل گرانشی/,'U=mgh'],
+ [/پی‌اچ|pH/,'\\mathrm{pH}=-\\log[H^+]'],
+ [/مولاریته|غلظت مولی/,'M=\\dfrac{n}{V}'],
+];
+const MATH_SEG=/(\(?[A-Za-z](?:\s*∘\s*[A-Za-z])?\)?\s*\([^()]{1,24}\)\s*(?:=|≤|≥|≠|<|>)\s*[^\u0600-\u06FF،؛.]{1,40}|[A-Za-z0-9πθ]\s*(?:\^[-−]?\d+|⁻¹|²|³)\s*(?:[+\-−=<>≤≥≠]\s*[^\u0600-\u06FF،؛.]{0,30})?|(?:sin|cos|tan|log|ln|lim)\s*\(?[^،؛.)]{0,24}\)?|√\s*\(?[^،؛.)]{1,20}\)?|\|[^|]{1,16}\||\d+\s*\/\s*\d+|[A-Za-z]\s*(?:=|≤|≥|≠)\s*[-−]?\d+(?:\.\d+)?)/g;
+function segToTex(seg){
+  let t=seg.trim().replace(/−/g,"-").replace(/⁻¹/g,"^{-1}").replace(/²/g,"^{2}").replace(/³/g,"^{3}")
+    .replace(/∘/g,"\\circ ").replace(/π/g,"\\pi ").replace(/∞/g,"\\infty ").replace(/≤/g,"\\le ").replace(/≥/g,"\\ge ").replace(/≠/g,"\\ne ")
+    .replace(/√\s*\(([^)]+)\)/g,"\\sqrt{$1}").replace(/√\s*(\w+)/g,"\\sqrt{$1}")
+    .replace(/\^([-]?\d+)/g,"^{$1}").replace(/_(\w+)/g,"_{$1}")
+    .replace(/\b(sin|cos|tan|log|ln|lim)\b/g,"\\$1").replace(/\*/g,"\\cdot ");
+  const fr=t.match(/^(\d+)\s*\/\s*(\d+)$/);if(fr)t="\\dfrac{"+fr[1]+"}{"+fr[2]+"}";
+  return t;
+}
+let seenFormulas=new Set();
+function renderLineHtml(raw){
+  const text=cleanLine(raw);
+  let html="",last=0,m;MATH_SEG.lastIndex=0;
+  while((m=MATH_SEG.exec(text))){
+    if(m.index<last)continue;
+    html+=escHtml(text.slice(last,m.index));
+    html+='<span class="math" dir="ltr">'+renderTex(segToTex(m[0]),false)+'</span>';
+    last=m.index+m[0].length;
+  }
+  html+=escHtml(text.slice(last));
+  const persian=(text.match(/[\u0600-\u06FF]/g)||[]).length;
+  if(persian<4&&last>0)html='<span class="formula-block">'+html+'</span>';
+  for(const [re,tex] of FORMULA_HINTS){
+    if(re.test(text)&&!seenFormulas.has(tex)){seenFormulas.add(tex);html+='<span class="formula-block" dir="ltr">'+renderTex(tex,true)+'</span>';break}
+  }
+  return html;
+}
 function renderLyrics(a){
   const s=a._subject||{color:"#7c5cff",icon:"🎧",title:"درس"};
   lyricsView.style.setProperty("--pc",a.type==="summary"?"#00c2a8":s.color);
@@ -565,12 +663,12 @@ function renderLyrics(a){
   document.getElementById("lyrTitle").textContent=a.title;
   document.getElementById("lyrKind").textContent=(a.type==="prerequisite"?"🧩 پیش‌نیاز":a.type==="summary"?"⚡ خلاصه سریع":"🎓 درس جامع")+" · "+s.title;
   document.getElementById("lyrDur").textContent=fmt(a.duration||audio.duration||0);
-  curLines=(LYRICS&&LYRICS[trackFile(a)])||[];activeLine=-1;
+  curLines=(LYRICS&&LYRICS[trackFile(a)])||[];activeLine=-1;seenFormulas=new Set();
   document.getElementById("btnLyrics").classList.toggle("off",!curLines.length);
   if(!curLines.length){lyrLines.innerHTML='<div class="lyr-empty">🎤<br>متن این ویس هنوز آماده نیست.</div>';return}
   lyrLines.innerHTML="";
   curLines.forEach((ln,i)=>{
-    const d=document.createElement("div");d.className="lyr-line";d.textContent=ln.text;
+    const d=document.createElement("div");d.className="lyr-line";d.innerHTML=renderLineHtml(ln.text);
     d.onclick=()=>{lyrManualUntil=0;audio.currentTime=Math.min(ln.t+0.01,(audio.duration||ln.t+1)-0.2);audio.play().catch(()=>{});syncLyrics(true)};
     lyrLines.appendChild(d);
   });

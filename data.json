@@ -277,6 +277,13 @@
              "duration": 562
             },
             {
+             "id": "ch2-shimi-prereq-p1",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۲ — الکتروشیمی — قسمت 1",
+             "file": "audio/ch2-shimi-prereq-p1.ogg",
+             "duration": 560
+            },
+            {
              "id": "ch1-shimi-summary",
              "type": "summary",
              "title": "خلاصه سریع فصل ۱ — مولکول‌ها در خدمت تندرستی",
@@ -954,6 +961,13 @@
            "title": "فصل ۲ — پیش‌نیاز، خلاصه و جامع",
            "description": "الکتروشیمی",
            "audios": [
+            {
+             "id": "ch2-shimi-prereq-p1",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۲ — الکتروشیمی — قسمت 1",
+             "file": "audio/ch2-shimi-prereq-p1.ogg",
+             "duration": 560
+            },
             {
              "id": "ch2-shimi-summary",
              "type": "summary",

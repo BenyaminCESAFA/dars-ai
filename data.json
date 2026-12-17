@@ -1009,6 +1009,13 @@
              "title": "درس جامع درس پنجم — هویت — قسمت 1",
              "file": "audio/ch5-hoviyat-comp-p1.ogg",
              "duration": 530
+            },
+            {
+             "id": "ch5-hoviyat-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس پنجم — هویت — قسمت 2",
+             "file": "audio/ch5-hoviyat-comp-p2.ogg",
+             "duration": 560
             }
            ]
           }
@@ -2595,6 +2602,13 @@
              "title": "درس جامع درس پنجم — هویت — قسمت 1",
              "file": "audio/ch5-hoviyat-comp-p1.ogg",
              "duration": 530
+            },
+            {
+             "id": "ch5-hoviyat-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس پنجم — هویت — قسمت 2",
+             "file": "audio/ch5-hoviyat-comp-p2.ogg",
+             "duration": 560
             }
            ]
           }

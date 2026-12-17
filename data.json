@@ -393,6 +393,13 @@
              "title": "درس جامع فصل ۲ — دینامیک و حرکت دایره‌ای — قسمت 2",
              "file": "audio/ch2-fizik-comp-p2.ogg",
              "duration": 517
+            },
+            {
+             "id": "ch3-fizik-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 3 — نوسان و موج تا صفحه ۷۷ — قسمت 1",
+             "file": "audio/ch3-fizik-comp-p1.ogg",
+             "duration": 551
             }
            ]
           }
@@ -1226,6 +1233,13 @@
              "title": "خلاصه سریع فصل 3 — نوسان و موج تا صفحه ۷۷",
              "file": "audio/ch3-fizik-summary.ogg",
              "duration": 565
+            },
+            {
+             "id": "ch3-fizik-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع فصل 3 — نوسان و موج تا صفحه ۷۷ — قسمت 1",
+             "file": "audio/ch3-fizik-comp-p1.ogg",
+             "duration": 551
             }
            ]
           }

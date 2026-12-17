@@ -976,6 +976,13 @@
              "duration": 552
             },
             {
+             "id": "ch5-hoviyat-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس پنجم — هویت",
+             "file": "audio/ch5-hoviyat-summary.ogg",
+             "duration": 561
+            },
+            {
              "id": "ch1-hoviyat-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع درس ۱ — کنش‌های ما — قسمت 1",
@@ -2661,6 +2668,13 @@
            "title": "فصل 5 — پیش‌نیاز، خلاصه و جامع",
            "description": "هویت",
            "audios": [
+            {
+             "id": "ch5-hoviyat-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس پنجم — هویت",
+             "file": "audio/ch5-hoviyat-summary.ogg",
+             "duration": 561
+            },
             {
              "id": "ch5-hoviyat-comp-p1",
              "type": "comprehensive",

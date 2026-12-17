@@ -782,6 +782,13 @@
              "title": "درس جامع درس ششم — سنت‌های خداوند در زندگی — قسمت 1",
              "file": "audio/ch6-dini-comp-p1.ogg",
              "duration": 522
+            },
+            {
+             "id": "ch6-dini-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس ششم — سنت‌های خداوند در زندگی — قسمت 2",
+             "file": "audio/ch6-dini-comp-p2.ogg",
+             "duration": 493
             }
            ]
           }
@@ -2241,6 +2248,13 @@
              "title": "درس جامع درس ششم — سنت‌های خداوند در زندگی — قسمت 1",
              "file": "audio/ch6-dini-comp-p1.ogg",
              "duration": 522
+            },
+            {
+             "id": "ch6-dini-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس ششم — سنت‌های خداوند در زندگی — قسمت 2",
+             "file": "audio/ch6-dini-comp-p2.ogg",
+             "duration": 493
             }
            ]
           }

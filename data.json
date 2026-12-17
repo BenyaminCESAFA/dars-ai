@@ -49,6 +49,13 @@
              "duration": 397
             },
             {
+             "id": "ch2-hesaban-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۲ — مثلثات",
+             "file": "audio/ch2-hesaban-summary.ogg",
+             "duration": 525
+            },
+            {
              "id": "ch1-hesaban-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع فصل ۱ حسابان — قسمت ۱: تبدیل نمودار توابع",
@@ -650,7 +657,23 @@
          "id": "hesaban-ch2",
          "number": 2,
          "title": "مثلثات",
-         "sections": []
+         "sections": [
+          {
+           "id": "hesaban-ch2-s1",
+           "number": 1,
+           "title": "فصل ۲ — پیش‌نیاز، خلاصه و جامع",
+           "description": "مثلثات",
+           "audios": [
+            {
+             "id": "ch2-hesaban-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل ۲ — مثلثات",
+             "file": "audio/ch2-hesaban-summary.ogg",
+             "duration": 525
+            }
+           ]
+          }
+         ]
         },
         {
          "id": "hesaban-ch3",

@@ -78,6 +78,20 @@
            "description": "ماتریس‌ها، مقاطع مخروطی و دایره",
            "audios": [
             {
+             "id": "ch1-hendese-prereq-p1",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۱ هندسه — واژه‌های ماتریس — قسمت 1",
+             "file": "audio/ch1-hendese-prereq-p1.ogg",
+             "duration": 560
+            },
+            {
+             "id": "ch1-hendese-prereq-p2",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۱ هندسه — واژه‌های ماتریس — قسمت 2",
+             "file": "audio/ch1-hendese-prereq-p2.ogg",
+             "duration": 583
+            },
+            {
              "id": "ch1-hendese-summary",
              "type": "summary",
              "title": "خلاصه سریع فصل ۱ — ماتریس و کاربردها",
@@ -571,6 +585,20 @@
            "title": "فصل ۱ — خلاصه و جامع",
            "description": "",
            "audios": [
+            {
+             "id": "ch1-hendese-prereq-p1",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۱ هندسه — واژه‌های ماتریس — قسمت 1",
+             "file": "audio/ch1-hendese-prereq-p1.ogg",
+             "duration": 560
+            },
+            {
+             "id": "ch1-hendese-prereq-p2",
+             "type": "prerequisite",
+             "title": "پیش‌نیاز فصل ۱ هندسه — واژه‌های ماتریس — قسمت 2",
+             "file": "audio/ch1-hendese-prereq-p2.ogg",
+             "duration": 583
+            },
             {
              "id": "ch1-hendese-summary",
              "type": "summary",

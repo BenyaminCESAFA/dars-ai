@@ -892,6 +892,13 @@
              "duration": 595
             },
             {
+             "id": "ch3-hoviyat-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس سوم — جامعه و فرهنگ",
+             "file": "audio/ch3-hoviyat-summary.ogg",
+             "duration": 541
+            },
+            {
              "id": "ch1-hoviyat-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع درس ۱ — کنش‌های ما — قسمت 1",
@@ -2371,6 +2378,13 @@
            "title": "فصل 3 — پیش‌نیاز، خلاصه و جامع",
            "description": "جامعه و فرهنگ",
            "audios": [
+            {
+             "id": "ch3-hoviyat-summary",
+             "type": "summary",
+             "title": "خلاصه سریع درس سوم — جامعه و فرهنگ",
+             "file": "audio/ch3-hoviyat-summary.ogg",
+             "duration": 541
+            },
             {
              "id": "ch3-hoviyat-comp-p1",
              "type": "comprehensive",

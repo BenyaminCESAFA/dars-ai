@@ -813,6 +813,13 @@
              "title": "درس جامع درس ۱ — کنش‌های ما — قسمت 2",
              "file": "audio/ch1-hoviyat-comp-p2.ogg",
              "duration": 580
+            },
+            {
+             "id": "ch2-hoviyat-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس دوم — پدیده‌های اجتماعی — قسمت 2",
+             "file": "audio/ch2-hoviyat-comp-p2.ogg",
+             "duration": 572
             }
            ]
           }
@@ -2104,6 +2111,13 @@
              "title": "خلاصه سریع درس دوم — پدیده‌های اجتماعی",
              "file": "audio/ch2-hoviyat-summary.ogg",
              "duration": 595
+            },
+            {
+             "id": "ch2-hoviyat-comp-p2",
+             "type": "comprehensive",
+             "title": "درس جامع درس دوم — پدیده‌های اجتماعی — قسمت 2",
+             "file": "audio/ch2-hoviyat-comp-p2.ogg",
+             "duration": 572
             }
            ]
           }

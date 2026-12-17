@@ -712,6 +712,13 @@
              "title": "درس جامع درس سوم — توحید و سبک زندگی — قسمت 3",
              "file": "audio/ch3-dini-comp-p3.ogg",
              "duration": 343
+            },
+            {
+             "id": "ch4-dini-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس چهارم — فقط برای تو — قسمت 1",
+             "file": "audio/ch4-dini-comp-p1.ogg",
+             "duration": 502
             }
            ]
           }
@@ -1999,6 +2006,13 @@
              "title": "خلاصه سریع درس چهارم — فقط برای تو",
              "file": "audio/ch4-dini-summary.ogg",
              "duration": 540
+            },
+            {
+             "id": "ch4-dini-comp-p1",
+             "type": "comprehensive",
+             "title": "درس جامع درس چهارم — فقط برای تو — قسمت 1",
+             "file": "audio/ch4-dini-comp-p1.ogg",
+             "duration": 502
             }
            ]
           }

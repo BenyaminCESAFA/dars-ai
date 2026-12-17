@@ -716,6 +716,13 @@
              "duration": 524
             },
             {
+             "id": "ch2-salamat-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل 2 — تغذیه سالم و بهداشت مواد غذایی",
+             "file": "audio/ch2-salamat-summary.ogg",
+             "duration": 606
+            },
+            {
              "id": "ch1-salamat-comp-p1",
              "type": "comprehensive",
              "title": "درس جامع فصل ۱ — سلامت چیست و سبک زندگی سالم — قسمت 1",
@@ -1934,6 +1941,13 @@
            "title": "فصل 2 — پیش‌نیاز، خلاصه و جامع",
            "description": "تغذیه سالم و بهداشت مواد غذایی",
            "audios": [
+            {
+             "id": "ch2-salamat-summary",
+             "type": "summary",
+             "title": "خلاصه سریع فصل 2 — تغذیه سالم و بهداشت مواد غذایی",
+             "file": "audio/ch2-salamat-summary.ogg",
+             "duration": 606
+            },
             {
              "id": "ch2-salamat-comp-p1",
              "type": "comprehensive",

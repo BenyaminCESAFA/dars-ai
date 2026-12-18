@@ -1556,24 +1556,48 @@
            "id": "american-file-1-unit-9-s1",
            "number": 1,
            "title": "🎓 گرامر — #mydinnerlastnight",
-           "description": "اسم قابل‌شمارش و غیرقابل‌شمارش، غذا و نوشیدنی · به‌زودی",
-           "audios": [],
+           "description": "اسم قابل‌شمارش و غیرقابل‌شمارش، غذا و نوشیدنی",
+           "audios": [
+            {
+             "id": "aef1-unit09-grammar",
+             "type": "grammar",
+             "title": "🎓 گرامر — #mydinnerlastnight",
+             "file": "audio/aef1-unit09-grammar.ogg",
+             "duration": 1518
+            }
+           ],
            "type": "grammar"
           },
           {
            "id": "american-file-1-unit-9-s2",
            "number": 2,
            "title": "📚 واژگان — White gold",
-           "description": "مقدارها: how much/how many و ظرف‌های غذا · به‌زودی",
-           "audios": [],
+           "description": "مقدارها: how much/how many و ظرف‌های غذا",
+           "audios": [
+            {
+             "id": "aef1-unit09-vocab",
+             "type": "vocabulary",
+             "title": "📚 واژگان — White gold",
+             "file": "audio/aef1-unit09-vocab.ogg",
+             "duration": 1521
+            }
+           ],
            "type": "vocabulary"
           },
           {
            "id": "american-file-1-unit-9-s3",
            "number": 3,
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Facts and figures",
-           "description": "صفت‌های مقایسه‌ای و اعداد بزرگ · به‌زودی",
-           "audios": [],
+           "description": "صفت‌های مقایسه‌ای و اعداد بزرگ",
+           "audios": [
+            {
+             "id": "aef1-unit09-practical",
+             "type": "practical",
+             "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Facts and figures",
+             "file": "audio/aef1-unit09-practical.ogg",
+             "duration": 1522
+            }
+           ],
            "type": "practical"
           }
          ]

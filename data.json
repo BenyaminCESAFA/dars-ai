@@ -1116,24 +1116,48 @@
            "id": "american-file-1-unit-1-s1",
            "number": 1,
            "title": "🎓 گرامر — Welcome to the class",
-           "description": "verb be، ضمیرهای فاعلی، روزهای هفته و اعداد ۰ تا ۲۰ · به‌زودی",
-           "audios": [],
+           "description": "verb be، ضمیرهای فاعلی، روزهای هفته و اعداد ۰ تا ۲۰",
+           "audios": [
+            {
+             "id": "aef1-unit01-grammar",
+             "type": "grammar",
+             "title": "🎓 گرامر — Welcome to the class",
+             "file": "audio/aef1-unit01-grammar.ogg",
+             "duration": 994
+            }
+           ],
            "type": "grammar"
           },
           {
            "id": "american-file-1-unit-1-s2",
            "number": 2,
            "title": "📚 واژگان — One world",
-           "description": "verb be، کشورها و ملیت‌ها، اعداد ۲۱ تا ۱۰۰ · به‌زودی",
-           "audios": [],
+           "description": "verb be، کشورها و ملیت‌ها، اعداد ۲۱ تا ۱۰۰",
+           "audios": [
+            {
+             "id": "aef1-unit01-vocab",
+             "type": "vocabulary",
+             "title": "📚 واژگان — One world",
+             "file": "audio/aef1-unit01-vocab.ogg",
+             "duration": 1273
+            }
+           ],
            "type": "vocabulary"
           },
           {
            "id": "american-file-1-unit-1-s3",
            "number": 3,
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — What's your email?",
-           "description": "صفت‌های ملکی، زبان کلاس و الفبا · به‌زودی",
-           "audios": [],
+           "description": "صفت‌های ملکی، زبان کلاس و الفبا",
+           "audios": [
+            {
+             "id": "aef1-unit01-practical",
+             "type": "practical",
+             "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — What's your email?",
+             "file": "audio/aef1-unit01-practical.ogg",
+             "duration": 1302
+            }
+           ],
            "type": "practical"
           }
          ]

@@ -1446,24 +1446,48 @@
            "id": "american-file-1-unit-7-s1",
            "number": 1,
            "title": "🎓 گرامر — Selfies",
-           "description": "گذشته ساده be: was/were و ساخت کلمه · به‌زودی",
-           "audios": [],
+           "description": "گذشته ساده be: was/were و ساخت کلمه",
+           "audios": [
+            {
+             "id": "aef1-unit07-grammar",
+             "type": "grammar",
+             "title": "🎓 گرامر — Selfies",
+             "file": "audio/aef1-unit07-grammar.ogg",
+             "duration": 1312
+            }
+           ],
            "type": "grammar"
           },
           {
            "id": "american-file-1-unit-7-s2",
            "number": 2,
            "title": "📚 واژگان — Wrong name, wrong place",
-           "description": "گذشته ساده فعل‌های باقاعده و عبارت‌های زمان گذشته · به‌زودی",
-           "audios": [],
+           "description": "گذشته ساده فعل‌های باقاعده و عبارت‌های زمان گذشته",
+           "audios": [
+            {
+             "id": "aef1-unit07-vocab",
+             "type": "vocabulary",
+             "title": "📚 واژگان — Wrong name, wrong place",
+             "file": "audio/aef1-unit07-vocab.ogg",
+             "duration": 1339
+            }
+           ],
            "type": "vocabulary"
           },
           {
            "id": "american-file-1-unit-7-s3",
            "number": 3,
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Happy New Year?",
-           "description": "گذشته ساده فعل‌های بی‌قاعده، go/have/get · به‌زودی",
-           "audios": [],
+           "description": "گذشته ساده فعل‌های بی‌قاعده، go/have/get",
+           "audios": [
+            {
+             "id": "aef1-unit07-practical",
+             "type": "practical",
+             "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Happy New Year?",
+             "file": "audio/aef1-unit07-practical.ogg",
+             "duration": 1355
+            }
+           ],
            "type": "practical"
           }
          ]

@@ -1281,24 +1281,48 @@
            "id": "american-file-1-unit-4-s1",
            "number": 1,
            "title": "🎓 گرامر — Family photos",
-           "description": "possessive 's و Whose، خانواده · به‌زودی",
-           "audios": [],
+           "description": "possessive 's و Whose، خانواده",
+           "audios": [
+            {
+             "id": "aef1-unit04-grammar",
+             "type": "grammar",
+             "title": "🎓 گرامر — Family photos",
+             "file": "audio/aef1-unit04-grammar.ogg",
+             "duration": 1001
+            }
+           ],
            "type": "grammar"
           },
           {
            "id": "american-file-1-unit-4-s2",
            "number": 2,
            "title": "📚 واژگان — From morning to night",
-           "description": "حروف اضافه زمان و مکان، برنامه روزانه · به‌زودی",
-           "audios": [],
+           "description": "حروف اضافه زمان و مکان، برنامه روزانه",
+           "audios": [
+            {
+             "id": "aef1-unit04-vocab",
+             "type": "vocabulary",
+             "title": "📚 واژگان — From morning to night",
+             "file": "audio/aef1-unit04-vocab.ogg",
+             "duration": 1074
+            }
+           ],
            "type": "vocabulary"
           },
           {
            "id": "american-file-1-unit-4-s3",
            "number": 3,
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Blue Zones",
-           "description": "قیدها و عبارت‌های تکرار، ماه‌ها · به‌زودی",
-           "audios": [],
+           "description": "قیدها و عبارت‌های تکرار، ماه‌ها",
+           "audios": [
+            {
+             "id": "aef1-unit04-practical",
+             "type": "practical",
+             "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Blue Zones",
+             "file": "audio/aef1-unit04-practical.ogg",
+             "duration": 1000
+            }
+           ],
            "type": "practical"
           }
          ]

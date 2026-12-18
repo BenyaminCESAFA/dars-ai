@@ -1666,16 +1666,32 @@
            "id": "american-file-1-unit-11-s1",
            "number": 1,
            "title": "🎓 گرامر — Culture shock",
-           "description": "قیدهای حالت و قیدهای رایج · به‌زودی",
-           "audios": [],
+           "description": "قیدهای حالت و قیدهای رایج",
+           "audios": [
+            {
+             "id": "aef1-unit11-grammar",
+             "type": "grammar",
+             "title": "🎓 گرامر — Culture shock",
+             "file": "audio/aef1-unit11-grammar.ogg",
+             "duration": 1304
+            }
+           ],
            "type": "grammar"
           },
           {
            "id": "american-file-1-unit-11-s2",
            "number": 2,
            "title": "📚 واژگان — Experiences or things?",
-           "description": "فعل + مصدر · به‌زودی",
-           "audios": [],
+           "description": "فعل + مصدر",
+           "audios": [
+            {
+             "id": "aef1-unit11-vocab",
+             "type": "vocabulary",
+             "title": "📚 واژگان — Experiences or things?",
+             "file": "audio/aef1-unit11-vocab.ogg",
+             "duration": 1445
+            }
+           ],
            "type": "vocabulary"
           },
           {

@@ -1226,24 +1226,48 @@
            "id": "american-file-1-unit-3-s1",
            "number": 1,
            "title": "🎓 گرامر — America: the good and the bad",
-           "description": "حال ساده، عبارت‌های فعلی روزمره · به‌زودی",
-           "audios": [],
+           "description": "حال ساده، عبارت‌های فعلی روزمره",
+           "audios": [
+            {
+             "id": "aef1-unit03-grammar",
+             "type": "grammar",
+             "title": "🎓 گرامر — America: the good and the bad",
+             "file": "audio/aef1-unit03-grammar.ogg",
+             "duration": 1047
+            }
+           ],
            "type": "grammar"
           },
           {
            "id": "american-file-1-unit-3-s2",
            "number": 2,
            "title": "📚 واژگان — 9 to 5",
-           "description": "حال ساده و شغل‌ها · به‌زودی",
-           "audios": [],
+           "description": "حال ساده و شغل‌ها",
+           "audios": [
+            {
+             "id": "aef1-unit03-vocab",
+             "type": "vocabulary",
+             "title": "📚 واژگان — 9 to 5",
+             "file": "audio/aef1-unit03-vocab.ogg",
+             "duration": 1027
+            }
+           ],
            "type": "vocabulary"
           },
           {
            "id": "american-file-1-unit-3-s3",
            "number": 3,
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Love me, love my dog",
-           "description": "ترتیب کلمات در سؤال و کلمات پرسشی · به‌زودی",
-           "audios": [],
+           "description": "ترتیب کلمات در سؤال و کلمات پرسشی",
+           "audios": [
+            {
+             "id": "aef1-unit03-practical",
+             "type": "practical",
+             "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Love me, love my dog",
+             "file": "audio/aef1-unit03-practical.ogg",
+             "duration": 1165
+            }
+           ],
            "type": "practical"
           }
          ]

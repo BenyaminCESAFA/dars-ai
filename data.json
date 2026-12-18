@@ -1611,24 +1611,48 @@
            "id": "american-file-1-unit-10-s1",
            "number": 1,
            "title": "🎓 گرامر — The most dangerous place...",
-           "description": "صفت‌های برترین، مکان‌ها و ساختمان‌ها · به‌زودی",
-           "audios": [],
+           "description": "صفت‌های برترین، مکان‌ها و ساختمان‌ها",
+           "audios": [
+            {
+             "id": "aef1-unit10-grammar",
+             "type": "grammar",
+             "title": "🎓 گرامر — The most dangerous place...",
+             "file": "audio/aef1-unit10-grammar.ogg",
+             "duration": 1296
+            }
+           ],
            "type": "grammar"
           },
           {
            "id": "american-file-1-unit-10-s2",
            "number": 2,
            "title": "📚 واژگان — Five continents in a day",
-           "description": "be going to برای برنامه، سفر شهری · به‌زودی",
-           "audios": [],
+           "description": "be going to برای برنامه، سفر شهری",
+           "audios": [
+            {
+             "id": "aef1-unit10-vocab",
+             "type": "vocabulary",
+             "title": "📚 واژگان — Five continents in a day",
+             "file": "audio/aef1-unit10-vocab.ogg",
+             "duration": 1348
+            }
+           ],
            "type": "vocabulary"
           },
           {
            "id": "american-file-1-unit-10-s3",
            "number": 3,
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — The fortune-teller",
-           "description": "be going to برای پیش‌بینی و عبارت‌های فعلی · به‌زودی",
-           "audios": [],
+           "description": "be going to برای پیش‌بینی و عبارت‌های فعلی",
+           "audios": [
+            {
+             "id": "aef1-unit10-practical",
+             "type": "practical",
+             "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — The fortune-teller",
+             "file": "audio/aef1-unit10-practical.ogg",
+             "duration": 1261
+            }
+           ],
            "type": "practical"
           }
          ]

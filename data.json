@@ -1501,24 +1501,48 @@
            "id": "american-file-1-unit-8-s1",
            "number": 1,
            "title": "🎓 گرامر — A murder mystery",
-           "description": "گذشته ساده باقاعده و بی‌قاعده · به‌زودی",
-           "audios": [],
+           "description": "گذشته ساده باقاعده و بی‌قاعده",
+           "audios": [
+            {
+             "id": "aef1-unit08-grammar",
+             "type": "grammar",
+             "title": "🎓 گرامر — A murder mystery",
+             "file": "audio/aef1-unit08-grammar.ogg",
+             "duration": 1325
+            }
+           ],
            "type": "grammar"
           },
           {
            "id": "american-file-1-unit-8-s2",
            "number": 2,
            "title": "📚 واژگان — A house with a history",
-           "description": "there is/are و some/any، خانه · به‌زودی",
-           "audios": [],
+           "description": "there is/are و some/any، خانه",
+           "audios": [
+            {
+             "id": "aef1-unit08-vocab",
+             "type": "vocabulary",
+             "title": "📚 واژگان — A house with a history",
+             "file": "audio/aef1-unit08-vocab.ogg",
+             "duration": 1371
+            }
+           ],
            "type": "vocabulary"
           },
           {
            "id": "american-file-1-unit-8-s3",
            "number": 3,
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Haunted rooms",
-           "description": "there was/were و حروف اضافه مکان و حرکت · به‌زودی",
-           "audios": [],
+           "description": "there was/were و حروف اضافه مکان و حرکت",
+           "audios": [
+            {
+             "id": "aef1-unit08-practical",
+             "type": "practical",
+             "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Haunted rooms",
+             "file": "audio/aef1-unit08-practical.ogg",
+             "duration": 1152
+            }
+           ],
            "type": "practical"
           }
          ]

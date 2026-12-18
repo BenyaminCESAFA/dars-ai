@@ -1171,24 +1171,48 @@
            "id": "american-file-1-unit-2-s1",
            "number": 1,
            "title": "🎓 گرامر — Are you neat or messy?",
-           "description": "اسم مفرد و جمع، وسایل و in/on/under · به‌زودی",
-           "audios": [],
+           "description": "اسم مفرد و جمع، وسایل و in/on/under",
+           "audios": [
+            {
+             "id": "aef1-unit02-grammar",
+             "type": "grammar",
+             "title": "🎓 گرامر — Are you neat or messy?",
+             "file": "audio/aef1-unit02-grammar.ogg",
+             "duration": 1122
+            }
+           ],
            "type": "grammar"
           },
           {
            "id": "american-file-1-unit-2-s2",
            "number": 2,
            "title": "📚 واژگان — Made in America",
-           "description": "صفت‌ها، رنگ‌ها و very/really · به‌زودی",
-           "audios": [],
+           "description": "صفت‌ها، رنگ‌ها و very/really",
+           "audios": [
+            {
+             "id": "aef1-unit02-vocab",
+             "type": "vocabulary",
+             "title": "📚 واژگان — Made in America",
+             "file": "audio/aef1-unit02-vocab.ogg",
+             "duration": 1133
+            }
+           ],
            "type": "vocabulary"
           },
           {
            "id": "american-file-1-unit-2-s3",
            "number": 3,
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Slow down!",
-           "description": "دستور و let's، احساسات · به‌زودی",
-           "audios": [],
+           "description": "دستور و let's، احساسات",
+           "audios": [
+            {
+             "id": "aef1-unit02-practical",
+             "type": "practical",
+             "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Slow down!",
+             "file": "audio/aef1-unit02-practical.ogg",
+             "duration": 1072
+            }
+           ],
            "type": "practical"
           }
          ]

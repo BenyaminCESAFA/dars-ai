@@ -1705,7 +1705,7 @@ body.lyrics-open{overflow:hidden}
     const LOCKED_COURSES = new Set(["american-file-1","american-file-2","american-file-3"]);
     const TG_USER = window.Telegram?.WebApp?.initDataUnsafe?.user || null;
     const IS_OWNER = (TG_USER?.username || "").toLowerCase() === OWNER_USERNAME;
-    const isLockedCourse = (id) => false; // password unlock opens all courses incl. American File
+    const isLockedCourse = (id) => LOCKED_COURSES.has(id) && !IS_OWNER; // AEF owner-only even after password
     const NOTES_KEY = "dars_ai_notes_v1";
     const SPEEDS = [1, 1.25, 1.5, 2, 0.75];
 
@@ -1902,7 +1902,7 @@ const tracks = chapter.tracks;
             </div>
             <div class="track-foot">
               <span class="track-status">${t.progress ? `${t.progress}٪ شنیده‌شده` : "شروع نشده"}</span>
-              <span class="track-actions">${true?`<button class="track-dl-btn" data-dlidx="${i}" aria-label="دانلود ویس در تلگرام" title="دانلود در تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button>`:'<span class="dl-lock-note">🔒 دانلود فقط صاحب بات</span>'}<button class="track-play-btn" data-tidx="${i}">▶ پخش ویس</button></span>
+              <span class="track-actions">${IS_OWNER?`<button class="track-dl-btn" data-dlidx="${i}" aria-label="دانلود ویس در تلگرام" title="دانلود در تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button>`:'<span class="dl-lock-note">🔒 دانلود فقط صاحب بات</span>'}<button class="track-play-btn" data-tidx="${i}">▶ پخش ویس</button></span>
             </div>
           </div>`
         )
@@ -2177,7 +2177,8 @@ function lightWords(el,frac,line,now){
         updateActiveLine(false); updatePlayerUI();
         if(now-lastSave>5000){lastSave=now;saveProgress();}
       }
-      requestAnimationFrame(tick);
+      if(!IS_OWNER){ $("lyrDownload").style.display="none"; $("miniDlBtn").style.display="none"; }
+    requestAnimationFrame(tick);
     }
 
 
@@ -2298,6 +2299,7 @@ function lightWords(el,frac,line,now){
     function syncLoopUI(){ $("lyrLoopTrack").classList.toggle("active", state.loopTrack); $("miniLoopBtn").classList.toggle("active", state.loopTrack); }
     function toggleLoopTrack(){ state.loopTrack=!state.loopTrack; localStorage.setItem("dars-loop-track", state.loopTrack?"1":"0"); syncLoopUI(); showToast(state.loopTrack ? "لوپ ویس فعال شد" : "لوپ ویس خاموش شد"); }
     function downloadTrack(track){
+      if(!IS_OWNER){ showToast("🔒 دانلود ویس فقط برای صاحب بات فعاله"); return; }
       if(!track || !track.file){ showToast("ویسی انتخاب نشده"); return; }
       const base = track.file.split("/").pop().replace(/\.ogg$/i,"");
       const url = "https://t.me/pedi12xbot?start=dl_" + encodeURIComponent(base);
@@ -2441,4 +2443,4 @@ function lightWords(el,frac,line,now){
 </body>
 </html>
 
-<!-- dars-password-access-v1 everyone auto-id password-unlocks-all -->
+<!-- dars-password-access-v2 everyone auto-id+password grade12; aef+download owner-only -->

@@ -1388,6 +1388,26 @@ body{display:block!important}
 .filter-tabs{display:inline-flex;max-width:100%}
 .f-tab{padding:5px 9px!important;white-space:nowrap}
 @media(max-width:380px){.f-tab{padding:5px 7px!important;font-size:10.5px!important}.view{padding:12px 10px 24px!important}}
+/* dars-lyrics-layout-fix-v1: sheet must never exceed viewport; header/controls in flow */
+html,body{max-width:100vw;overflow-x:hidden}
+#lyricsView{width:100vw;height:100dvh;overflow:hidden}
+.lyr-sheet{width:100vw!important;max-width:100vw!important;height:100%!important;min-width:0}
+.lyr-top-wrap{position:relative;z-index:20;flex:0 0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(to bottom,rgba(8,8,16,.88),rgba(8,8,16,.55) 78%,transparent)}
+#btnLyrClose{width:44px;height:44px;flex:0 0 44px}
+.lyr-meta{min-width:0}
+#lyrLines{flex:1 1 auto;min-height:0;min-width:0;width:100%;padding:26px 20px 30px;scroll-padding-top:20px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,black 34px,black calc(100% - 34px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,black 34px,black calc(100% - 34px),transparent 100%)}
+.lyr-line{max-width:100%;overflow-wrap:break-word}
+.lyr-controls{flex:0 0 auto;width:100%;min-width:0;padding:10px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(8,8,16,.92),rgba(8,8,16,.62) 72%,transparent)}
+.scrub-wrap{margin-bottom:10px;min-width:0}
+.scrub-meta{gap:8px;direction:ltr}
+.scrub-meta>span{flex:0 0 auto;min-width:38px}
+#timeRemain{text-align:right}
+.center-badge{flex:0 1 auto;max-width:52%;min-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.transport{gap:30px;margin-bottom:8px}
+.t-btn{min-width:52px;min-height:52px;padding:6px}
+.bottom-actions{flex-wrap:nowrap;justify-content:space-between;gap:2px;min-width:0}
+.act-btn{flex:1 1 0;min-width:0;min-height:48px;padding:6px 1px;font-size:9.5px;white-space:nowrap}
+@media(max-width:380px){.lyr-line{font-size:22px}#lyrLines{padding-inline:16px}.transport{gap:22px}.act-btn{font-size:9px}}
 </style>
 </head>
 <body>

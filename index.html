@@ -1502,6 +1502,39 @@ body.lyrics-open{overflow:hidden}
 html{scroll-padding-bottom:calc(196px + env(safe-area-inset-bottom))}
 @media(max-width:380px){#miniLoopBtn{display:none}.mini-title{font-size:12.5px}}
 </style>
+<style>
+/* dars-premium-rebuild-v1: miniplayer + track cards, clean at 360px */
+.track-list{gap:14px}
+.track-card{padding:16px;border-radius:24px;background:radial-gradient(420px 180px at 92% -20%,color-mix(in srgb,var(--tc) 22%,transparent),transparent 65%),#12141f;border:1px solid color-mix(in srgb,var(--tc) 30%,rgba(255,255,255,.07));box-shadow:0 14px 34px rgba(0,0,0,.38);overflow:hidden}
+.track-card.playing{border-color:color-mix(in srgb,var(--tc) 65%,#fff);box-shadow:0 14px 38px rgba(0,0,0,.45),0 0 0 1px color-mix(in srgb,var(--tc) 45%,transparent)}
+.track-top{margin-bottom:10px}
+.track-tag{font-size:11px;padding:5px 11px;white-space:nowrap}
+.track-dur{font-size:11.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.track-title{font-size:15px;line-height:1.65;font-weight:800;margin-bottom:14px;overflow-wrap:break-word}
+.track-progress{margin:0 0 8px}
+.tp-track{height:6px}
+.track-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:14px}
+.track-meta .lyrics-soon-badge{margin-inline-start:auto}
+.track-foot{display:flex;align-items:center;gap:10px}
+.track-play-btn{flex:1;justify-content:center;min-height:48px;border-radius:16px;font-size:13.5px;padding:12px 18px}
+.track-dl-btn{width:48px;height:48px;flex:none;border-radius:16px}
+.dl-lock-note{font-size:10.5px;white-space:nowrap}
+#player{display:block!important;background:#14161f!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:24px!important;padding:12px 14px!important;box-shadow:0 26px 60px rgba(0,0,0,.8)!important;overflow:hidden}
+.mini-row{display:flex;align-items:center;gap:11px;min-width:0}
+.mini-tap{display:flex;align-items:center;gap:11px;flex:1;min-width:0}
+#pCover{width:48px;height:48px;border-radius:14px;flex:none}
+.mini-meta{flex:1;min-width:0;overflow:hidden}
+.mini-title{font-size:13.5px;font-weight:800;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-sub{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#miniPlayBtn{width:52px!important;height:52px!important;min-width:52px;flex:none}
+.mini-btn.close-mini{width:32px;height:32px;flex:none}
+.mini-progress-bar{margin-top:11px;height:4px}
+.mini-controls{padding:12px 0 2px;gap:4px}
+.mini-controls .mini-btn{width:42px;height:42px;flex:none}.mini-ctl{width:44px;height:44px;min-width:44px}#miniSpeedBtn{min-width:46px}.mini-controls{justify-content:space-between}
+.view,.app-frame{padding-bottom:calc(210px + env(safe-area-inset-bottom))!important}
+html{scroll-padding-bottom:calc(210px + env(safe-area-inset-bottom))}
+@media(max-width:380px){.track-card{padding:14px}.track-title{font-size:14.5px}.dl-lock-note{display:none}}
+</style>
 </head>
 <body>
   <!-- ============================================================
@@ -1639,8 +1672,6 @@ html{scroll-padding-bottom:calc(196px + env(safe-area-inset-bottom))}
           </div>
         </div>
       </div>
-      <button class="mini-btn" id="miniLoopBtn" aria-label="لوپ ویس" title="لوپ ویس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
-      <button class="mini-btn" id="miniDlBtn" aria-label="دانلود ویس در تلگرام" title="دانلود در تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button>
       <button class="mini-btn" id="miniPlayBtn" aria-label="پخش یا توقف"></button>
       <button class="mini-btn close-mini" id="miniCloseBtn" aria-label="بستن پلیر">✕</button>
     </div>
@@ -1651,7 +1682,7 @@ html{scroll-padding-bottom:calc(196px + env(safe-area-inset-bottom))}
       <button class="mini-ctl" id="miniSpeedBtn" aria-label="سرعت پخش">1×</button>
       <button class="mini-ctl" id="miniFwd10Btn" aria-label="۱۰ ثانیه جلو">+۱۰</button>
       <button class="mini-ctl" id="miniNextBtn" aria-label="ویس بعدی"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
-      <span class="lyrics-soon-badge">متن همگام — در حال ساخت</span>
+      <button class="mini-btn" id="miniLoopBtn" aria-label="لوپ ویس" title="لوپ ویس"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button><button class="mini-btn" id="miniDlBtn" aria-label="دانلود ویس در تلگرام" title="دانلود در تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button>
     </div>
   </div>
 
@@ -1944,20 +1975,11 @@ const tracks = chapter.tracks;
         .map(
           (t, i) => `
           <div class="track-card type-${t.type}${state.playingTrack&&state.playingTrack.file===t.file&&!audio.paused?" playing":""}" data-file="${t.file}">
-            <div class="track-top">
-              <span class="track-tag">${t.badge}</span>
-              <span class="track-dur">⏱ ${t.durLabel}</span>
-            </div>
+            <div class="track-top"><span class="track-tag">${t.badge}</span><span class="track-dur">⏱ ${t.durLabel}</span></div>
             <div class="track-title">${t.title}</div>
-            <div class="track-progress">
-              <span class="tp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <span class="tp-track"><span class="tp-fill" style="display:block;width:${t.progress}%"></span></span>
-              <span class="tp-meta">${t.progress>=100?"✓ تمام‌شده":t.progress?`${t.progress}٪ · ${Math.max(1,Math.round(t.duration*(100-t.progress)/100/60))} دقیقه مانده`:"شروع نشده"}</span>
-            </div>
-            <div class="track-foot">
-              <span class="track-status">${t.progress ? `${t.progress}٪ شنیده‌شده` : "شروع نشده"} · <span class="lyrics-soon-badge">متن همگام — در حال ساخت</span></span>
-              <span class="track-actions">${IS_OWNER?`<button class="track-dl-btn" data-dlidx="${i}" aria-label="دانلود ویس در تلگرام" title="دانلود در تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button>`:'<span class="dl-lock-note">🔒 دانلود فقط صاحب بات</span>'}<button class="track-play-btn" data-tidx="${i}">▶ پخش ویس</button></span>
-            </div>
+            <div class="track-progress"><span class="tp-track"><span class="tp-fill" style="display:block;width:${t.progress}%"></span></span></div>
+            <div class="track-meta"><span class="tp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>${t.progress>=100?"✓ تمام‌شده":t.progress?`${t.progress}٪ شنیده‌شده · ${Math.max(1,Math.round(t.duration*(100-t.progress)/100/60))} دقیقه مانده`:"شروع نشده"}</span><span class="lyrics-soon-badge">متن همگام — در حال ساخت</span></div>
+            <div class="track-foot"><button class="track-play-btn" data-tidx="${i}"><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg> پخش ویس</button>${IS_OWNER?`<button class="track-dl-btn" data-dlidx="${i}" aria-label="دانلود ویس در تلگرام" title="دانلود در تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button>`:'<span class="dl-lock-note">🔒 دانلود فقط صاحب بات</span>'}</div>
           </div>`
         )
         .join("") : `<div class="track-card"><div class="track-title">🎓 آموزش — به‌زودی</div><div class="track-status">ویس آموزش این یونیت هنوز ساخته نشده؛ به‌زودی همین‌جا می‌آید.</div>${(chapter.sections||[]).map(s=>`<div class="track-status" style="margin-top:10px"><b>${s.title}</b><br>${s.desc}</div>`).join("")}</div>`;

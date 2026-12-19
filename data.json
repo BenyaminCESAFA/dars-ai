@@ -1281,49 +1281,28 @@
            "id": "american-file-1-unit-4-s1",
            "number": 1,
            "title": "🎓 گرامر — Family photos",
-           "description": "possessive 's و Whose، خانواده",
-           "audios": [
-            {
-             "id": "aef1-unit04-grammar",
-             "type": "grammar",
-             "title": "🎓 گرامر — Family photos",
-             "file": "audio/aef1-unit04-grammar.ogg",
-             "duration": 1001
-            }
-           ],
-           "type": "grammar"
+           "description": "possessive 's و Whose، خانواده · به‌زودی",
+           "audios": [],
+           "type": "grammar",
+           "status": "coming-soon-regenerating"
           },
           {
            "id": "american-file-1-unit-4-s2",
            "number": 2,
            "title": "📚 واژگان — From morning to night",
-           "description": "حروف اضافه زمان و مکان، برنامه روزانه",
-           "audios": [
-            {
-             "id": "aef1-unit04-vocab",
-             "type": "vocabulary",
-             "title": "📚 واژگان — From morning to night",
-             "file": "audio/aef1-unit04-vocab.ogg",
-             "duration": 1074
-            }
-           ],
-           "type": "vocabulary"
+           "description": "حروف اضافه زمان و مکان، برنامه روزانه · به‌زودی",
+           "audios": [],
+           "type": "vocabulary",
+           "status": "coming-soon-regenerating"
           },
           {
            "id": "american-file-1-unit-4-s3",
            "number": 3,
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Blue Zones",
-           "description": "قیدها و عبارت‌های تکرار، ماه‌ها",
-           "audios": [
-            {
-             "id": "aef1-unit04-practical",
-             "type": "practical",
-             "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Blue Zones",
-             "file": "audio/aef1-unit04-practical.ogg",
-             "duration": 1000
-            }
-           ],
-           "type": "practical"
+           "description": "قیدها و عبارت‌های تکرار، ماه‌ها · به‌زودی",
+           "audios": [],
+           "type": "practical",
+           "status": "coming-soon-regenerating"
           }
          ]
         },
@@ -1336,49 +1315,28 @@
            "id": "american-file-1-unit-5-s1",
            "number": 1,
            "title": "🎓 گرامر — Vote for me",
-           "description": "can/can't و عبارت‌های فعلی",
-           "audios": [
-            {
-             "id": "aef1-unit05-grammar",
-             "type": "grammar",
-             "title": "🎓 گرامر — Vote for me",
-             "file": "audio/aef1-unit05-grammar.ogg",
-             "duration": 1460
-            }
-           ],
-           "type": "grammar"
+           "description": "can/can't و عبارت‌های فعلی · به‌زودی",
+           "audios": [],
+           "type": "grammar",
+           "status": "coming-soon-regenerating"
           },
           {
            "id": "american-file-1-unit-5-s2",
            "number": 2,
            "title": "📚 واژگان — A quiet life?",
-           "description": "حال استمراری و صدا",
-           "audios": [
-            {
-             "id": "aef1-unit05-vocab",
-             "type": "vocabulary",
-             "title": "📚 واژگان — A quiet life?",
-             "file": "audio/aef1-unit05-vocab.ogg",
-             "duration": 1724
-            }
-           ],
-           "type": "vocabulary"
+           "description": "حال استمراری و صدا · به‌زودی",
+           "audios": [],
+           "type": "vocabulary",
+           "status": "coming-soon-regenerating"
           },
           {
            "id": "american-file-1-unit-5-s3",
            "number": 3,
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — A city for all seasons",
-           "description": "حال ساده یا استمراری؟ آب‌وهوا و فصل‌ها",
-           "audios": [
-            {
-             "id": "aef1-unit05-practical",
-             "type": "practical",
-             "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — A city for all seasons",
-             "file": "audio/aef1-unit05-practical.ogg",
-             "duration": 1707
-            }
-           ],
-           "type": "practical"
+           "description": "حال ساده یا استمراری؟ آب‌وهوا و فصل‌ها · به‌زودی",
+           "audios": [],
+           "type": "practical",
+           "status": "coming-soon-regenerating"
           }
          ]
         },
@@ -1391,49 +1349,28 @@
            "id": "american-file-1-unit-6-s1",
            "number": 1,
            "title": "🎓 گرامر — A North African story",
-           "description": "ضمیر مفعولی و کلمات داستان",
-           "audios": [
-            {
-             "id": "aef1-unit06-grammar",
-             "type": "grammar",
-             "title": "🎓 گرامر — A North African story",
-             "file": "audio/aef1-unit06-grammar.ogg",
-             "duration": 1262
-            }
-           ],
-           "type": "grammar"
+           "description": "ضمیر مفعولی و کلمات داستان · به‌زودی",
+           "audios": [],
+           "type": "grammar",
+           "status": "coming-soon-regenerating"
           },
           {
            "id": "american-file-1-unit-6-s2",
            "number": 2,
            "title": "📚 واژگان — The second Friday in July",
-           "description": "like + فعل-ing، تاریخ و اعداد ترتیبی",
-           "audios": [
-            {
-             "id": "aef1-unit06-vocab",
-             "type": "vocabulary",
-             "title": "📚 واژگان — The second Friday in July",
-             "file": "audio/aef1-unit06-vocab.ogg",
-             "duration": 1457
-            }
-           ],
-           "type": "vocabulary"
+           "description": "like + فعل-ing، تاریخ و اعداد ترتیبی · به‌زودی",
+           "audios": [],
+           "type": "vocabulary",
+           "status": "coming-soon-regenerating"
           },
           {
            "id": "american-file-1-unit-6-s3",
            "number": 3,
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Making music",
-           "description": "مرور be یا do، موسیقی",
-           "audios": [
-            {
-             "id": "aef1-unit06-practical",
-             "type": "practical",
-             "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Making music",
-             "file": "audio/aef1-unit06-practical.ogg",
-             "duration": 1069
-            }
-           ],
-           "type": "practical"
+           "description": "مرور be یا do، موسیقی · به‌زودی",
+           "audios": [],
+           "type": "practical",
+           "status": "coming-soon-regenerating"
           }
          ]
         },
@@ -1446,49 +1383,28 @@
            "id": "american-file-1-unit-7-s1",
            "number": 1,
            "title": "🎓 گرامر — Selfies",
-           "description": "گذشته ساده be: was/were و ساخت کلمه",
-           "audios": [
-            {
-             "id": "aef1-unit07-grammar",
-             "type": "grammar",
-             "title": "🎓 گرامر — Selfies",
-             "file": "audio/aef1-unit07-grammar.ogg",
-             "duration": 1312
-            }
-           ],
-           "type": "grammar"
+           "description": "گذشته ساده be: was/were و ساخت کلمه · به‌زودی",
+           "audios": [],
+           "type": "grammar",
+           "status": "coming-soon-regenerating"
           },
           {
            "id": "american-file-1-unit-7-s2",
            "number": 2,
            "title": "📚 واژگان — Wrong name, wrong place",
-           "description": "گذشته ساده فعل‌های باقاعده و عبارت‌های زمان گذشته",
-           "audios": [
-            {
-             "id": "aef1-unit07-vocab",
-             "type": "vocabulary",
-             "title": "📚 واژگان — Wrong name, wrong place",
-             "file": "audio/aef1-unit07-vocab.ogg",
-             "duration": 1339
-            }
-           ],
-           "type": "vocabulary"
+           "description": "گذشته ساده فعل‌های باقاعده و عبارت‌های زمان گذشته · به‌زودی",
+           "audios": [],
+           "type": "vocabulary",
+           "status": "coming-soon-regenerating"
           },
           {
            "id": "american-file-1-unit-7-s3",
            "number": 3,
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Happy New Year?",
-           "description": "گذشته ساده فعل‌های بی‌قاعده، go/have/get",
-           "audios": [
-            {
-             "id": "aef1-unit07-practical",
-             "type": "practical",
-             "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Happy New Year?",
-             "file": "audio/aef1-unit07-practical.ogg",
-             "duration": 1355
-            }
-           ],
-           "type": "practical"
+           "description": "گذشته ساده فعل‌های بی‌قاعده، go/have/get · به‌زودی",
+           "audios": [],
+           "type": "practical",
+           "status": "coming-soon-regenerating"
           }
          ]
         },
@@ -1501,49 +1417,28 @@
            "id": "american-file-1-unit-8-s1",
            "number": 1,
            "title": "🎓 گرامر — A murder mystery",
-           "description": "گذشته ساده باقاعده و بی‌قاعده",
-           "audios": [
-            {
-             "id": "aef1-unit08-grammar",
-             "type": "grammar",
-             "title": "🎓 گرامر — A murder mystery",
-             "file": "audio/aef1-unit08-grammar.ogg",
-             "duration": 1325
-            }
-           ],
-           "type": "grammar"
+           "description": "گذشته ساده باقاعده و بی‌قاعده · به‌زودی",
+           "audios": [],
+           "type": "grammar",
+           "status": "coming-soon-regenerating"
           },
           {
            "id": "american-file-1-unit-8-s2",
            "number": 2,
            "title": "📚 واژگان — A house with a history",
-           "description": "there is/are و some/any، خانه",
-           "audios": [
-            {
-             "id": "aef1-unit08-vocab",
-             "type": "vocabulary",
-             "title": "📚 واژگان — A house with a history",
-             "file": "audio/aef1-unit08-vocab.ogg",
-             "duration": 1371
-            }
-           ],
-           "type": "vocabulary"
+           "description": "there is/are و some/any، خانه · به‌زودی",
+           "audios": [],
+           "type": "vocabulary",
+           "status": "coming-soon-regenerating"
           },
           {
            "id": "american-file-1-unit-8-s3",
            "number": 3,
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Haunted rooms",
-           "description": "there was/were و حروف اضافه مکان و حرکت",
-           "audios": [
-            {
-             "id": "aef1-unit08-practical",
-             "type": "practical",
-             "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Haunted rooms",
-             "file": "audio/aef1-unit08-practical.ogg",
-             "duration": 1152
-            }
-           ],
-           "type": "practical"
+           "description": "there was/were و حروف اضافه مکان و حرکت · به‌زودی",
+           "audios": [],
+           "type": "practical",
+           "status": "coming-soon-regenerating"
           }
          ]
         },
@@ -1556,49 +1451,28 @@
            "id": "american-file-1-unit-9-s1",
            "number": 1,
            "title": "🎓 گرامر — #mydinnerlastnight",
-           "description": "اسم قابل‌شمارش و غیرقابل‌شمارش، غذا و نوشیدنی",
-           "audios": [
-            {
-             "id": "aef1-unit09-grammar",
-             "type": "grammar",
-             "title": "🎓 گرامر — #mydinnerlastnight",
-             "file": "audio/aef1-unit09-grammar.ogg",
-             "duration": 1518
-            }
-           ],
-           "type": "grammar"
+           "description": "اسم قابل‌شمارش و غیرقابل‌شمارش، غذا و نوشیدنی · به‌زودی",
+           "audios": [],
+           "type": "grammar",
+           "status": "coming-soon-regenerating"
           },
           {
            "id": "american-file-1-unit-9-s2",
            "number": 2,
            "title": "📚 واژگان — White gold",
-           "description": "مقدارها: how much/how many و ظرف‌های غذا",
-           "audios": [
-            {
-             "id": "aef1-unit09-vocab",
-             "type": "vocabulary",
-             "title": "📚 واژگان — White gold",
-             "file": "audio/aef1-unit09-vocab.ogg",
-             "duration": 1521
-            }
-           ],
-           "type": "vocabulary"
+           "description": "مقدارها: how much/how many و ظرف‌های غذا · به‌زودی",
+           "audios": [],
+           "type": "vocabulary",
+           "status": "coming-soon-regenerating"
           },
           {
            "id": "american-file-1-unit-9-s3",
            "number": 3,
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Facts and figures",
-           "description": "صفت‌های مقایسه‌ای و اعداد بزرگ",
-           "audios": [
-            {
-             "id": "aef1-unit09-practical",
-             "type": "practical",
-             "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — Facts and figures",
-             "file": "audio/aef1-unit09-practical.ogg",
-             "duration": 1522
-            }
-           ],
-           "type": "practical"
+           "description": "صفت‌های مقایسه‌ای و اعداد بزرگ · به‌زودی",
+           "audios": [],
+           "type": "practical",
+           "status": "coming-soon-regenerating"
           }
          ]
         },
@@ -1611,49 +1485,28 @@
            "id": "american-file-1-unit-10-s1",
            "number": 1,
            "title": "🎓 گرامر — The most dangerous place...",
-           "description": "صفت‌های برترین، مکان‌ها و ساختمان‌ها",
-           "audios": [
-            {
-             "id": "aef1-unit10-grammar",
-             "type": "grammar",
-             "title": "🎓 گرامر — The most dangerous place...",
-             "file": "audio/aef1-unit10-grammar.ogg",
-             "duration": 1296
-            }
-           ],
-           "type": "grammar"
+           "description": "صفت‌های برترین، مکان‌ها و ساختمان‌ها · به‌زودی",
+           "audios": [],
+           "type": "grammar",
+           "status": "coming-soon-regenerating"
           },
           {
            "id": "american-file-1-unit-10-s2",
            "number": 2,
            "title": "📚 واژگان — Five continents in a day",
-           "description": "be going to برای برنامه، سفر شهری",
-           "audios": [
-            {
-             "id": "aef1-unit10-vocab",
-             "type": "vocabulary",
-             "title": "📚 واژگان — Five continents in a day",
-             "file": "audio/aef1-unit10-vocab.ogg",
-             "duration": 1348
-            }
-           ],
-           "type": "vocabulary"
+           "description": "be going to برای برنامه، سفر شهری · به‌زودی",
+           "audios": [],
+           "type": "vocabulary",
+           "status": "coming-soon-regenerating"
           },
           {
            "id": "american-file-1-unit-10-s3",
            "number": 3,
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — The fortune-teller",
-           "description": "be going to برای پیش‌بینی و عبارت‌های فعلی",
-           "audios": [
-            {
-             "id": "aef1-unit10-practical",
-             "type": "practical",
-             "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — The fortune-teller",
-             "file": "audio/aef1-unit10-practical.ogg",
-             "duration": 1261
-            }
-           ],
-           "type": "practical"
+           "description": "be going to برای پیش‌بینی و عبارت‌های فعلی · به‌زودی",
+           "audios": [],
+           "type": "practical",
+           "status": "coming-soon-regenerating"
           }
          ]
         },
@@ -1666,33 +1519,19 @@
            "id": "american-file-1-unit-11-s1",
            "number": 1,
            "title": "🎓 گرامر — Culture shock",
-           "description": "قیدهای حالت و قیدهای رایج",
-           "audios": [
-            {
-             "id": "aef1-unit11-grammar",
-             "type": "grammar",
-             "title": "🎓 گرامر — Culture shock",
-             "file": "audio/aef1-unit11-grammar.ogg",
-             "duration": 1304
-            }
-           ],
-           "type": "grammar"
+           "description": "قیدهای حالت و قیدهای رایج · به‌زودی",
+           "audios": [],
+           "type": "grammar",
+           "status": "coming-soon-regenerating"
           },
           {
            "id": "american-file-1-unit-11-s2",
            "number": 2,
            "title": "📚 واژگان — Experiences or things?",
-           "description": "فعل + مصدر",
-           "audios": [
-            {
-             "id": "aef1-unit11-vocab",
-             "type": "vocabulary",
-             "title": "📚 واژگان — Experiences or things?",
-             "file": "audio/aef1-unit11-vocab.ogg",
-             "duration": 1445
-            }
-           ],
-           "type": "vocabulary"
+           "description": "فعل + مصدر · به‌زودی",
+           "audios": [],
+           "type": "vocabulary",
+           "status": "coming-soon-regenerating"
           },
           {
            "id": "american-file-1-unit-11-s3",
@@ -1700,7 +1539,8 @@
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — How smart is your phone?",
            "description": "the یا بدون the، گوشی و اینترنت · به‌زودی",
            "audios": [],
-           "type": "practical"
+           "type": "practical",
+           "status": "coming-soon-regenerating"
           }
          ]
         },
@@ -1715,7 +1555,8 @@
            "title": "🎓 گرامر — I've seen it ten times!",
            "description": "حال کامل و قسمت سوم فعل‌های بی‌قاعده · به‌زودی",
            "audios": [],
-           "type": "grammar"
+           "type": "grammar",
+           "status": "coming-soon-regenerating"
           },
           {
            "id": "american-file-1-unit-12-s2",
@@ -1723,7 +1564,8 @@
            "title": "📚 واژگان — He's been everywhere!",
            "description": "حال کامل یا گذشته ساده؟ · به‌زودی",
            "audios": [],
-           "type": "vocabulary"
+           "type": "vocabulary",
+           "status": "coming-soon-regenerating"
           },
           {
            "id": "american-file-1-unit-12-s3",
@@ -1731,7 +1573,8 @@
            "title": "🗣️ انگلیسی کاربردی و مهارت‌ها — The American English File interview",
            "description": "مرور سؤال‌سازی و مصاحبه · به‌زودی",
            "audios": [],
-           "type": "practical"
+           "type": "practical",
+           "status": "coming-soon-regenerating"
           }
          ]
         }

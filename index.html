@@ -1444,6 +1444,14 @@ html,body{max-width:100vw;overflow-x:hidden}
 .eq-bars.paused i{animation-play-state:paused;transform:scaleY(.4)}
 @media(max-width:380px){.lyr-line{font-size:24px}.lyr-line[data-dist="0"],.lyr-line.active{font-size:27px}.transport{gap:26px}}
 @media(prefers-reduced-motion:reduce){.lyr-line,.eq-bars i{transition:none;animation:none}}
+/* dars-gemini-layout-v1: adopted from apple-music-lyrics-player.html + Telegram viewport height */
+#lyricsView{height:var(--app-vh,100dvh);inset:0 auto auto 0}
+.lyr-sheet{height:100%!important;max-width:430px!important;margin:0 auto}
+.lyr-ambient-cover{filter:blur(80px) saturate(1.45) brightness(.42);opacity:.68}
+.lyr-scrim{background:linear-gradient(to bottom,rgba(5,5,11,.62),rgba(5,5,11,.34) 30%,rgba(5,5,11,.62) 76%,rgba(5,5,11,.92))}
+#lyrLines{padding:44px 24px 36px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,black 12%,black 86%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,black 12%,black 86%,transparent 100%)}
+.lyr-controls{padding-inline:20px}
+body.lyrics-open{overflow:hidden}
 </style>
 </head>
 <body>
@@ -2106,13 +2114,18 @@ function lightWords(el,frac,line,now){
       $("notesCountBadge").textContent = state.savedNotes.length;
     }
 
+    function setAppVh(){const tg=window.Telegram?.WebApp;const h=(tg&&(tg.viewportStableHeight||tg.viewportHeight))||window.innerHeight;if(h)document.documentElement.style.setProperty('--app-vh',h+'px');}
+    setAppVh(); window.addEventListener('resize',setAppVh);
+    window.Telegram?.WebApp?.onEvent?.('viewportChanged',setAppVh);
     function openLyricsView() {
+      setAppVh(); document.body.classList.add('lyrics-open');
       lyrView.classList.add("open");
       syncTgBack();
       setTimeout(() => updateActiveLine(true), 120);
     }
 
     function closeLyricsView() {
+      document.body.classList.remove('lyrics-open');
       lyrView.classList.remove("open");
       lyrSheet.style.transform = "";
       syncTgBack();

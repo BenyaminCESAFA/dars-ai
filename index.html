@@ -1459,6 +1459,19 @@ html,body{max-width:100vw;overflow-x:hidden}
 .lyr-controls{padding-inline:20px}
 body.lyrics-open{overflow:hidden}
 </style>
+<style>
+/* dars-lyrics-off-v1 + dars-miniplayer-bottom-v1 + dars-dual-owner-v1 */
+#lyricsView{display:none!important}
+.lyrics-soon-badge{display:inline-flex;align-items:center;background:rgba(255,209,102,.13);border:1px solid rgba(255,209,102,.35);color:#ffd166;border-radius:99px;padding:2px 9px;font-size:10.5px;font-weight:800;white-space:nowrap}
+#player{position:fixed!important;left:12px!important;right:12px!important;width:auto!important;max-width:430px!important;margin-inline:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;transform:none!important;height:auto!important;z-index:80!important}
+#player.hidden{transform:translateY(160%)!important}
+.view{padding-bottom:118px!important}
+.mini-controls{display:none;align-items:center;justify-content:space-between;gap:8px;padding:10px 2px 2px}
+#player.expanded .mini-controls{display:flex}
+.mini-ctl{min-width:46px;min-height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.mini-ctl:active{transform:scale(.96)}
+@media(max-width:380px){.mini-controls{gap:5px}.mini-ctl{min-width:40px;font-size:12px}.mini-controls .lyrics-soon-badge{display:none}}
+</style>
 </head>
 <body>
   <!-- ============================================================
@@ -1592,7 +1605,7 @@ body.lyrics-open{overflow:hidden}
           <div class="mini-title" id="miniTitle">خلاصه سریع فصل ۱</div>
           <div class="mini-sub">
             <span class="eq-bars paused" id="miniEq"><i></i><i></i><i></i></span>
-            <span id="miniSub">فارسی ۳ · برای باز کردن متن بزن</span>
+            <span id="miniSub">فارسی ۳ · متن همگام — در حال ساخت</span>
           </div>
         </div>
       </div>
@@ -1602,6 +1615,14 @@ body.lyrics-open{overflow:hidden}
       <button class="mini-btn close-mini" id="miniCloseBtn" aria-label="بستن پلیر">✕</button>
     </div>
     <div class="mini-progress-bar"><span id="miniBar"></span></div>
+    <div class="mini-controls" id="miniControls">
+      <button class="mini-ctl" id="miniPrevBtn" aria-label="ویس قبلی">⏮</button>
+      <button class="mini-ctl" id="miniBack10Btn" aria-label="۱۰ ثانیه عقب">−۱۰</button>
+      <button class="mini-ctl" id="miniSpeedBtn" aria-label="سرعت پخش">1×</button>
+      <button class="mini-ctl" id="miniFwd10Btn" aria-label="۱۰ ثانیه جلو">+۱۰</button>
+      <button class="mini-ctl" id="miniNextBtn" aria-label="ویس بعدی">⏭</button>
+      <span class="lyrics-soon-badge">متن همگام — در حال ساخت</span>
+    </div>
   </div>
 
   <!-- ============================================================
@@ -1701,10 +1722,11 @@ body.lyrics-open{overflow:hidden}
     // =========================================================================
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
-    const OWNER_USERNAME = "ffffhje";
+    const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
+    const LYRICS_ENABLED = false; // متن همگام موقتاً خاموش — در حال ساخت
     const LOCKED_COURSES = new Set(["american-file-1","american-file-2","american-file-3"]);
     const TG_USER = window.Telegram?.WebApp?.initDataUnsafe?.user || null;
-    const IS_OWNER = (TG_USER?.username || "").toLowerCase() === OWNER_USERNAME;
+    const IS_OWNER = OWNER_USERNAMES.has((TG_USER?.username || "").toLowerCase());
     const isLockedCourse = (id) => LOCKED_COURSES.has(id) && !IS_OWNER; // AEF owner-only even after password
     const NOTES_KEY = "dars_ai_notes_v1";
     const SPEEDS = [1, 1.25, 1.5, 2, 0.75];
@@ -1901,7 +1923,7 @@ const tracks = chapter.tracks;
               <span class="tp-meta">${t.progress>=100?"✓ تمام‌شده":t.progress?`${t.progress}٪ · ${Math.max(1,Math.round(t.duration*(100-t.progress)/100/60))} دقیقه مانده`:"شروع نشده"}</span>
             </div>
             <div class="track-foot">
-              <span class="track-status">${t.progress ? `${t.progress}٪ شنیده‌شده` : "شروع نشده"}</span>
+              <span class="track-status">${t.progress ? `${t.progress}٪ شنیده‌شده` : "شروع نشده"} · <span class="lyrics-soon-badge">متن همگام — در حال ساخت</span></span>
               <span class="track-actions">${IS_OWNER?`<button class="track-dl-btn" data-dlidx="${i}" aria-label="دانلود ویس در تلگرام" title="دانلود در تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button>`:'<span class="dl-lock-note">🔒 دانلود فقط صاحب بات</span>'}<button class="track-play-btn" data-tidx="${i}">▶ پخش ویس</button></span>
             </div>
           </div>`
@@ -1942,7 +1964,7 @@ const tracks = chapter.tracks;
       $("lyrCover").src = course.cover;
       $("lyrAmbientCover").style.backgroundImage = `url('${course.cover}')`;
       $("miniTitle").textContent = track.title;
-      $("miniSub").textContent = `${course.title} · متن همگام`;
+      $("miniSub").textContent = `${course.title} · متن همگام — در حال ساخت`;
       $("lyrTitle").textContent = track.title;
       $("lyrSub").textContent = `${course.title} · ${track.badge.replace(/^[^\s]+\s/, "")}`;
       $("btnSpeed").textContent = `${track.badge.replace(/^[^\s]+\s/, "")} · ${SPEEDS[state.speedIdx]}×`;
@@ -2132,6 +2154,7 @@ function lightWords(el,frac,line,now){
     setAppVh(); window.addEventListener('resize',setAppVh);
     window.Telegram?.WebApp?.onEvent?.('viewportChanged',setAppVh);
     function openLyricsView() {
+      if(!LYRICS_ENABLED){ showToast("🎧 متن همگام — در حال ساخت"); return; }
       setAppVh(); document.body.classList.add('lyrics-open');
       lyrView.classList.add("open");
       syncTgBack();
@@ -2269,7 +2292,7 @@ function lightWords(el,frac,line,now){
     });
 
     $("featuredTerm1").addEventListener("click", () => openCourse("term1"));
-    $("continueCard").addEventListener("click", () => { if(state.playingCourse&&state.playingTrack) startTrack(state.playingCourse, state.playingTrack, true); });
+    $("continueCard").addEventListener("click", () => { if(state.playingCourse&&state.playingTrack) startTrack(state.playingCourse, state.playingTrack, false); });
     $("btnBackHome").addEventListener("click", () => goView("home"));
     $("btnBackCourse").addEventListener("click", () => goView("course"));
     $("btnHomeNotes").addEventListener("click", openNotesModal);
@@ -2277,7 +2300,13 @@ function lightWords(el,frac,line,now){
     $("closeNotesModal").addEventListener("click", () => notesModal.classList.remove("open"));
     notesModal.addEventListener("click", (e) => { if (e.target === notesModal) notesModal.classList.remove("open"); });
 
-    $("miniOpen").addEventListener("click", openLyricsView);
+    $("miniOpen").addEventListener("click", () => { playerBar.classList.toggle("expanded"); });
+    $("miniBack10Btn").addEventListener("click",(e)=>{e.stopPropagation();audio.currentTime=Math.max(0,audio.currentTime-10);});
+    $("miniFwd10Btn").addEventListener("click",(e)=>{e.stopPropagation();audio.currentTime=Math.min((audio.duration||state.playingTrack?.duration||0)-0.1,audio.currentTime+10);});
+    $("miniSpeedBtn").addEventListener("click",(e)=>{e.stopPropagation();state.speedIdx=(state.speedIdx+1)%SPEEDS.length;audio.playbackRate=SPEEDS[state.speedIdx];$("miniSpeedBtn").textContent=SPEEDS[state.speedIdx]+"×";showToast("سرعت پخش: "+SPEEDS[state.speedIdx]+"×");});
+    const miniSkip=(dir)=>{const c=state.playingCourse;if(!c)return;const all=c.chapters.flatMap(ch=>ch.tracks);const i=all.findIndex(t=>t.id===state.playingTrack?.id);const n=all[i+dir];if(n)startTrack(c,n,false);};
+    $("miniPrevBtn").addEventListener("click",(e)=>{e.stopPropagation();miniSkip(-1);});
+    $("miniNextBtn").addEventListener("click",(e)=>{e.stopPropagation();miniSkip(1);});
     $("btnLyrClose").addEventListener("click", closeLyricsView);
     $("miniPlayBtn").addEventListener("click", (e) => { e.stopPropagation(); if(audio.paused)audio.play().catch(()=>{});else audio.pause(); });
     $("btnPlayPause").addEventListener("click", () => { if(audio.paused)audio.play().catch(()=>{});else audio.pause(); });

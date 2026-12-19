@@ -1410,6 +1410,54 @@ input.seek-range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;back
 #timeElapsed,#timeRemain{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
 .notes-modal{z-index:var(--z-modal)} .toast{z-index:var(--z-toast)}
 input[type="text"],input[type="password"]{font-size:max(16px,1rem)}
+
+/* dars-lark-player-v1 dars-home-header-v1 */
+:root{--tint-rgb:229,184,105;--mini-player-h:68px;--ease-fluid:cubic-bezier(.22,1,.36,1)}
+.topbar-lark{height:48px;display:flex;align-items:center;justify-content:space-between;gap:8px;white-space:nowrap}
+.topbar-lark *{white-space:nowrap}
+.top-actions{display:flex;align-items:center;gap:8px}
+.icon-circle{width:40px;height:40px;min-width:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#f8fafc;cursor:pointer}
+.notes-chip{height:40px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;background:rgba(229,184,105,.14);border:1px solid rgba(229,184,105,.35);color:#f2cb80;font-weight:700;cursor:pointer}
+.notes-badge{background:rgba(229,184,105,.25);border-radius:999px;padding:1px 7px;font-size:12px}
+#activeUserLabel{direction:ltr;unicode-bidi:isolate;font-size:12px;opacity:.75}
+.brand-compact{margin:6px 0 10px!important;padding:0!important}
+.brand-sub{margin:2px 0 0;opacity:.65;font-size:13px}
+.stats-glass{display:grid;grid-template-columns:1fr 1fr 1fr;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:10px 6px;margin:0 0 12px;text-align:center;backdrop-filter:blur(12px)}
+.stat-col b{display:block;font-size:17px;color:#f8fafc}.stat-col span{font-size:11px;opacity:.6}
+.stat-col+.stat-col{border-right:1px solid rgba(255,255,255,.08)}
+.version-foot{text-align:center;font-size:11px;opacity:.45;padding:18px 0 90px}
+#player .mini-controls,#player .close-mini{display:none!important}
+#player{min-height:var(--mini-player-h)}
+#player .mini-progress-bar{position:absolute;top:0;left:0;right:0;height:3px;direction:ltr}
+#player .mini-progress-bar .seek-range{height:14px}
+#pCover{width:44px!important;height:44px!important;border-radius:10px;object-fit:cover}
+#miniNextBtn{width:44px;height:44px;min-width:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;color:#f8fafc;cursor:pointer}
+#miniNextBtn:disabled{opacity:.3}
+.now-playing{position:fixed;inset:0;z-index:70;height:100dvh;display:flex;flex-direction:column;overflow:hidden;color:#f8fafc;transition:transform 320ms var(--ease-fluid),opacity 240ms;background:radial-gradient(120% 70% at 50% 18%,rgba(var(--tint-rgb),.28),transparent 62%),linear-gradient(180deg,rgba(var(--tint-rgb),.14),#0a0d14 46%,#07090e)}
+.now-playing[hidden]{display:none!important;pointer-events:none}
+.now-handle-zone{padding:10px;display:flex;justify-content:center;touch-action:none}
+.sheet-handle-bar{width:44px;height:5px;border-radius:99px;background:rgba(255,255,255,.35)}
+.now-topbar{display:flex;align-items:center;justify-content:space-between;padding:2px 14px}
+.now-course{opacity:.75;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:8px 20px calc(16px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain}
+.now-cover{width:min(80vw,340px);aspect-ratio:1;object-fit:cover;border-radius:22px;box-shadow:0 24px 56px rgba(0,0,0,.55)}
+.now-meta{width:100%;max-width:420px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.now-meta h2{margin:0;font-size:clamp(1.05rem,4.5vw,1.35rem);line-height:1.5}
+.now-meta p{margin:2px 0 0;opacity:.65;font-size:13px}
+.now-seek{width:100%;max-width:420px;direction:ltr}
+.seek-times{display:flex;justify-content:space-between;font-size:12px;opacity:.7;font-variant-numeric:tabular-nums;direction:ltr}
+.now-controls{display:flex;align-items:center;gap:28px;direction:ltr}
+.now-ctl{width:52px;height:52px;border-radius:50%;background:transparent;border:0;color:#f8fafc;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.now-ctl:disabled{opacity:.3}
+.now-play{width:68px;height:68px;border-radius:50%;border:0;background:#e5b869;color:#0b0f17;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(var(--tint-rgb),.35)}
+.now-play svg{width:30px;height:30px}
+.lesson-skip{display:flex;gap:10px;direction:ltr}
+.pill-btn{min-height:40px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#f8fafc;cursor:pointer;display:inline-flex;align-items:center;gap:7px;font-weight:700}
+.lyrics-pill{background:rgba(var(--tint-rgb),.18);border-color:rgba(var(--tint-rgb),.4);min-height:46px;padding:0 22px}
+.now-bottom{width:100%;max-width:420px;display:flex;align-items:center;justify-content:space-between}
+#nowRepeatBtn.active{color:#e5b869;border-color:rgba(229,184,105,.6)}
+.lyr-empty{text-align:center;padding:60px 24px;color:#f8fafc}
+.lyr-empty p{opacity:.65}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -1608,30 +1656,23 @@ html{scroll-padding-bottom:calc(210px + env(safe-area-inset-bottom))}
   <div class="app-frame">
     <!-- VIEW 1: HOME -->
     <section class="view active" id="viewHome">
-      <div class="top-utility">
+      <div class="topbar-lark">
         <div class="user-chip"><span class="user-dot"></span><span id="activeUserLabel" dir="ltr">@yosef</span></div>
         <div class="top-actions">
-          <button class="icon-pill-btn gold-tint" id="btnHomeNotes">⚡ نکات من (<span id="notesCountBadge">0</span>)</button>
-          <button class="icon-pill-btn" id="btnForceReload" aria-label="بروزرسانی نسخه">↻ بروزرسانی</button><button class="icon-pill-btn" id="btnLockNow">🔒 قفل</button>
+          <button class="notes-chip" id="btnHomeNotes" aria-label="نکات من"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M13 2 3 14h7l-1 8 11-14h-7l0-6z"/></svg>نکات <span class="notes-badge" id="notesCountBadge">۰</span></button>
+          <button class="icon-circle" id="btnForceReload" aria-label="بروزرسانی نسخه" title="بروزرسانی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg></button>
+          <button class="icon-circle" id="btnLockNow" aria-label="قفل" title="قفل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="18" height="18"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
         </div>
       </div>
-
-      <header class="brand-hero">
+      <header class="brand-hero brand-compact">
         <img class="brand-logo" src="covers/header.webp" alt="12 Ai" />
-        <div>
-          <div class="brand-kicker">کتابخانه صوتی آموزشی · 12 Ai</div>
-          <h1>درس‌های من</h1>
-        </div>
+        <div><h1>درس‌های من</h1><p class="brand-sub">پایه دوازدهم · ریاضی‌فیزیک</p></div>
       </header>
-      <p class="brand-desc">درس رو انتخاب کن، پیش‌نیاز، خلاصه یا جامع رو گوش بده و از همون‌جا که موندی ادامه بده.</p>
-
-      <div class="stats-row"><div class="stat-pill" id="appVersion"></div>
-        <div class="stat-pill">پایه دوازدهم · ریاضی‌فیزیک</div>
-        <div class="stat-pill" id="statTotalVoices">۲۰۷ ویس آماده</div>
-        <div class="stat-pill" id="statDoneVoices">۳ شنیده‌شده</div>
-        <div class="stat-pill" id="statListenTime">⏱ مجموع گوش دادن: ۰ دقیقه</div>
+      <div class="stats-glass">
+        <div class="stat-col"><b id="statTotalVoices">۰</b><span>ویس آماده</span></div>
+        <div class="stat-col"><b id="statDoneVoices">۰</b><span>شنیده‌شده</span></div>
+        <div class="stat-col"><b id="statListenTime">۰ دقیقه</b><span>زمان گوش دادن</span></div>
       </div>
-
       <!-- Continue Listening Card -->
       <div class="continue-card" id="continueCard" style="--resume-c:#e8b34b">
         <img class="continue-cover" id="contCover" src="covers/farsi.webp" alt="" />
@@ -1669,7 +1710,7 @@ html{scroll-padding-bottom:calc(210px + env(safe-area-inset-bottom))}
         </div>
       </div>
 
-      <div class="course-grid" id="courseGrid"></div>
+      <div class="course-grid" id="courseGrid"></div><div class="version-foot" id="appVersion"></div>
     </section>
 
     <!-- VIEW 2: COURSE CHAPTERS -->
@@ -1805,7 +1846,36 @@ html{scroll-padding-bottom:calc(210px + env(safe-area-inset-bottom))}
     </div>
   </div>
 
-  <!-- Global Saved Notes Bottom Sheet -->
+  <section id="nowPlayingView" class="now-playing" role="dialog" aria-modal="true" aria-label="در حال پخش" hidden>
+  <div class="now-handle-zone" id="nowHandle"><span class="sheet-handle-bar"></span></div>
+  <header class="now-topbar">
+    <button class="icon-circle" id="nowCollapseBtn" aria-label="کوچک کردن پلیر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="20" height="20"><path d="m6 9 6 6 6-6"/></svg></button>
+    <span id="nowCourseLabel" class="now-course"></span>
+    <button class="icon-circle" id="nowMoreBtn" aria-label="گزینه‌های بیشتر"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>
+  </header>
+  <div class="now-body">
+    <img id="nowCover" class="now-cover" alt="" />
+    <div class="now-meta"><div><h2 id="nowTitle"></h2><p id="nowSubtitle"></p></div>
+      <button class="icon-circle" id="nowBookmarkBtn" aria-label="نشان کردن جمله"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" width="20" height="20"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button></div>
+    <div class="now-seek" dir="ltr"><input id="nowSeekRange" class="seek-range" type="range" min="0" max="100" step="0.1" value="0" aria-label="نوار زمان پخش"/>
+      <div class="seek-times"><span id="nowElapsed">۰۰:۰۰</span><span id="nowDuration">۰۰:۰۰</span></div></div>
+    <div class="now-controls" dir="ltr">
+      <button id="nowPrevBtn" class="now-ctl" aria-label="ترک قبلی"><svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+      <button id="nowPlayBtn" class="now-play" aria-label="پخش یا توقف"></button>
+      <button id="nowNextBtn" class="now-ctl" aria-label="ترک بعدی"><svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+    </div>
+    <div class="lesson-skip" dir="ltr">
+      <button id="nowBack10Btn" class="pill-btn" aria-label="۱۰ ثانیه عقب">۱۰-</button>
+      <button id="nowFwd10Btn" class="pill-btn" aria-label="۱۰ ثانیه جلو">۱۰+</button>
+    </div>
+    <footer class="now-bottom">
+      <button id="nowSpeedBtn" class="pill-btn" dir="ltr" aria-label="سرعت پخش">۱×</button>
+      <button id="nowLyricsBtn" class="pill-btn lyrics-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="18" height="18"><path d="M4 6h16M4 12h12M4 18h8"/></svg> متن همگام</button>
+      <button id="nowRepeatBtn" class="icon-circle" aria-label="حالت تکرار"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
+    </footer>
+  </div>
+</section>
+<!-- Global Saved Notes Bottom Sheet -->
   <div class="notes-modal" id="notesModal">
     <div class="notes-sheet">
       <div class="notes-head">
@@ -1825,7 +1895,7 @@ html{scroll-padding-bottom:calc(210px + env(safe-area-inset-bottom))}
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261219-freeaccess1";
+    const APP_VERSION = "20261219-lark1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -1875,10 +1945,10 @@ html{scroll-padding-bottom:calc(210px + env(safe-area-inset-bottom))}
       const total=COURSES.filter(c=>c.id!=='term1').reduce((n,c)=>n+c.voicesCount,0);
       const done=COURSES.filter(c=>c.id!=='term1').flatMap(c=>c.chapters.flatMap(ch=>ch.tracks)).filter(t=>t.progress>=90).length;
       const fa=n=>Number(n).toLocaleString('fa-IR');
-      $('statTotalVoices').textContent=fa(total)+' ویس آماده';
+      $('statTotalVoices').textContent=fa(total);
       const t1=COURSES.find(c=>c.id==='term1'); if(t1&&$('term1Chip'))$('term1Chip').textContent=fa(t1.voicesCount)+' ویس آماده در '+fa(t1.chaptersCount)+' فصل';
       if($('appVersion'))$('appVersion').textContent='نسخه '+toFa(APP_VERSION);
-      $('statDoneVoices').textContent=fa(done)+' شنیده‌شده'; renderListenTime();
+      $('statDoneVoices').textContent=fa(done); renderListenTime();
       renderCourseGrid(); restoreContinue();
     }
     function restoreContinue(){
@@ -2086,7 +2156,7 @@ const tracks = chapter.tracks;
       renderLyrics();
       updatePlayerUI();
       playerBar.classList.remove("hidden");
-      if (openFull) openLyricsView();
+      if (openFull) (window.__openNow?window.__openNow():openLyricsView());
     }
 
 /* --- formula rendering (KaTeX, RichMessage-grade) --- */
@@ -2201,7 +2271,7 @@ function lightWords(el,frac,line,now){
     function renderLyrics() {
       const lines = state.playingTrack ? state.playingTrack.lines : [];
       seenFormulas=new Set();
-      if(!lines.length){lyrLines.innerHTML='<div class="lyr-line" data-dist="0">متن این ویس هنوز آماده نشده.</div>';return}
+      if(!lines.length){lyrLines.innerHTML='<div class="lyr-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="56" height="56" style="opacity:.35"><path d="M4 6h16M4 12h12M4 18h8"/></svg><h3>متن همگام برای این فایل موجود نیست</h3><p>در صورت آماده شدن، به‌صورت خودکار اینجا نمایش داده می‌شود.</p><div><button class="pill-btn" onclick="closeLyricsView();goView(\'home\')">جستجوی متن</button> <button class="pill-btn" onclick="openNotesModal()">افزودن متن دستی یا گزارش</button></div></div>';return}
       lyrLines.innerHTML = lines.map((l, i) => {
           const marked = state.savedNotes.some((n) => n.trackId === state.playingTrack.id && n.lineIdx === i);
           const exam=/نکته|امتحان|دام|مراقب|اشتباه رایج/.test(l.text)?' exam':'';
@@ -2290,7 +2360,7 @@ function lightWords(el,frac,line,now){
       if(m>0) return fa(m)+' دقیقه';
       return fa(Math.floor(sec))+' ثانیه';
     }
-    function renderListenTime(){const el=$('statListenTime');if(el)el.textContent='⏱ مجموع گوش دادن: '+fmtListen(listenSeconds);}
+    function renderListenTime(){const el=$('statListenTime');if(el)el.textContent=fmtListen(listenSeconds);}
     function saveListenTime(){try{localStorage.setItem(LISTEN_KEY,String(listenSeconds));}catch(e){} renderListenTime();}
     // Playback Clock — audio.currentTime is source of truth
     let lastSave=0;
@@ -2578,6 +2648,7 @@ function lightWords(el,frac,line,now){
       window.Telegram.WebApp.expand();
       window.Telegram.WebApp.BackButton.onClick(() => {
         if (lyrView.classList.contains("open")) closeLyricsView();
+        else if (window.__nowOpen&&window.__nowOpen()) window.__closeNow();
         else if (state.currentView === "tracks") goView("course");
         else if (state.currentView === "course") goView("home");
       });
@@ -2599,13 +2670,63 @@ function lightWords(el,frac,line,now){
       applyUser(autoId || "مهمان");
       setTimeout(()=>inpPasscode.focus(), 350);
     }
+    
+    /* dars-lark-player-v1 */
+    (function(){
+      const nowView=$("nowPlayingView");
+      // move Next into mini row (State1: only Play/Pause + Next)
+      const row=document.querySelector("#player .mini-row");
+      if(row&&$("miniNextBtn"))row.appendChild($("miniNextBtn"));
+      const haptic=(s)=>{try{window.Telegram?.WebApp?.HapticFeedback?.impactOccurred(s||"light")}catch(e){}};
+      function tintFromCover(src){try{const img=new Image();img.crossOrigin="anonymous";img.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=16;const x=c.getContext("2d");x.drawImage(img,0,0,16,16);const d=x.getImageData(0,0,16,16).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){const mx=Math.max(d[i],d[i+1],d[i+2]),mn=Math.min(d[i],d[i+1],d[i+2]);if(mx-mn>28&&mx>40){r+=d[i];g+=d[i+1];b+=d[i+2];n++}}if(n>8)document.documentElement.style.setProperty("--tint-rgb",[r/n,g/n,b/n].map(v=>Math.round(v)).join(","));else document.documentElement.style.setProperty("--tint-rgb","229,184,105");}catch(e){document.documentElement.style.setProperty("--tint-rgb","229,184,105")}};img.onerror=()=>document.documentElement.style.setProperty("--tint-rgb","229,184,105");img.src=src;}catch(e){}}
+      window.__openNow=function(){if(!state.playingTrack)return;nowView.hidden=false;requestAnimationFrame(()=>{nowView.style.transform="translateY(0)";nowView.style.opacity="1"});syncNow();syncTgBack();haptic();};
+      function closeNow(){nowView.style.transform="translateY(100%)";nowView.style.opacity="0";setTimeout(()=>{nowView.hidden=true;nowView.style.transform=""},320);syncTgBack();}
+      window.__closeNow=closeNow; window.__nowOpen=()=>!nowView.hidden;
+      function syncNow(){const t=state.playingTrack,c=state.playingCourse;if(!t||!c)return;
+        $("nowCover").src=c.cover;$("nowTitle").textContent=t.title;$("nowSubtitle").textContent=c.title+" · "+t.badge.replace(/^[^\s]+\s/,"");
+        $("nowCourseLabel").textContent=c.title;
+        const dur=audio.duration||t.duration||1,pct=Math.min(100,Math.max(0,audio.currentTime/dur*100));
+        const r=$("nowSeekRange");if(document.activeElement!==r){r.value=pct;r.style.setProperty("--progress",pct+"%");}
+        $("nowElapsed").textContent=fmtTime(audio.currentTime);$("nowDuration").textContent=fmtTime(dur);
+        $("nowPlayBtn").innerHTML=audio.paused?ICON_PLAY_LG:ICON_PAUSE_LG;
+        $("nowSpeedBtn").innerHTML='<span dir="ltr">'+fmtSpeed(SPEEDS[state.speedIdx])+"</span>";
+        const all=c.chapters.flatMap(ch=>ch.tracks),i=all.findIndex(x=>x.id===t.id);
+        $("nowPrevBtn").disabled=i<=0;$("nowNextBtn").disabled=i<0||i>=all.length-1;
+        $("nowRepeatBtn").classList.toggle("active",state.loopTrack);
+        if(syncNow._cover!==c.cover){syncNow._cover=c.cover;tintFromCover(c.cover);}
+      }
+      setInterval(()=>{if(!nowView.hidden)syncNow();},300);
+      audio.addEventListener("play",syncNow);audio.addEventListener("pause",syncNow);
+      $("miniOpen").addEventListener("click",e=>{e.stopImmediatePropagation();window.__openNow();},true);
+      $("nowCollapseBtn").addEventListener("click",closeNow);
+      $("nowPlayBtn").addEventListener("click",()=>{haptic();audio.paused?audio.play().catch(()=>{}):audio.pause();});
+      $("nowPrevBtn").addEventListener("click",()=>miniSkip(-1));
+      $("nowNextBtn").addEventListener("click",()=>miniSkip(1));
+      $("nowBack10Btn").addEventListener("click",()=>{audio.currentTime=Math.max(0,audio.currentTime-10);});
+      $("nowFwd10Btn").addEventListener("click",()=>{audio.currentTime=Math.min((audio.duration||state.playingTrack.duration)-0.1,audio.currentTime+10);});
+      $("nowSpeedBtn").addEventListener("click",()=>{setSpeed(state.speedIdx+1);showToast('سرعت پخش: <span dir="ltr">'+fmtSpeed(SPEEDS[state.speedIdx])+"</span>",true);syncNow();});
+      $("nowRepeatBtn").addEventListener("click",()=>{toggleLoopTrack();syncNow();});
+      $("nowBookmarkBtn").addEventListener("click",()=>saveCurrentLine("bookmark"));
+      $("nowLyricsBtn").addEventListener("click",()=>{haptic();openLyricsView();});
+      $("nowMoreBtn").addEventListener("click",()=>{downloadTrack(state.playingTrack);});
+      const nr=$("nowSeekRange");
+      nr.addEventListener("input",()=>{nr.style.setProperty("--progress",nr.value+"%");const dur=audio.duration||state.playingTrack?.duration||0;$("nowElapsed").textContent=fmtTime(dur*nr.value/100);});
+      nr.addEventListener("change",()=>{const dur=audio.duration||state.playingTrack?.duration||0;if(dur)audio.currentTime=Math.max(0,Math.min(dur,dur*nr.value/100));updateActiveLine(true);});
+      // lyrics close -> back to now playing (State3 -> State2)
+      $("btnLyrClose").addEventListener("click",e=>{if(window.__nowOpen()){e.stopImmediatePropagation();closeLyricsView();}},true);
+      // swipe down now playing
+      let dy=null;const hz=$("nowHandle");
+      hz.addEventListener("pointerdown",e=>{dy=e.clientY;hz.setPointerCapture(e.pointerId);});
+      hz.addEventListener("pointermove",e=>{if(dy!==null)nowView.style.transform="translateY("+Math.max(0,e.clientY-dy)+"px)";});
+      hz.addEventListener("pointerup",e=>{if(dy===null)return;const d=e.clientY-dy;dy=null;if(d>90)closeNow();else nowView.style.transform="";});
+    })();
     requestAnimationFrame(tick);
   </script>
 <!-- dars-american-file-1-v1 -->
 <!-- dars-american-file-2-v1 -->
 <!-- dars-american-file-3-v1 -->
 <!-- dars-music-v1 -->
-<!-- dars-fullfix-stage1-v1 dars-speed-v1 -->
+<!-- dars-fullfix-stage1-v1 dars-speed-v1 dars-lark-player-v1 dars-home-header-v1 -->
 </body>
 </html>
 

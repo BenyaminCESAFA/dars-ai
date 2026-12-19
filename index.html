@@ -1381,7 +1381,7 @@ h1{font-size:25px}.kicker{font-size:11px}
 .lock-chip{display:inline-flex;align-items:center;gap:4px;background:rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.35);color:#ffd166;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800}
 .dl-lock-note{font-size:11px;font-weight:800;color:#ffd166;opacity:.9}
 
-/* dars-fullfix-stage1-v1 tokens gold identity */
+/* dars-fullfix-stage1-v1 dars-speed-v1 tokens gold identity */
 :root{--accent:#ffcf3f;--accent-strong:#e8b34b;--touch-min:44px;--safe-bottom:env(safe-area-inset-bottom,0px);--safe-top:env(safe-area-inset-top,0px);--z-mini-player:40;--z-transcript:80;--z-modal:90;--z-toast:110}
 html,body{overflow-x:clip}
 #player::before{pointer-events:none!important}
@@ -1847,8 +1847,9 @@ html{scroll-padding-bottom:calc(210px + env(safe-area-inset-bottom))}
     function saveProgress(){ if(state.playingTrack&&audio.duration){progressStore[state.playingTrack.file]={t:audio.currentTime,dur:audio.duration,at:Date.now(),courseId:state.playingCourse.id,trackId:state.playingTrack.id,title:state.playingTrack.title};localStorage.setItem(PROG_KEY,JSON.stringify(progressStore));}}
     function trackProgress(file){const p=progressStore[file];return p&&p.dur?Math.min(100,Math.round(p.t/p.dur*100)):0}
     async function loadRealData(){
-      const [d,l]=await Promise.all([fetch('data.json?v='+APP_VERSION,{cache:'no-store'}).then(r=>r.json()),fetch('lyrics.json?v='+APP_VERSION,{cache:'no-store'}).then(r=>r.json()).catch(()=>({}))]);
-      LYRICS=l;
+      const d=await fetch('data.json?v='+APP_VERSION,{cache:'no-store'}).then(r=>r.json());
+      LYRICS={};
+      fetch('lyrics.json?v='+APP_VERSION).then(r=>r.json()).then(l=>{LYRICS=l;COURSES.forEach(c=>c.chapters.forEach(ch=>ch.tracks.forEach(t=>{t.lines=LYRICS[t.file.split('/').pop()]||[]})));if(state.playingTrack){state.playingTrack.lines=LYRICS[state.playingTrack.file.split('/').pop()]||state.playingTrack.lines||[];}}).catch(()=>{});
       const subs=d.levels[0].grades[0].subjects;
       COURSES=subs.map(s=>{
         const chapters=s.chapters.map(ch=>{
@@ -2052,7 +2053,7 @@ const tracks = chapter.tracks;
       state.currentTime = (resume>5 && resume<track.duration-10)?resume:0;
       if(audio.dataset.file!==track.file){audio.src=track.file;audio.dataset.file=track.file;}
       audio.playbackRate=SPEEDS[state.speedIdx];
-      audio.currentTime=state.currentTime;
+      if(state.currentTime>0){const seekTo=state.currentTime;const doSeek=()=>{try{audio.currentTime=seekTo}catch(e){}};if(audio.readyState>=1)doSeek();else audio.addEventListener('loadedmetadata',doSeek,{once:true});}
       if(autoplay)audio.play().catch(()=>{}); else audio.pause();
       state.playing = autoplay;
 
@@ -2586,7 +2587,7 @@ function lightWords(el,frac,line,now){
 <!-- dars-american-file-2-v1 -->
 <!-- dars-american-file-3-v1 -->
 <!-- dars-music-v1 -->
-<!-- dars-fullfix-stage1-v1 -->
+<!-- dars-fullfix-stage1-v1 dars-speed-v1 -->
 </body>
 </html>
 

@@ -1472,6 +1472,20 @@ body.lyrics-open{overflow:hidden}
 .mini-ctl:active{transform:scale(.96)}
 @media(max-width:380px){.mini-controls{gap:5px}.mini-ctl{min-width:40px;font-size:12px}.mini-controls .lyrics-soon-badge{display:none}}
 </style>
+<style>
+/* dars-premium-transport-v1: Spotify/Apple play-pause */
+#miniPlayBtn{width:56px!important;height:56px!important;min-width:56px;border-radius:50%!important;border:none!important;color:#fff!important;background:linear-gradient(135deg,var(--c,#7c5cff),var(--c2,#2ea6ff))!important;box-shadow:0 10px 28px rgba(124,92,255,.45),inset 0 1px 0 rgba(255,255,255,.35);display:grid;place-items:center;cursor:pointer;transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s ease}
+#miniPlayBtn svg{width:24px;height:24px;transition:transform .18s ease,opacity .18s ease}
+#miniPlayBtn:active{transform:scale(.9)}
+#miniPlayBtn:active svg{transform:scale(.88)}
+.mini-ctl{border-radius:50%!important;width:48px;height:48px;min-width:48px;display:grid;place-items:center;background:transparent!important;border:none!important;color:rgba(255,255,255,.92)!important;transition:transform .16s cubic-bezier(.22,1,.36,1),background .16s ease,color .16s ease}
+.mini-ctl:hover{background:rgba(255,255,255,.09)!important}
+.mini-ctl:active{transform:scale(.88);color:#fff!important}
+#miniSpeedBtn{border-radius:99px!important;width:auto;min-width:52px;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important}
+.mini-btn{transition:transform .16s cubic-bezier(.22,1,.36,1),background .16s ease}
+.mini-btn:active{transform:scale(.9)}
+@media(prefers-reduced-motion:reduce){#miniPlayBtn,.mini-ctl,.mini-btn{transition:none}}
+</style>
 </head>
 <body>
   <!-- ============================================================
@@ -1616,11 +1630,11 @@ body.lyrics-open{overflow:hidden}
     </div>
     <div class="mini-progress-bar"><span id="miniBar"></span></div>
     <div class="mini-controls" id="miniControls">
-      <button class="mini-ctl" id="miniPrevBtn" aria-label="ویس قبلی">⏮</button>
+      <button class="mini-ctl" id="miniPrevBtn" aria-label="ویس قبلی"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
       <button class="mini-ctl" id="miniBack10Btn" aria-label="۱۰ ثانیه عقب">−۱۰</button>
       <button class="mini-ctl" id="miniSpeedBtn" aria-label="سرعت پخش">1×</button>
       <button class="mini-ctl" id="miniFwd10Btn" aria-label="۱۰ ثانیه جلو">+۱۰</button>
-      <button class="mini-ctl" id="miniNextBtn" aria-label="ویس بعدی">⏭</button>
+      <button class="mini-ctl" id="miniNextBtn" aria-label="ویس بعدی"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
       <span class="lyrics-soon-badge">متن همگام — در حال ساخت</span>
     </div>
   </div>

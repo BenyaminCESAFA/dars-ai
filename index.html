@@ -1270,7 +1270,7 @@
 }
 
 /* dars-lyrics-v6-reference: spring sheet, cover ambient, drag scrub, notes drawer, toast */
-:root{--ease-spring:cubic-bezier(.22,1,.36,1)}
+:root{--mini-player-h:196px;--ease-spring:cubic-bezier(.22,1,.36,1)}
 #lyricsView{transform:translateY(100%);transition:transform .45s var(--ease-spring),opacity .3s ease}
 #lyricsView.open{transform:none}
 #lyricsView.dragging{transition:none}
@@ -1449,9 +1449,9 @@ html,body{max-width:100vw;overflow-x:hidden}
 @media(max-width:380px){.lyr-line{font-size:22px}#lyrLines{padding-inline:16px}.transport{gap:22px}.act-btn{font-size:9px}}
 /* dars-track-progress-v1: real progress, no fake waveform */
 .mini-wave{display:none!important}
-.track-progress{display:flex;align-items:center;gap:10px;margin:2px 0 12px;direction:rtl}
+.track-progress{display:flex;align-items:center;gap:10px;margin:2px 0 12px;direction:ltr}
 .tp-track{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
-.tp-fill{height:100%;border-radius:99px;background:linear-gradient(to left,var(--tc),color-mix(in srgb,var(--tc) 55%,#fff));box-shadow:0 0 10px color-mix(in srgb,var(--tc) 65%,transparent);transition:width .4s ease}
+.tp-fill{height:100%;border-radius:99px;background:linear-gradient(to right,var(--tc),color-mix(in srgb,var(--tc) 55%,#fff));box-shadow:0 0 10px color-mix(in srgb,var(--tc) 65%,transparent);transition:width .4s ease}
 .tp-meta{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .tp-eq{display:none;align-items:flex-end;gap:2.5px;height:16px;direction:ltr}
 .tp-eq i{width:3.5px;border-radius:99px;background:var(--tc);animation:tpEq .9s ease-in-out infinite}
@@ -1567,6 +1567,8 @@ html{scroll-padding-bottom:calc(196px + env(safe-area-inset-bottom))}
 .view,.app-frame{padding-bottom:calc(210px + env(safe-area-inset-bottom))!important}
 html{scroll-padding-bottom:calc(210px + env(safe-area-inset-bottom))}
 @media(max-width:380px){.track-card{padding:14px}.track-title{font-size:14.5px}.dl-lock-note{display:none}}
+
+#viewTracks{padding-bottom:calc(var(--mini-player-h,196px) + env(safe-area-inset-bottom) + 24px)!important}
 </style>
 </head>
 <body>
@@ -1817,7 +1819,7 @@ html{scroll-padding-bottom:calc(210px + env(safe-area-inset-bottom))}
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
     const OWNER_USERNAMES = new Set(["ffffhje","xqen10"]); // both are Yousef
-    const APP_VERSION = "20261219-fullfix1";
+    const APP_VERSION = "20261219-freeaccess1";
     const LYRICS_ENABLED = true; // متن همگام جمله‌ای — بازسازی موبایل‌اول
     const FA_DIGITS=["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
     const toFa=(v)=>String(v??"").replace(/\d/g,d=>FA_DIGITS[Number(d)]).replace(/\./g,"٫");
@@ -1827,7 +1829,7 @@ html{scroll-padding-bottom:calc(210px + env(safe-area-inset-bottom))}
     const normUser=(v)=>(v||"").trim().replace(/^@/,"").toLowerCase();
     let savedAuthUser=""; try{ savedAuthUser=JSON.parse(localStorage.getItem(AUTH_KEY)||"null")?.username||""; }catch(e){}
     const IS_OWNER = OWNER_USERNAMES.has(normUser(TG_USER?.username) || normUser(savedAuthUser)); // re-evaluated every load, guest state never cached
-    const isLockedCourse = (id) => LOCKED_COURSES.has(id) && !IS_OWNER; // AEF owner-only even after password
+    const isLockedCourse = (id) => false; // dars-free-access-v1: AEF free for everyone after password
     const NOTES_KEY = "dars_ai_notes_v1";
     const SPEEDS = [1, 1.25, 1.5, 1.75, 2, 0.75];
 
@@ -1909,9 +1911,9 @@ html{scroll-padding-bottom:calc(210px + env(safe-area-inset-bottom))}
       navigator.mediaSession.metadata=t?new MediaMetadata({title:t.title,artist:state.playingCourse?.title||"12 Ai",album:"پایه دوازدهم",artwork:state.playingCourse?[{src:new URL(state.playingCourse.cover,location.href).href,sizes:"512x512",type:"image/webp"}]:[]}):null;
       navigator.mediaSession.playbackState=t?(audio.paused?"paused":"playing"):"none";}catch(e){}}
 
-    function showToast(msg) {
+    function showToast(msg, html=false) {
       const t = $("toast");
-      t.textContent = msg;
+      if(html) t.innerHTML = msg; else t.textContent = msg;
       t.classList.add("show");
       clearTimeout(t._timer);
       t._timer = setTimeout(() => t.classList.remove("show"), 1900);
@@ -1950,19 +1952,19 @@ html{scroll-padding-bottom:calc(210px + env(safe-area-inset-bottom))}
             <div class="course-sub">${toFa(c.chaptersCount)} فصل · ${c.progress ? "در حال مطالعه" : "هنوز شروع نشده"}</div>
             <div class="card-bar"><span style="width:${c.progress}%"></span></div>
             <div class="card-footer">
-              ${isLockedCourse(c.id)?'<span class="lock-chip">🔒 فقط برای صاحب بات</span>':`<span class="voice-chip">${toFa(c.voicesCount)} ویس آماده</span>`}
+              <span class="voice-chip">${toFa(c.voicesCount)} ویس آماده</span>
             </div>
           </div>`
         )
         .join("");
 
       $("courseGrid").querySelectorAll(".course-card").forEach((el) => {
-        el.addEventListener("click", () => { if(isLockedCourse(el.dataset.id)){ showToast("🔒 بخش امریکن فایل فقط برای صاحب بات بازه"); window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("warning"); return; } openCourse(el.dataset.id); });
+        el.addEventListener("click", () => { openCourse(el.dataset.id); });
       });
     }
 
     function openCourse(courseId) {
-      if(isLockedCourse(courseId)){ showToast("🔒 بخش امریکن فایل فقط برای صاحب بات بازه"); return; }
+      
       const c = COURSES.find((x) => x.id === courseId) || COURSES[0];
       state.selectedCourse = c;
 
@@ -2004,7 +2006,7 @@ html{scroll-padding-bottom:calc(210px + env(safe-area-inset-bottom))}
     }
 
     function openChapter(course, chapter) {
-      if(isLockedCourse(course.id)){ showToast("🔒 بخش امریکن فایل فقط برای صاحب بات بازه"); return; }
+      
       state.selectedChapter = chapter;
       $("backCourseLabel").textContent = course.title;
       $("chapterHero").style.setProperty("--hero-c", course.color);
@@ -2025,7 +2027,7 @@ const tracks = chapter.tracks;
             <div class="track-title">${t.title}</div>
             <div class="track-progress"><span class="tp-track"><span class="tp-fill" style="display:block;width:${t.progress}%"></span></span></div>
             <div class="track-meta"><span class="tp-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tp-status">${t.progress>=100?"✓ تمام‌شده":t.progress?`${toFa(t.progress)}٪ شنیده‌شده · ${toFa(Math.max(1,Math.round(t.duration*(100-t.progress)/100/60)))} دقیقه مانده`:"شروع نشده"}</span><span class="lyrics-soon-badge">متن همگام</span></div>
-            <div class="track-foot"><button class="track-play-btn" data-tidx="${i}"><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg> پخش ویس</button>${IS_OWNER?`<button class="track-dl-btn" data-dlidx="${i}" aria-label="دانلود ویس در تلگرام" title="دانلود در تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button>`:'<span class="dl-lock-note">🔒 دانلود فقط صاحب بات</span>'}</div>
+            <div class="track-foot"><button class="track-play-btn" data-tidx="${i}"><svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l11.1-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14z"/></svg> پخش ویس</button><button class="track-dl-btn" data-dlidx="${i}" aria-label="دانلود ویس در تلگرام" title="دانلود در تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button></div>
           </div>`
         )
         .join("") : `<div class="track-card"><div class="track-title">🎓 آموزش — در حال آماده‌سازی</div><div class="track-status">این ویس هنوز در حال آماده‌سازی است.</div>${(chapter.sections||[]).map(s=>`<div class="track-status" style="margin-top:10px"><b>${s.title}</b><br>${s.desc}</div>`).join("")}</div>`;
@@ -2045,7 +2047,7 @@ const tracks = chapter.tracks;
 
     // Start Track & Sync Lyrics
     function startTrack(course, track, openFull = true, autoplay = true) {
-      if(isLockedCourse(course.id)){ showToast("🔒 بخش امریکن فایل فقط برای صاحب بات بازه"); return; }
+      
       state.playingCourse = course;
       state.playingTrack = track;
       state.activeIdx = 0;
@@ -2302,7 +2304,7 @@ function lightWords(el,frac,line,now){
         updateActiveLine(false); updatePlayerUI();
         if(now-lastSave>5000){lastSave=now;saveProgress();}
       }
-      if(!IS_OWNER){ $("lyrDownload").style.display="none"; $("miniDlBtn").style.display="none"; }
+      /* dars-free-access-v1: download free for everyone after password */
     requestAnimationFrame(tick);
     }
 
@@ -2322,7 +2324,7 @@ function lightWords(el,frac,line,now){
         if(st)st.textContent=playing?'در حال پخش':(pct>0?toFa(pct)+'٪ شنیده‌شده':'متوقف شده');
         if(btn){btn.innerHTML=(playing?ICON_PAUSE:ICON_PLAY)+' '+(playing?'مکث':'ادامه‌ی پخش');btn.setAttribute('aria-pressed',playing);}
         if(audio.duration){const f=c.querySelector('.tp-fill');if(f)f.style.width=Math.min(100,audio.currentTime/audio.duration*100)+'%';}}
-      else if(btn&&btn.dataset.touched){btn.innerHTML=ICON_PLAY+' پخش ویس';btn.setAttribute('aria-pressed','false');}
+      else if(btn&&btn.dataset.touched){btn.innerHTML=ICON_PLAY+' پخش ویس';btn.setAttribute('aria-pressed','false');delete btn.dataset.touched;const pct2=trackProgress(c.dataset.file);if(st)st.textContent=pct2>=100?'✓ تمام‌شده':pct2?toFa(pct2)+'٪ شنیده‌شده':'شروع نشده';const f2=c.querySelector('.tp-fill');if(f2)f2.style.width=pct2+'%';}
       if(on&&btn)btn.dataset.touched='1';});}
     audio.addEventListener('pause',()=>{state.playing=false;saveProgress();saveListenTime();updatePlayerUI();syncTrackCards();syncMediaSession();});
     audio.addEventListener('play',()=>{state.playing=true;audio.playbackRate=SPEEDS[state.speedIdx];updatePlayerUI();syncTrackCards();syncMediaSession();});
@@ -2412,7 +2414,7 @@ function lightWords(el,frac,line,now){
     $("miniOpen").addEventListener("click", () => { playerBar.classList.toggle("expanded"); });
     $("miniBack10Btn").addEventListener("click",(e)=>{e.stopPropagation();audio.currentTime=Math.max(0,audio.currentTime-10);});
     $("miniFwd10Btn").addEventListener("click",(e)=>{e.stopPropagation();audio.currentTime=Math.min((audio.duration||state.playingTrack?.duration||0)-0.1,audio.currentTime+10);});
-    $("miniSpeedBtn").addEventListener("click",(e)=>{e.stopPropagation();setSpeed(state.speedIdx+1);showToast("سرعت پخش: "+fmtSpeed(SPEEDS[state.speedIdx]));});
+    $("miniSpeedBtn").addEventListener("click",(e)=>{e.stopPropagation();setSpeed(state.speedIdx+1);showToast(`سرعت پخش: <span dir="ltr">${fmtSpeed(SPEEDS[state.speedIdx])}</span>`, true);});
     const miniSkip=(dir)=>{const c=state.playingCourse;if(!c)return;if(dir<0&&audio.currentTime>3){audio.currentTime=0;updatePlayerUI();return;}const all=c.chapters.flatMap(ch=>ch.tracks);const i=all.findIndex(t=>t.id===state.playingTrack?.id);const n=all[i+dir];if(n)startTrack(c,n,false,!audio.paused);};
     $("miniPrevBtn").addEventListener("click",(e)=>{e.stopPropagation();miniSkip(-1);});
     $("miniNextBtn").addEventListener("click",(e)=>{e.stopPropagation();miniSkip(1);});
@@ -2431,12 +2433,11 @@ function lightWords(el,frac,line,now){
     $("btnFwd10").addEventListener("click", () => { audio.currentTime=Math.min((audio.duration||state.playingTrack.duration)-0.1,audio.currentTime+10); updateActiveLine(true); });
     $("btnSpeed").addEventListener("click", () => {
       setSpeed(state.speedIdx + 1);
-      showToast(`سرعت پخش: ${fmtSpeed(SPEEDS[state.speedIdx])}`);
+      showToast(`سرعت پخش: <span dir="ltr">${fmtSpeed(SPEEDS[state.speedIdx])}</span>`, true);
     });
     function syncLoopUI(){ $("lyrLoopTrack").classList.toggle("active", state.loopTrack); $("miniLoopBtn").classList.toggle("active", state.loopTrack); }
     function toggleLoopTrack(){ state.loopTrack=!state.loopTrack; localStorage.setItem("dars-loop-track", state.loopTrack?"1":"0"); syncLoopUI(); showToast(state.loopTrack ? "لوپ ویس فعال شد" : "لوپ ویس خاموش شد"); }
     function downloadTrack(track){
-      if(!IS_OWNER){ showToast("🔒 دانلود ویس فقط برای صاحب بات فعاله"); return; }
       if(!track || !track.file){ showToast("ویسی انتخاب نشده"); return; }
       const base = track.file.split("/").pop().replace(/\.ogg$/i,"");
       const url = "https://t.me/pedi12xbot?start=dl_" + encodeURIComponent(base);
@@ -2591,4 +2592,4 @@ function lightWords(el,frac,line,now){
 </body>
 </html>
 
-<!-- dars-password-access-v2 everyone auto-id+password grade12; aef+download owner-only -->
+<!-- dars-free-access-v1 password entry; aef+download free for everyone -->

@@ -1371,6 +1371,13 @@ h1{font-size:25px}.kicker{font-size:11px}
 .math{direction:ltr;unicode-bidi:isolate}
 /* dars-lyrics-fix-v1: active class + autoscroll guard */
 .lyr-line.active{opacity:1;filter:blur(0);transform:scale(1.02)}
+/* dars-access-rules-v1 */
+#lockScreen{display:none!important}
+#btnLockNow{display:none!important}
+.course-card.locked{opacity:.82}
+.course-card.locked .card-icon{filter:grayscale(.35) brightness(.75)}
+.lock-chip{display:inline-flex;align-items:center;gap:4px;background:rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.35);color:#ffd166;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800}
+.dl-lock-note{font-size:11px;font-weight:800;color:#ffd166;opacity:.9}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -1695,6 +1702,11 @@ body.lyrics-open{overflow:hidden}
     // =========================================================================
     const VALID_PASSCODES = ["yosef"];
     const AUTH_KEY = "dars_ai_auth_v1";
+    const OWNER_USERNAME = "ffffhje";
+    const LOCKED_COURSES = new Set(["american-file-1","american-file-2","american-file-3"]);
+    const TG_USER = window.Telegram?.WebApp?.initDataUnsafe?.user || null;
+    const IS_OWNER = (TG_USER?.username || "").toLowerCase() === OWNER_USERNAME;
+    const isLockedCourse = (id) => LOCKED_COURSES.has(id) && !IS_OWNER;
     const NOTES_KEY = "dars_ai_notes_v1";
     const SPEEDS = [1, 1.25, 1.5, 2, 0.75];
 
@@ -1740,7 +1752,7 @@ body.lyrics-open{overflow:hidden}
     function restoreContinue(){
       const entries=Object.values(progressStore).filter(p=>p.courseId&&p.trackId).sort((a,b)=>(b.at||0)-(a.at||0));
       if(!entries.length){$('continueCard').style.display='none';return}
-      const p=entries[0]; const c=COURSES.find(x=>x.id===p.courseId); if(!c)return;
+      const p=entries[0]; const c=COURSES.find(x=>x.id===p.courseId); if(!c||isLockedCourse(c.id))return;
       const tr=c.chapters.flatMap(ch=>ch.tracks).find(t=>t.id===p.trackId); if(!tr)return;
       state.playingCourse=c; state.playingTrack=tr; state.currentTime=p.t||0;
       $('continueCard').style.setProperty('--resume-c',c.color);
@@ -1799,7 +1811,7 @@ body.lyrics-open{overflow:hidden}
       $("courseGrid").innerHTML = list
         .map(
           (c) => `
-          <div class="course-card" style="--card-c:${c.color}" data-id="${c.id}">
+          <div class="course-card${isLockedCourse(c.id)?" locked":""}" style="--card-c:${c.color}" data-id="${c.id}">
             <div class="card-top-row">
               <img class="card-icon" src="${c.cover}" alt="${c.title}" loading="lazy" />
               <span class="card-pct">${c.progress ? c.progress + "٪" : "جدید"}</span>
@@ -1808,18 +1820,19 @@ body.lyrics-open{overflow:hidden}
             <div class="course-sub">${c.chaptersCount} فصل · ${c.progress ? "در حال مطالعه" : "هنوز شروع نشده"}</div>
             <div class="card-bar"><span style="width:${c.progress}%"></span></div>
             <div class="card-footer">
-              <span class="voice-chip">${c.voicesCount} ویس آماده</span>
+              ${isLockedCourse(c.id)?'<span class="lock-chip">🔒 فقط برای صاحب بات</span>':`<span class="voice-chip">${c.voicesCount} ویس آماده</span>`}
             </div>
           </div>`
         )
         .join("");
 
       $("courseGrid").querySelectorAll(".course-card").forEach((el) => {
-        el.addEventListener("click", () => openCourse(el.dataset.id));
+        el.addEventListener("click", () => { if(isLockedCourse(el.dataset.id)){ showToast("🔒 بخش امریکن فایل فقط برای صاحب بات بازه"); window.Telegram?.WebApp?.HapticFeedback?.notificationOccurred("warning"); return; } openCourse(el.dataset.id); });
       });
     }
 
     function openCourse(courseId) {
+      if(isLockedCourse(courseId)){ showToast("🔒 بخش امریکن فایل فقط برای صاحب بات بازه"); return; }
       const c = COURSES.find((x) => x.id === courseId) || COURSES[0];
       state.selectedCourse = c;
 
@@ -1861,6 +1874,7 @@ body.lyrics-open{overflow:hidden}
     }
 
     function openChapter(course, chapter) {
+      if(isLockedCourse(course.id)){ showToast("🔒 بخش امریکن فایل فقط برای صاحب بات بازه"); return; }
       state.selectedChapter = chapter;
       $("backCourseLabel").textContent = course.title;
       $("chapterHero").style.setProperty("--hero-c", course.color);
@@ -1889,7 +1903,7 @@ const tracks = chapter.tracks;
             </div>
             <div class="track-foot">
               <span class="track-status">${t.progress ? `${t.progress}٪ شنیده‌شده` : "شروع نشده"}</span>
-              <span class="track-actions"><button class="track-dl-btn" data-dlidx="${i}" aria-label="دانلود ویس در تلگرام" title="دانلود در تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button><button class="track-play-btn" data-tidx="${i}">▶ پخش ویس</button></span>
+              <span class="track-actions">${IS_OWNER?`<button class="track-dl-btn" data-dlidx="${i}" aria-label="دانلود ویس در تلگرام" title="دانلود در تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button>`:'<span class="dl-lock-note">🔒 دانلود فقط صاحب بات</span>'}<button class="track-play-btn" data-tidx="${i}">▶ پخش ویس</button></span>
             </div>
           </div>`
         )
@@ -1910,6 +1924,7 @@ const tracks = chapter.tracks;
 
     // Start Track & Sync Lyrics
     function startTrack(course, track, openFull = true) {
+      if(isLockedCourse(course.id)){ showToast("🔒 بخش امریکن فایل فقط برای صاحب بات بازه"); return; }
       state.playingCourse = course;
       state.playingTrack = track;
       state.activeIdx = 0;
@@ -2284,6 +2299,7 @@ function lightWords(el,frac,line,now){
     function syncLoopUI(){ $("lyrLoopTrack").classList.toggle("active", state.loopTrack); $("miniLoopBtn").classList.toggle("active", state.loopTrack); }
     function toggleLoopTrack(){ state.loopTrack=!state.loopTrack; localStorage.setItem("dars-loop-track", state.loopTrack?"1":"0"); syncLoopUI(); showToast(state.loopTrack ? "لوپ ویس فعال شد" : "لوپ ویس خاموش شد"); }
     function downloadTrack(track){
+      if(!IS_OWNER){ showToast("🔒 دانلود ویس فقط برای صاحب بات فعاله"); return; }
       if(!track || !track.file){ showToast("ویسی انتخاب نشده"); return; }
       const base = track.file.split("/").pop().replace(/\.ogg$/i,"");
       const url = "https://t.me/pedi12xbot?start=dl_" + encodeURIComponent(base);
@@ -2405,16 +2421,9 @@ function lightWords(el,frac,line,now){
     // Boot
     loadRealData().catch(()=>showToast("خطا در بارگذاری درس‌ها"));
     updatePlayerUI();
-    try {
-      const auth = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
-      if (auth?.unlocked && auth.username) {
-        applyUser(auth.username);
-        lockScreen.classList.add("unlocked");
-      } else {
-        const tgUser = window.Telegram?.WebApp?.initDataUnsafe?.user;
-        if (tgUser?.username || tgUser?.first_name) inpUsername.value = tgUser.username || tgUser.first_name;
-      }
-    } catch {}
+    lockScreen.classList.add("unlocked");
+    applyUser(TG_USER?.username || "مهمان");
+    if(!IS_OWNER){ $("lyrDownload").style.display="none"; $("miniDlBtn").style.display="none"; }
     requestAnimationFrame(tick);
   </script>
 <!-- dars-american-file-1-v1 -->
@@ -2423,3 +2432,5 @@ function lightWords(el,frac,line,now){
 <!-- dars-music-v1 -->
 </body>
 </html>
+
+<!-- dars-access-rules-v1 owner=ffffhje open-app aef-locked download-owner-only -->

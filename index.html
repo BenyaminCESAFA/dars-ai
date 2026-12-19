@@ -1486,6 +1486,22 @@ body.lyrics-open{overflow:hidden}
 .mini-btn:active{transform:scale(.9)}
 @media(prefers-reduced-motion:reduce){#miniPlayBtn,.mini-ctl,.mini-btn{transition:none}}
 </style>
+<style>
+/* dars-miniplayer-overlap-fix-v1: solid player, clear scroll space, clean title */
+#player{display:block!important;background:rgba(16,18,28,.97)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 24px 60px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06)!important;overflow:hidden}
+.mini-row{min-width:0}
+.mini-tap{min-width:0;flex:1 1 auto}
+.mini-meta{min-width:0;overflow:hidden}
+.mini-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mini-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mini-sub>span:last-child{overflow:hidden;text-overflow:ellipsis}
+#miniLoopBtn,#miniDlBtn{width:36px;height:36px;flex:none}
+.mini-btn.close-mini{width:32px;height:32px;flex:none}
+.view{padding-bottom:calc(196px + env(safe-area-inset-bottom))!important}
+.app-frame{padding-bottom:calc(196px + env(safe-area-inset-bottom))!important}
+html{scroll-padding-bottom:calc(196px + env(safe-area-inset-bottom))}
+@media(max-width:380px){#miniLoopBtn{display:none}.mini-title{font-size:12.5px}}
+</style>
 </head>
 <body>
   <!-- ============================================================
@@ -1740,7 +1756,9 @@ body.lyrics-open{overflow:hidden}
     const LYRICS_ENABLED = false; // متن همگام موقتاً خاموش — در حال ساخت
     const LOCKED_COURSES = new Set(["american-file-1","american-file-2","american-file-3"]);
     const TG_USER = window.Telegram?.WebApp?.initDataUnsafe?.user || null;
-    const IS_OWNER = OWNER_USERNAMES.has((TG_USER?.username || "").toLowerCase());
+    const normUser=(v)=>(v||"").trim().replace(/^@/,"").toLowerCase();
+    let savedAuthUser=""; try{ savedAuthUser=JSON.parse(localStorage.getItem(AUTH_KEY)||"null")?.username||""; }catch(e){}
+    const IS_OWNER = OWNER_USERNAMES.has(normUser(TG_USER?.username) || normUser(savedAuthUser)); // re-evaluated every load, guest state never cached
     const isLockedCourse = (id) => LOCKED_COURSES.has(id) && !IS_OWNER; // AEF owner-only even after password
     const NOTES_KEY = "dars_ai_notes_v1";
     const SPEEDS = [1, 1.25, 1.5, 2, 0.75];

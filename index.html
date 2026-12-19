@@ -1371,9 +1371,8 @@ h1{font-size:25px}.kicker{font-size:11px}
 .math{direction:ltr;unicode-bidi:isolate}
 /* dars-lyrics-fix-v1: active class + autoscroll guard */
 .lyr-line.active{opacity:1;filter:blur(0);transform:scale(1.02)}
-/* dars-access-rules-v1 */
-#lockScreen{display:none!important}
-#btnLockNow{display:none!important}
+/* dars-password-access-v1: everyone, auto telegram id, password only */
+#inpUsername[readonly]{opacity:.85;direction:ltr;text-align:center}
 .course-card.locked{opacity:.82}
 .course-card.locked .card-icon{filter:grayscale(.35) brightness(.75)}
 .lock-chip{display:inline-flex;align-items:center;gap:4px;background:rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.35);color:#ffd166;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:800}
@@ -1470,11 +1469,11 @@ body.lyrics-open{overflow:hidden}
       <img class="lock-logo" src="covers/header.webp" alt="12 Ai" />
       <div class="lock-badge">🔒 ورود و فعال‌سازی</div>
       <h2>کتابخانه صوتی 12 Ai</h2>
-      <p>برای فعال‌سازی مینی‌اپ، یوزرنیم جدیدت و رمز ورود رو بزن.</p>
+      <p>آیدی تلگرامت خودکار نشسته؛ فقط رمز ورود رو بزن تا همه بخش‌ها باز بشن.</p>
 
       <div class="lock-field">
-        <label for="inpUsername">یوزرنیم جدید</label>
-        <input class="lock-input" id="inpUsername" type="text" placeholder="مثلاً: yosef_12" required />
+        <label for="inpUsername">آیدی تلگرام تو (خودکار)</label>
+        <input class="lock-input" id="inpUsername" type="text" placeholder="@username" readonly />
       </div>
 
       <div class="lock-field">
@@ -1706,7 +1705,7 @@ body.lyrics-open{overflow:hidden}
     const LOCKED_COURSES = new Set(["american-file-1","american-file-2","american-file-3"]);
     const TG_USER = window.Telegram?.WebApp?.initDataUnsafe?.user || null;
     const IS_OWNER = (TG_USER?.username || "").toLowerCase() === OWNER_USERNAME;
-    const isLockedCourse = (id) => LOCKED_COURSES.has(id) && !IS_OWNER;
+    const isLockedCourse = (id) => false; // password unlock opens all courses incl. American File
     const NOTES_KEY = "dars_ai_notes_v1";
     const SPEEDS = [1, 1.25, 1.5, 2, 0.75];
 
@@ -1903,7 +1902,7 @@ const tracks = chapter.tracks;
             </div>
             <div class="track-foot">
               <span class="track-status">${t.progress ? `${t.progress}٪ شنیده‌شده` : "شروع نشده"}</span>
-              <span class="track-actions">${IS_OWNER?`<button class="track-dl-btn" data-dlidx="${i}" aria-label="دانلود ویس در تلگرام" title="دانلود در تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button>`:'<span class="dl-lock-note">🔒 دانلود فقط صاحب بات</span>'}<button class="track-play-btn" data-tidx="${i}">▶ پخش ویس</button></span>
+              <span class="track-actions">${true?`<button class="track-dl-btn" data-dlidx="${i}" aria-label="دانلود ویس در تلگرام" title="دانلود در تلگرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button>`:'<span class="dl-lock-note">🔒 دانلود فقط صاحب بات</span>'}<button class="track-play-btn" data-tidx="${i}">▶ پخش ویس</button></span>
             </div>
           </div>`
         )
@@ -2299,7 +2298,6 @@ function lightWords(el,frac,line,now){
     function syncLoopUI(){ $("lyrLoopTrack").classList.toggle("active", state.loopTrack); $("miniLoopBtn").classList.toggle("active", state.loopTrack); }
     function toggleLoopTrack(){ state.loopTrack=!state.loopTrack; localStorage.setItem("dars-loop-track", state.loopTrack?"1":"0"); syncLoopUI(); showToast(state.loopTrack ? "لوپ ویس فعال شد" : "لوپ ویس خاموش شد"); }
     function downloadTrack(track){
-      if(!IS_OWNER){ showToast("🔒 دانلود ویس فقط برای صاحب بات فعاله"); return; }
       if(!track || !track.file){ showToast("ویسی انتخاب نشده"); return; }
       const base = track.file.split("/").pop().replace(/\.ogg$/i,"");
       const url = "https://t.me/pedi12xbot?start=dl_" + encodeURIComponent(base);
@@ -2421,9 +2419,19 @@ function lightWords(el,frac,line,now){
     // Boot
     loadRealData().catch(()=>showToast("خطا در بارگذاری درس‌ها"));
     updatePlayerUI();
-    lockScreen.classList.add("unlocked");
-    applyUser(TG_USER?.username || "مهمان");
-    if(!IS_OWNER){ $("lyrDownload").style.display="none"; $("miniDlBtn").style.display="none"; }
+    const autoId = TG_USER?.username ? "@"+TG_USER.username : (TG_USER?.id ? "id"+TG_USER.id : "");
+    if(autoId){ inpUsername.value = autoId; inpUsername.readOnly = true; }
+    else { inpUsername.readOnly = false; inpUsername.placeholder = "یوزرنیمت رو بنویس"; }
+    let savedAuth = null;
+    try { savedAuth = JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); } catch(e) {}
+    if(savedAuth?.unlocked){
+      lockScreen.classList.add("unlocked");
+      applyUser(autoId || savedAuth.username || "مهمان");
+    } else {
+      lockScreen.classList.remove("unlocked");
+      applyUser(autoId || "مهمان");
+      setTimeout(()=>inpPasscode.focus(), 350);
+    }
     requestAnimationFrame(tick);
   </script>
 <!-- dars-american-file-1-v1 -->
@@ -2433,4 +2441,4 @@ function lightWords(el,frac,line,now){
 </body>
 </html>
 
-<!-- dars-access-rules-v1 owner=ffffhje open-app aef-locked download-owner-only -->
+<!-- dars-password-access-v1 everyone auto-id password-unlocks-all -->
